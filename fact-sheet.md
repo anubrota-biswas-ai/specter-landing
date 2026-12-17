@@ -19,7 +19,7 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Plain English; your AI picks the tools | "Ask in plain English and the client picks the right tools in the right order" | [/mcp](https://www.tryspecter.com/mcp) |
 | Answers come from Specter's live records, not your AI's memory | "Every answer comes from the current Specter record: metrics, funding, headcount, and signals as they stand today, not as your model last saw them." | [/mcp](https://www.tryspecter.com/mcp) |
 | Writes need your OK; five write tools build lists and saved searches | "every write tool asks for confirmation first" / "5 write tools that build lists and saved searches back in your workspace" | [/mcp](https://www.tryspecter.com/mcp) |
-| Never the same name twice; saved searches show only what's new since you last looked | "Saved-search pulls return only what's new since the last read." / "Each pull returns only what's new since the last read, so a recurring check never shows the same record twice." | [/mcp](https://www.tryspecter.com/mcp) |
+| Card 01: set up a saved search once, and each pull returns only what's new since you last looked | "Persist any search to your workspace and pull it on a cadence" / "Saved-search pulls return only what's new since the last read." / "Each pull returns only what's new since the last read, so a recurring check never shows the same record twice." | [/mcp](https://www.tryspecter.com/mcp) |
 | Saved searches surface investor interest (chat tab 2) | "Pull new results from your saved searches to stay on top of launches, investor interest, and talent moves" | [MCP launch post](https://www.tryspecter.com/blog/new-specter-mcp-server) |
 | Prompt: "Brief me on [company]" | "Full profiles formatted like investment memos, plus competitors, funding…" | [/mcp](https://www.tryspecter.com/mcp) |
 | Prompt: "Who on my team knows the founders" | "checking your team's network — run as tools behind every prompt" / "See who on your team already knows the founder." | [/integrations](https://www.tryspecter.com/integrations), [/pricing](https://www.tryspecter.com/pricing) |
@@ -30,13 +30,12 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Claim on the page | Exact source wording | Source |
 | --- | --- | --- |
 | 1,000+ talent signals a day (talent signals, not 1,000+ new founders) | "Specter delivers you 1,000+ talent signals a day: from new stealth founders, unicorn and Fortune-500 spinouts, fresh YC founders and applicants." / "1,000+ talent signals a day — new founders, stealth activity, job changes, and promotions" | [/signals/talent](https://www.tryspecter.com/signals/talent), [homepage](https://www.tryspecter.com/) |
-| Your AI sees new founders the day Specter flags them | "We flag these for you the day they're detected, so you reach stealth founders before anyone else." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
-| Every signal is scored 1–10. Call the 10/10s first. | "Every signal is stamped the day it's detected and scored 1–10 for confidence… Rank a day's feed before reading a single profile." / interest: "Each signal is dated and scored 1-10 for strength" | [/signals/talent](https://www.tryspecter.com/signals/talent), [/signals/interest](https://www.tryspecter.com/signals/interest) |
+| Card 02 heading: "Reach stealth founders before anyone else" | "We flag these for you the day they're detected, so you reach stealth founders before anyone else." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
+| Card 04: every signal is scored 1–10, so you know who to call first | "Every signal is stamped the day it's detected and scored 1–10 for confidence… Rank a day's feed before reading a single profile." / interest: "Each signal is dated and scored 1-10 for strength" | [/signals/talent](https://www.tryspecter.com/signals/talent), [/signals/interest](https://www.tryspecter.com/signals/interest) |
 | Each talent signal shows how many months it beat the announcement | "Every signal is stamped with how many months it beat the public announcement." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
 | Prompt: leavers from OpenAI or Stripe | "Save a tracker for OpenAI, Stripe, or any company whose alumni you want to meet first." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
-| 7,000+ interest signals a week | "7,000+ interest signals a week — VC, PE, and M&A interest mapped to the companies you follow." | [homepage](https://www.tryspecter.com/) |
 | Interest signals name who's circling | "Which investors are showing interest, named on every signal: funds, angels, banks, and the people around them." | [/signals/interest](https://www.tryspecter.com/signals/interest) |
-| Often weeks before the round is announced | "often weeks before a round or acquisition is announced" / "Signals often land weeks before a round or acquisition goes public, so you're in the conversation first." | [/signals/interest](https://www.tryspecter.com/signals/interest) |
+| Card 03 and the closing heading: often weeks before a round is announced, so you're in the conversation first | "often weeks before a round or acquisition is announced" / "Signals often land weeks before a round or acquisition goes public, so you're in the conversation first." | [/signals/interest](https://www.tryspecter.com/signals/interest) |
 
 ## Pricing and next step
 
@@ -52,6 +51,13 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Free trial after the demo, seven days | "You can start a free trial after a demo." / "Seven-day platform trials" | [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook), [llms.txt](https://www.tryspecter.com/llms.txt) |
 | Likely with Marco, Phil or Alex | "Book a demo and you'll very likely be talking to Marco, Phil or Alex" | [/pricing](https://www.tryspecter.com/pricing) |
 | Email field pre-fills the demo form | Homepage form is `GET /contact` with `name="email"`; `/contact?email=…` pre-fills the email field (tested) | [homepage](https://www.tryspecter.com/), [/contact](https://www.tryspecter.com/contact) |
+
+## Persona and promise
+
+| Claim on the page | Exact source wording | Source |
+| --- | --- | --- |
+| The page is for early-stage VCs; H1 "Meet founders before the round" | Persona card: "An early-stage VC partner" → "Meet founders before the round, with a reason to reach out" | [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook), [vs Harmonic](https://www.tryspecter.com/comparisons/specter-vs-harmonic) |
+| Card 04 heading: "Reach out cold, with a reason" | "with signals that give a reason to reach out" | [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook) |
 
 ## Comparisons (FAQ)
 
@@ -70,7 +76,10 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | --- | --- | --- |
 | 400+ investment firms | "Trusted by 400+ investment firms" | [/integrations](https://www.tryspecter.com/integrations) |
 | Hero logos: Index Ventures, Bessemer Venture Partners, Felicis, Peak XV Partners, Bain Capital, Goldman Sachs | Homepage logo strip, labelled "Trusted by leading investment firms": Index Ventures, Bessemer Venture Partners, NVIDIA, GIC, Aramco, Bain Capital, Goldman Sachs, Peak XV Partners, Prosus, Red Bull, Sierra, Felicis. The page shows six of the investment firms; NVIDIA, Aramco, Red Bull and Sierra aren't investment firms, and GIC and Prosus are left out for space. The files are Specter's own (`/logos/indexventures.svg`, `bessemer.png`, `felicis.png`, `peakxv.png`, `bane.webp`, `goldman.png`), resized, with the same heights as on the homepage. | [homepage](https://www.tryspecter.com/) |
-| Endurance Ventures, 3 of 12 | "…has helped source 3 of Endurance's initial 12 investments. Highly recommend!" — Henry Cashin, Managing Partner at Endurance Ventures | [homepage](https://www.tryspecter.com/) |
+| Endurance Ventures, 3 of 12, from a search that tracks top talent leaving unicorns | "…has helped source 3 of Endurance's initial 12 investments. Highly recommend!" — Henry Cashin, Managing Partner at Endurance Ventures / "The team built a custom search that tracks when top talent leaves specific unicorn companies and has helped source 3 of Endurance’s initial 12 investments." | [homepage](https://www.tryspecter.com/) |
+| Venture Stars: pre-seed and seed, Munich | "Venture Stars is a Munich fund that backs founders at pre-seed and seed, hands-on…" | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
+| Card 04 pain: "Warm intros only take you so far." | "Warm intros only take you so far, so we built a cold outreach engine with Specter to get the right deals into the pipeline." — Raphael Budday, Principal, Venture Stars | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
+| Venture Stars, 2 deals and a new co-investor from one company beyond their network | "A single company from beyond their network turned into two deals and a co-investor they now work with." | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
 | Venture Stars, nearly 30% to a call | "Venture Stars brought nearly 30% of the founders they reached cold onto a call." | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
 | Venture Stars, 5 hours to 5 minutes | "The deal ticker used to take me around 5 hours, even with AI. On Specter it takes about 5 minutes." — Max Kislinger, Analyst, Venture Stars | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
 | Underscore VC, table stakes | "I think Specter will become table stakes for any fund that wants to be in the top quartile." — Richard Dulude, Partner at Underscore VC (the last sentence of a longer quote) | [/mcp](https://www.tryspecter.com/mcp), [homepage](https://www.tryspecter.com/) |
