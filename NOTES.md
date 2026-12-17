@@ -8,7 +8,7 @@
 - The pill names them, and the headline is their goal: "Meet founders before the round."
 - One goal: book a demo. No navigation, no links out. A 15-minute call, then a free trial.
 - Four pains in their words, each with its fix: their AI lists companies everyone knows (live data), the best founders are in stealth (talent signals), they hear about rounds late (interest signals), and warm intros run out (scored signals to reach out cold).
-- Proof comes from funds like theirs, quoted exactly: Venture Stars, Endurance Ventures, Underscore VC. Six investor logos sit under the first ask.
+- Proof comes from funds like theirs, quoted exactly: Venture Stars and Endurance Ventures with numbers, then four investors from Specter's homepage (Underscore VC, Leaders Fund, Moonfire, Bonfire Ventures). Six investor logos sit under the first ask.
 - Fix lines borrow Grata's and Harmonic's shape ("find the best founders first"); every claim is Specter's own, sourced in fact-sheet.md.
 
 **How it's built to show up**

@@ -65,11 +65,14 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .sec-head{display:grid;grid-template-columns:1fr;gap:18px;padding:72px var(--pad) 44px}
 @media (min-width:1024px){
   .sec-head{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;padding:0}
-  .sec-head>.eyebrow{align-self:start;padding:86px var(--pad)}
+  /* The badge lines up with the heading's first line */
+  .sec-head>.eyebrow{align-self:start;margin:calc(80px + (clamp(28px,3.4vw,42px) * 1.1 - 34px) / 2) var(--pad) 0}
   .sec-head>.head-body{padding:80px var(--pad) 64px;border-left:1px solid var(--g100)}
 }
-.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;color:var(--g500)}
-.eyebrow::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+/* Section labels: a grey pill with a black icon disc, the same family as the hero badge */
+.eyebrow{justify-self:start;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 15px 0 4px;font-size:13px;font-weight:500;line-height:1;white-space:nowrap;color:var(--g950);background:var(--g100);border-radius:999px}
+.eyebrow i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:var(--g950)}
+.eyebrow svg{width:14px;height:14px}
 .h2{max-width:21ch;font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.035em}
 .h2 .muted{color:var(--muted-lg)}
 .lead{margin-top:18px;max-width:56ch;font-size:18px;line-height:1.6;color:var(--g600);text-wrap:pretty}
@@ -87,11 +90,13 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .js .on-blue .logo svg{color:#fff}
 .js .on-blue .logo .lm{fill:#fff}
 .js .on-blue .progress{background:#fff}
-.js .on-blue .btn-primary:hover{background:var(--brand-900)}
+/* On blue, the header's button turns white, the way the reference page does it; it goes back to black over white sections */
+.js .on-blue .btn-primary{background:#fff;color:var(--g950)}
+.js .on-blue .btn-primary:hover{background:var(--brand-100)}
 .js .on-blue .btn:focus-visible{outline-color:#fff}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background-color .3s ease,transform .1s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .1s ease}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:#000;color:#fff}
 .btn-primary:hover{background:var(--brand-600)}
@@ -125,12 +130,14 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .hero .sub{margin:26px auto 36px;max-width:34em;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#fff;text-wrap:balance}
 .trust{margin:48px auto 0;font-size:14px;line-height:1.6;color:#ffffffeb}
 .trust strong{color:#fff;font-weight:500}
-.logos{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;justify-items:center;gap:14px 32px;margin-top:14px}
+/* A framed logo grid, as on tryspecter.com's "Trusted by 400+ elite firms" strip: thin white lines between the cells */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:1000px;margin:16px auto 0;background:#ffffff2e;border:1px solid #ffffff2e;border-radius:16px;overflow:hidden}
+.logos li{display:grid;place-items:center;height:64px;padding:0 12px;background:var(--brand-600)}
 /* White logos: invert the dark ink to white, and the screen blend drops what was light, so Bain Capital's shaded emblem keeps its shape.
    Brightness first evens out the source files, which run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis). */
-.logos img{display:block;width:auto;height:calc(var(--h) * .75);filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9}
-.l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}.l-bain{--h:26px}.l-goldman{--h:30px}
-@media (min-width:760px){.logos{display:flex;flex-wrap:wrap;gap:16px 44px}.logos img{height:var(--h)}}
+.logos img{display:block;width:auto;height:calc(var(--h) * .75);object-fit:contain;filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9}
+.l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}.l-bain{--h:23px}.l-goldman{--h:30px}
+@media (min-width:760px){.logos{grid-template-columns:repeat(6,minmax(0,1fr))}.logos li{height:76px}.logos img{height:var(--h)}}
 
 /* Hero demo: an AI assistant with Specter connected. It tilts back and settles flat as it scrolls up. */
 .demo{position:relative;max-width:1120px;margin:56px auto 0;padding:0 0 96px}
@@ -212,6 +219,10 @@ html:not(.js) .chat+.chat{display:none}
 .pain h3::before{content:"";flex:none;width:20px;height:2px;margin-top:calc(.675em - 1px);border-radius:2px;background:var(--brand-400)}
 .p-detail{margin-top:8px;max-width:50ch;font-size:16px;line-height:1.6;text-wrap:pretty}
 .p-detail b{color:#fff;font-weight:500}
+/* A customer's own words under the answer, set off by a thin rule (an idea from Harmonic's feature rows) */
+.p-quote{margin-top:20px;max-width:50ch;padding-left:16px;border-left:2px solid #ffffff4d}
+.p-quote p{font-size:15px;line-height:1.55;color:#ffffffe6;text-wrap:pretty}
+.p-quote figcaption{margin-top:8px;font-size:13px;color:#ffffffb3}
 .pain-visual{padding:clamp(12px,2vw,22px);border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f}
 /* On phones the cards keep just the words, so each one fits the screen and the stack can run */
 @media (max-width:639px){.pain-visual{display:none}.pain{--rx:100%;--ry:0%}}
@@ -225,28 +236,43 @@ html:not(.js) .chat+.chat{display:none}
 .rank li{display:flex;align-items:center;gap:10px}
 .rank .r-name{flex:1;min-width:0}
 
-/* 3. How it works: a line runs through the steps and fills as you read down */
-.steps{display:grid;grid-template-columns:1fr;border-top:1px solid var(--g100);padding:12px 0 8px}
-@media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.step{position:relative;padding:28px var(--pad) 32px}
-.step .num{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-family:var(--mono);font-size:13px;color:#fff;background:var(--brand-600);border:1px solid var(--brand-600);box-shadow:0 0 0 5px #fff;transition:background-color .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease)}
-.motion .step:not(.lit) .num{color:var(--g500);background:#fff;border-color:var(--g200)}
-.step:not(:last-child)::before,.step:not(:last-child)::after{content:"";position:absolute;left:calc(var(--pad) + 15px);top:68px;bottom:-20px;width:2px;border-radius:2px;pointer-events:none}
-.step:not(:last-child)::before{background:var(--g100)}
-.step:not(:last-child)::after{background:var(--brand);transform-origin:50% 0;transform:scaleY(var(--f,1))}
+/* 3. How it works: one navy card laid out like a workflow canvas. The steps are linked boxes, and each link fills as you read down. */
+.flow-wrap{padding:8px var(--pad) clamp(40px,5vw,64px)}
+.flow{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,3.4vw,44px);color:#ffffffd9;background:radial-gradient(circle at 1px 1px,#ffffff17 1px,transparent 1.5px) 0 0/28px 28px,radial-gradient(70% 60% at 50% 0,#ffffff12,transparent 70%),linear-gradient(180deg,var(--brand-700),var(--brand-800) 55%,var(--brand-900));background-color:var(--brand-800);border:1px solid #ffffff1a;border-radius:24px;box-shadow:0 1px 2px #212c721f,0 24px 48px -24px #212c7280}
+/* Thin rounded paths in the background, like the wiring on a workflow canvas */
+.flow::before,.flow::after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff2e;pointer-events:none}
+.flow::before{left:14%;top:-72px;width:min(46%,560px);height:120px;border-top:0;border-radius:0 0 36px 36px}
+.flow::after{right:-48px;bottom:-48px;width:260px;height:190px;border-right:0;border-bottom:0;border-radius:36px 0 0 0}
+.steps{--gap:28px;display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@media (min-width:900px){.steps{--gap:48px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* A step box lights up (brighter edge, white icon disc) once the reader gets to it. Lit is the default, so no-JS and reduced motion see every step lit. */
+.step{position:relative;padding:8px;border:1px solid #ffffff59;border-radius:16px;background:#586eff26;transition:border-color .6s var(--ease),background-color .6s var(--ease)}
+.motion .step:not(.lit){border-color:#ffffff1a;background:#0e15404d}
+.node-head{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #ffffff1f;border-radius:10px}
+.node-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--brand-800);background:#fff;transition:background-color .6s var(--ease),color .6s var(--ease)}
+.motion .step:not(.lit) .node-ic{color:#fff;background:#ffffff26}
+.node-ic svg{width:14px;height:14px}
+.step h3{font-size:17px;line-height:1.3;letter-spacing:-.015em;color:#fff}
+.node-n{margin-left:auto;font-family:var(--mono);font-size:12px;color:#ffffffcc}
+.step p{padding:14px 10px 6px;font-size:15px;line-height:1.6;text-wrap:pretty}
+.url-box{margin:8px 10px 6px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff14;padding:9px 12px}
+.url-box code{font-family:var(--mono);font-size:13px;color:#fff;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+/* The links between the boxes: down the left on phones, straight across on wider screens. Each fills white as you read down. */
+.step:not(:last-child)::before,.step:not(:last-child)::after{content:"";position:absolute;left:31px;top:100%;width:2px;height:calc(var(--gap) + 2px);border-radius:2px;pointer-events:none}
+.step:not(:last-child)::before{background:#ffffff33}
+.step:not(:last-child)::after{background:#fff;transform-origin:50% 0;transform:scaleY(var(--f,1))}
 @media (min-width:900px){
-  .step:not(:last-child)::before,.step:not(:last-child)::after{top:43px;bottom:auto;left:calc(var(--pad) + 44px);right:calc(12px - var(--pad));width:auto;height:2px}
+  .step:not(:last-child)::before,.step:not(:last-child)::after{left:100%;top:29px;width:calc(var(--gap) + 2px);height:2px}
   .step:not(:last-child)::after{transform-origin:0 50%;transform:scaleX(var(--f,1))}
 }
-.step h3{margin-top:18px;font-size:19px;line-height:1.3;letter-spacing:-.015em}
-.step p{margin-top:6px;max-width:34ch;font-size:15px;line-height:1.6}
-.url-box{margin-top:16px;max-width:34ch;border:1px solid var(--g200);border-radius:10px;background:var(--g50);padding:9px 12px}
-.url-box code{font-family:var(--mono);font-size:13px;color:var(--g900);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.try{border-top:1px solid var(--g100);padding:28px var(--pad) 30px}
-.try-label{margin-bottom:14px;font-size:14px;color:var(--g500)}
+.try{margin-top:clamp(28px,3.4vw,40px);padding-top:clamp(22px,2.6vw,28px);border-top:1px solid #ffffff1f}
+.try-label{margin-bottom:14px;font-size:14px;color:#ffffffbf}
 .prompts{display:flex;flex-wrap:wrap;gap:10px}
-.prompts li{font-size:15px;line-height:1.4;color:var(--g900);background:var(--g100);padding:10px 14px;border-radius:14px 14px 4px 14px}
-.works{margin-top:18px;font-size:14px;color:var(--g500)}
+.prompts li{font-size:15px;line-height:1.4;color:#fff;background:#ffffff14;border:1px solid #ffffff1f;padding:10px 14px;border-radius:14px 14px 4px 14px}
+/* The parts you'd swap for your own, shown as chips (like Harmonic's query builder): names solid, placeholders dashed */
+.tok{display:inline-block;padding:0 7px;border-radius:6px;font-weight:500;color:var(--brand-800);background:#fff}
+.tok-var{color:#fff;background:transparent;box-shadow:inset 0 0 0 1px #ffffff8c}
+.works{margin-top:18px;font-size:14px;color:#ffffffbf}
 .how-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px var(--pad);border-top:1px solid var(--g100);background:linear-gradient(90deg,var(--brand-50),#fff 70%)}
 .how-cta p{font-size:16px;color:var(--g700)}
 .how-cta strong{color:var(--g950);font-weight:500}
@@ -275,11 +301,21 @@ html:not(.js) .chat+.chat{display:none}
 .stat p{font-size:15px;line-height:1.55;text-wrap:pretty}
 .stat figcaption{font-size:13px;color:var(--g500)}
 .motion .side .stat+.stat{transition-delay:.12s}
-.pull{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--g100);padding:72px var(--pad);text-align:center}
-.pull::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 63px,#586eff14 64px 65px);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent)}
-.pull blockquote{max-width:30ch;margin:0 auto;text-wrap:balance;font-size:clamp(22px,2.6vw,32px);line-height:1.35;letter-spacing:-.02em;color:var(--g950);font-weight:400}
-.pull mark{background:linear-gradient(#586eff29,#586eff29);color:inherit;padding:0 3px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pull figcaption{margin-top:16px;font-size:14px;color:var(--g500)}
+/* The quote wall: the investor quotes from tryspecter.com's "Powering over 400 teams" section, in that section's style:
+   white cards on a hatched panel, with Specter's own highlight on the key phrase. Two by two on desktop, so no card is left half empty. */
+.wall{border-top:1px solid var(--g100);padding:clamp(24px,4vw,48px) var(--pad);background:repeating-linear-gradient(-45deg,var(--g100) 0 1px,transparent 1px 9px)}
+.quotes{display:grid;gap:16px}
+@media (min-width:900px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.quotes>li{display:flex}
+.q{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(22px,2.6vw,32px);background:#fff;border:1px solid var(--g200)}
+.q blockquote p{font-size:clamp(16px,1.25vw,18px);line-height:1.55;letter-spacing:-.005em;color:var(--g900);text-wrap:pretty}
+.q mark{color:inherit;background:linear-gradient(#586eff29,#586eff29);border-radius:3px;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.q figcaption{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:var(--g500)}
+.q figcaption b{display:block;font-size:14px;font-weight:500;color:var(--g900)}
+.who{display:flex;flex:none}
+.who .ini{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600;color:var(--brand-700);background:var(--brand-50);border:1px solid var(--brand-100)}
+.who img{width:36px;height:36px;margin-left:-8px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--g200)}
+.motion .quotes>li:nth-child(2) .q{transition-delay:.08s}.motion .quotes>li:nth-child(3) .q{transition-delay:.16s}.motion .quotes>li:nth-child(4) .q{transition-delay:.24s}
 
 /* 5. FAQ */
 .faq{border-top:1px solid var(--g100)}
@@ -393,6 +429,14 @@ html:not(.js) .chat+.chat{display:none}
   <defs>
     <symbol id="i-check" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
     <symbol id="i-replay" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M2.6 2.4v2.9h2.9"/></symbol>
+    <!-- Section-label and step icons -->
+    <symbol id="i-bubble" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 2.75h10c.69 0 1.25.56 1.25 1.25v6c0 .69-.56 1.25-1.25 1.25H7.6l-3.35 2.5v-2.5H3c-.69 0-1.25-.56-1.25-1.25V4c0-.69.56-1.25 1.25-1.25z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="3.6" cy="3.6" r="1.85"/><circle cx="12.4" cy="12.4" r="1.85"/><path d="M5.45 3.6h5.3a2.2 2.2 0 0 1 0 4.4h-5.5a2.2 2.2 0 0 0 0 4.4h5.3"/></g></symbol>
+    <symbol id="i-seal" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M5.4 8.2l1.8 1.8 3.4-3.7"/></g></symbol>
+    <symbol id="i-question" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5.6 5.9a2.5 2.5 0 1 1 3.6 2.25c-.75.36-1.2.9-1.2 1.7v.35"/><circle cx="8" cy="12.7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 1.75v3M10 1.75v3M4.25 4.75h7.5v2.5a3.75 3.75 0 0 1-7.5 0zM8 11v3.25"/></symbol>
+    <symbol id="i-key" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.25" cy="10.75" r="3"/><path d="M7.4 8.6l6.35-6.35M11.5 4.5l1.75 1.75"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4l3.35 3.35"/></g></symbol>
   </defs>
 </svg>
 
@@ -495,7 +539,7 @@ html:not(.js) .chat+.chat{display:none}
   <!-- 2. THE PROBLEM: four pains in the investor's own words, each with Specter's answer -->
   <section class="sec" id="problem" aria-labelledby="problem-title">
     <div class="sec-head">
-      <p class="eyebrow">Sound familiar?</p>
+      <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-bubble"/></svg></i>Sound familiar?</p>
       <div class="head-body" data-reveal>
         <h2 class="h2" id="problem-title">ChatGPT and Claude know the public web. <span class="muted">The best founders aren’t on it yet.</span></h2>
       </div>
@@ -550,6 +594,10 @@ html:not(.js) .chat+.chat{display:none}
           <p class="p-pain">Warm intros only take you so far.</p>
           <h3>Reach out cold, with a reason</h3>
           <p class="p-detail">Every signal is scored 1–10, so you know who to call first and why. Venture Stars brought <b>nearly 30%</b> of the founders they reached cold onto a call.</p>
+          <figure class="p-quote">
+            <blockquote><p>“Warm intros only take you so far, so we built a cold outreach engine with Specter to get the right deals into the pipeline.”</p></blockquote>
+            <figcaption>Raphael Budday, Principal at Venture Stars</figcaption>
+          </figure>
         </div>
         <div class="pain-visual" aria-hidden="true">
           <div class="mini">
@@ -565,42 +613,43 @@ html:not(.js) .chat+.chat{display:none}
     </ol>
   </section>
 
-  <!-- 3. HOW IT WORKS -->
+  <!-- 3. HOW IT WORKS: the three setup steps as linked boxes on one navy card, then what to ask -->
   <section class="sec" id="how" aria-labelledby="how-title">
     <div class="sec-head">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-route"/></svg></i>How it works</p>
       <div class="head-body" data-reveal>
         <h2 class="h2" id="how-title">How to use ChatGPT or Claude for deal sourcing</h2>
-        <p class="lead"><strong>Three steps, nothing to install.</strong> Then ask like you’d brief an associate.</p>
+        <p class="lead"><strong>Three steps, nothing to install.</strong> Then ask like you’d brief an associate. Live data on founders, companies and investors, and who on your team knows them, without leaving the chat.</p>
       </div>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="num">1</span>
-        <h3>Add the connector</h3>
-        <p>Add this URL as a custom connector in Claude or ChatGPT.</p>
-        <div class="url-box"><code>https://mcp.tryspecter.com/mcp</code></div>
-      </li>
-      <li class="step">
-        <span class="num">2</span>
-        <h3>Sign in</h3>
-        <p>Use your Specter account. Your workspace comes with you.</p>
-      </li>
-      <li class="step">
-        <span class="num">3</span>
-        <h3>Ask</h3>
-        <p>Ask in plain English. Answers come from Specter’s live records, not your AI’s memory.</p>
-      </li>
-    </ol>
-    <div class="try">
-      <p class="try-label" id="try-label">Ask things like:</p>
-      <ul class="prompts" aria-labelledby="try-label">
-        <li>Who left OpenAI or Stripe this month to start a company?</li>
-        <li>Which seed-stage AI startups are gaining investor interest?</li>
-        <li>Brief me on [company]: team, funding, competitors.</li>
-        <li>Who on my team knows the founders of [company]?</li>
-      </ul>
-      <p class="works">Works with Claude, ChatGPT, Cursor, Windsurf, OpenCode or any MCP client.</p>
+    <div class="flow-wrap">
+      <div class="flow" data-reveal>
+        <ol class="steps">
+          <li class="step">
+            <div class="node-head"><span class="node-ic" aria-hidden="true"><svg><use href="#i-plug"/></svg></span><h3>Add the connector</h3><span class="node-n" aria-hidden="true">01</span></div>
+            <p>Add this URL as a custom connector in Claude or ChatGPT.</p>
+            <div class="url-box"><code>https://mcp.tryspecter.com/mcp</code></div>
+          </li>
+          <li class="step">
+            <div class="node-head"><span class="node-ic" aria-hidden="true"><svg><use href="#i-key"/></svg></span><h3>Sign in</h3><span class="node-n" aria-hidden="true">02</span></div>
+            <p>Use your Specter account. Your workspace comes with you.</p>
+          </li>
+          <li class="step">
+            <div class="node-head"><span class="node-ic" aria-hidden="true"><svg><use href="#i-search"/></svg></span><h3>Ask</h3><span class="node-n" aria-hidden="true">03</span></div>
+            <p>Ask in plain English. Answers come from Specter’s live records, not your AI’s memory.</p>
+          </li>
+        </ol>
+        <div class="try">
+          <p class="try-label" id="try-label">Ask things like:</p>
+          <ul class="prompts" aria-labelledby="try-label">
+            <li>Who left <span class="tok">OpenAI</span> or <span class="tok">Stripe</span> this month to start a company?</li>
+            <li>Which <span class="tok">seed-stage AI</span> startups are gaining investor interest?</li>
+            <li>Brief me on <span class="tok tok-var">[company]</span>: team, funding, competitors.</li>
+            <li>Who on my team knows the founders of <span class="tok tok-var">[company]</span>?</li>
+          </ul>
+          <p class="works">Works with Claude, ChatGPT, Cursor, Windsurf, OpenCode or any MCP client.</p>
+        </div>
+      </div>
     </div>
     <div class="how-cta">
       <p><strong>No Specter account yet?</strong> Start with a <span class="nw">15-minute</span> demo, then try it free for seven days.</p>
@@ -611,7 +660,7 @@ html:not(.js) .chat+.chat{display:none}
   <!-- 4. PROOF -->
   <section class="sec" id="proof" aria-labelledby="proof-title">
     <div class="sec-head">
-      <p class="eyebrow">Proof</p>
+      <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-seal"/></svg></i>Proof</p>
       <div class="head-body" data-reveal>
         <h2 class="h2" id="proof-title">Early-stage funds already source with Specter.</h2>
       </div>
@@ -635,16 +684,33 @@ html:not(.js) .chat+.chat{display:none}
         </figure>
       </div>
     </div>
-    <figure class="pull" data-reveal>
-      <blockquote>“I think Specter will become <mark>table stakes for any fund that wants to be in the top quartile</mark>.”</blockquote>
-      <figcaption>Richard Dulude, Partner at Underscore VC</figcaption>
-    </figure>
+    <!-- The quotes from tryspecter.com's "Powering over 400 teams in VC, PE, M&A and GTM" section, copied exactly, with the phrase Specter highlights. Fund logos from tryspecter.com; initials instead of headshots. -->
+    <div class="wall">
+      <ul class="quotes">
+        <li><figure class="q" data-reveal>
+          <blockquote><p>“<mark>Now we spend far less time on infrastructure</mark> and spend more of our time building those relationships and investing behind the best founders in our ecosystems. I think Specter will become table stakes for any fund that wants to be in the top quartile.”</p></blockquote>
+          <figcaption><span class="who" aria-hidden="true"><span class="ini">RD</span><img src="assets/logos/funds/underscore-vc.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Richard Dulude</b>Partner at Underscore VC</span></figcaption>
+        </figure></li>
+        <li><figure class="q" data-reveal>
+          <blockquote><p>“<mark>In a short period of time, Specter has become an integral part</mark> of how we ensure we have 100% coverage of the markets we operate in.”</p></blockquote>
+          <figcaption><span class="who" aria-hidden="true"><span class="ini">GH</span><img src="assets/logos/funds/leaders-fund.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Gideon Hayden</b>Partner at Leaders Fund</span></figcaption>
+        </figure></li>
+        <li><figure class="q" data-reveal>
+          <blockquote><p>“<mark>We continually evaluate tools on the market, and Specter repeatedly stands out</mark> with its highly differentiated UX and comprehensive data.”</p></blockquote>
+          <figcaption><span class="who" aria-hidden="true"><span class="ini">AG</span><img src="assets/logos/funds/moonfire.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Andrea Gurnari</b>Partner at Moonfire</span></figcaption>
+        </figure></li>
+        <li><figure class="q" data-reveal>
+          <blockquote><p>“<mark>Specter has been a useful addition to our sourcing stack</mark> - it’s surfaced interesting companies we might have otherwise missed and helps keep our pipeline fresh.”</p></blockquote>
+          <figcaption><span class="who" aria-hidden="true"><span class="ini">DY</span><img src="assets/logos/funds/bonfire-ventures.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Dominique Yadegar</b>VP at Bonfire Ventures</span></figcaption>
+        </figure></li>
+      </ul>
+    </div>
   </section>
 
   <!-- 5. FAQ: the questions early-stage VCs ask, each answer identical to the FAQPage structured data -->
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="sec-head">
-      <p class="eyebrow">FAQ</p>
+      <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-question"/></svg></i>FAQ</p>
       <div class="head-body" data-reveal>
         <h2 class="h2" id="faq-title">What early-stage VCs ask about AI deal sourcing</h2>
       </div>
@@ -733,7 +799,7 @@ html:not(.js) .chat+.chat{display:none}
 
   // 1. Scroll: the header turns blue while it sits on a blue band, and shows reading progress. Then depth:
   //    the hero glow drifts slower than the page, the product window settles flat, each pain card sinks as
-  //    the next slides over it, and the line through the setup steps fills as you read. Nothing moves with reduced motion.
+  //    the next slides over it, and the links between the setup steps fill as you read. Nothing moves with reduced motion.
   var header = doc.querySelector('.site-header'), glow = doc.querySelector('.glow'), stage = doc.querySelector('.stage'), fin = doc.querySelector('.final');
   var stack = doc.querySelector('.stack'), cards = stack ? [].slice.call(stack.children) : [];
   var stepsBox = doc.querySelector('.steps'), steps = stepsBox ? [].slice.call(stepsBox.children) : [];
