@@ -414,30 +414,53 @@ html:not(.js) .chat+.chat{display:none}
 .stat .by{display:flex;align-items:center;gap:10px}
 .by img{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--g100)}
 .motion .side .stat+.stat{transition-delay:.12s}
-/* The quote wall: the investor quotes from tryspecter.com's "Powering over 400 teams" section, in that section's style:
-   white cards on a hatched panel, with Specter's own highlight on the key phrase. Two by two on desktop, so no card is left half empty. */
-.wall{border-top:1px solid var(--g100);padding:clamp(24px,4vw,48px) var(--pad);background:repeating-linear-gradient(-45deg,var(--g100) 0 1px,transparent 1px 9px)}
-.quotes{display:grid;gap:16px}
+/* The quote wall: the investor quotes from tryspecter.com's "Powering over 400 teams" section, word for word, with the phrase
+   Specter highlights. They sit on a navy stage, like How it works, so they stand out: a light runs round each card's edge,
+   a sheen crosses it now and then, and on a mouse the card tilts toward the pointer under a soft spotlight. Two by two on desktop. */
+@property --lamp{syntax:"<number>";inherits:true;initial-value:0}
+.wall{border-top:1px solid var(--g100);padding:clamp(20px,4vw,48px) var(--pad)}
+.quotes{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:16px;padding:clamp(14px,3.4vw,44px);background:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 1.5px) 0 0/28px 28px,radial-gradient(80% 70% at 50% 0,#586eff38,transparent 70%),linear-gradient(180deg,var(--brand-900),#161d52);background-color:var(--brand-900);border:1px solid #ffffff1a;border-radius:24px;box-shadow:0 1px 2px #212c721f,0 24px 48px -24px #212c7280}
 @media (min-width:900px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.quotes::before,.quotes::after{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none}
+.quotes::before{left:-22%;top:-48%;background:radial-gradient(closest-side,#586eff5c,transparent)}
+.quotes::after{right:-26%;bottom:-52%;background:radial-gradient(closest-side,#909fff3d,transparent)}
 .quotes>li{display:flex}
-.q{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(22px,2.6vw,32px);background:#fff;border:1px solid var(--g200)}
-.q blockquote p{font-size:clamp(16px,1.25vw,18px);line-height:1.55;letter-spacing:-.005em;color:var(--g900);text-wrap:pretty}
-.q mark{color:inherit;background:linear-gradient(#586eff29,#586eff29);border-radius:3px;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.q figcaption{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:var(--g500)}
-.q figcaption b{display:block;font-size:14px;font-weight:500;color:var(--g900)}
-/* Each investor's headshot with their fund's logo tucked beside it, the pairing tryspecter.com uses */
+.q{position:relative;isolation:isolate;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:clamp(22px,2.6vw,34px);color:#ffffffe6;background:#ffffff2e;border-radius:18px;box-shadow:0 18px 40px -22px #070b30}
+/* The edge light: a bright arc on a turning disc, seen only through the 1px rim the card face leaves */
+.q::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;rotate:var(--edge,0deg);background:conic-gradient(transparent 0 72%,#909fff 84%,#fff 87.5%,#909fff 91%,transparent)}
+.q::after{content:"";position:absolute;z-index:-1;inset:1px;border-radius:17px;background:radial-gradient(440px circle at var(--sx,50%) var(--sy,0),rgb(255 255 255 / calc(var(--lamp) * .1)),transparent 65%),linear-gradient(165deg,var(--brand-800),#232e78 72%)}
+.q>blockquote,.q>figcaption{position:relative}
+/* The quote's own opening mark, set large in lavender with a blue glow on a line of its own; the closing mark stays in the text */
+.q .oq{display:block;width:fit-content;height:1em;margin:-.14em 0 -.5em -.05em;font-size:clamp(68px,6vw,84px);line-height:1;font-weight:600;letter-spacing:0;color:var(--brand-200);text-shadow:0 4px 18px #586effb3}
+.q blockquote p{font-size:clamp(16px,1.25vw,18px);line-height:1.55;letter-spacing:-.005em;color:#ffffffeb;text-wrap:pretty}
+.q mark{color:#fff;font-weight:500;background:linear-gradient(var(--brand-600),var(--brand-600));border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.q figcaption{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:#ffffffb3}
+.q figcaption b{display:block;font-size:14px;font-weight:500;color:#fff}
+/* Each investor's headshot in a lit ring, with their fund's logo tucked beside it: the pairing tryspecter.com uses */
 .who{display:flex;align-items:center;flex:none}
-.who .face{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--g100)}
-.who .fund{width:40px;height:40px;margin-left:-10px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--g200);transition:translate .4s var(--ease)}
-.q{transition:border-color .4s ease}
-.q:hover{border-color:var(--g300)}
-.motion .q{transition:opacity 1s var(--ease) var(--qd,0s),transform 1s var(--ease) var(--qd,0s),filter 1s var(--ease) var(--qd,0s),translate .4s var(--ease),box-shadow .4s var(--ease),border-color .4s ease}
-.motion .quotes>li:nth-child(2) .q{--qd:.08s}.motion .quotes>li:nth-child(3) .q{--qd:.16s}.motion .quotes>li:nth-child(4) .q{--qd:.24s}
-.motion .q:hover{translate:0 -4px;box-shadow:var(--lift)}
+.who .face{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--g100);box-shadow:0 0 0 2px #232e78,0 0 0 3.5px #909fffcc;transition:box-shadow .4s ease}
+.who .fund{width:40px;height:40px;margin-left:-8px;border-radius:50%;border:2px solid #232e78;object-fit:cover;background:#fff;transition:translate .4s var(--ease)}
+.sheen{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:36%;background:linear-gradient(90deg,transparent,#ffffff12 40%,#ffffff29 50%,#ffffff12 60%,transparent);transform:skewX(-18deg);translate:-160% 0}
+.motion .q{transition:opacity 1s var(--ease) var(--qd,0s),transform 1.1s var(--ease) var(--qd,0s),filter 1s var(--ease) var(--qd,0s),translate .4s var(--ease),box-shadow .4s var(--ease),--lamp .4s ease}
+.motion .q:not(.in){transform:perspective(1000px) translate3d(0,56px,0) rotateX(16deg) scale(.95)}
+.motion .quotes>li:nth-child(2) .q{--qd:.1s}.motion .quotes>li:nth-child(3) .q{--qd:.2s}.motion .quotes>li:nth-child(4) .q{--qd:.3s}
+.motion .q.in::before{animation:edge-run 9s linear calc(var(--qd,0s) * -12) infinite;animation-play-state:var(--play,paused)}
+.motion .q.in .sheen::before{animation:sheen-x 10s var(--ease) calc(1.2s + var(--qd,0s) * 4) infinite;animation-play-state:var(--play,paused)}
+.motion .q .oq{transform-origin:20% 40%;transition:transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--qd,0s) + .35s),opacity .5s ease calc(var(--qd,0s) + .35s)}
+.motion .q:not(.in) .oq{opacity:0;transform:scale(.3) rotate(-24deg)}
+.motion .q:hover{translate:0 -6px;box-shadow:0 30px 60px -26px #040824,0 0 36px -10px #586effa6}
 .motion .q:hover .fund{translate:6px 0}
-/* The highlight draws in once the card is on screen */
-.motion .q mark{background-repeat:no-repeat;background-size:0 100%;transition:background-size 1.1s var(--ease) calc(var(--qd,0s) + .55s)}
-.motion .q.in mark{background-size:100% 100%}
+.motion .q:hover .face{box-shadow:0 0 0 2px #232e78,0 0 0 3.5px #fff,0 0 20px 2px #586effcc}
+.motion .q.in.hot{--lamp:1;transform:perspective(1000px) rotateX(calc(var(--ty,0) * -5deg)) rotateY(calc(var(--tx,0) * 5deg));transition:opacity 1s var(--ease),transform .3s ease-out,filter 1s var(--ease),translate .4s var(--ease),box-shadow .4s var(--ease),--lamp .4s ease}
+/* The highlight draws in once the card is on screen, then glows */
+.motion .q mark{background-repeat:no-repeat;background-size:0 100%;transition:background-size 1.1s var(--ease) calc(var(--qd,0s) + .55s),box-shadow 1s ease calc(var(--qd,0s) + 1.4s)}
+.motion .q.in mark{background-size:100% 100%;box-shadow:0 0 22px -6px #586eff}
+.motion .quotes::before{animation:drift 16s ease-in-out infinite alternate;animation-play-state:var(--play,paused)}
+.motion .quotes::after{animation:drift 21s ease-in-out -7s infinite alternate-reverse;animation-play-state:var(--play,paused)}
+@keyframes edge-run{to{rotate:calc(var(--edge,0deg) + 360deg)}}
+@keyframes sheen-x{0%{translate:-160% 0}18%,100%{translate:420% 0}}
+@keyframes drift{to{translate:20% 16%}}
 
 /* 6. FAQ */
 .faq{border-top:1px solid var(--g100)}
@@ -993,19 +1016,19 @@ html:not(.js) .chat+.chat{display:none}
     <div class="wall">
       <ul class="quotes">
         <li><figure class="q" data-reveal>
-          <blockquote><p>“<mark>Now we spend far less time on infrastructure</mark> and spend more of our time building those relationships and investing behind the best founders in our ecosystems. I think Specter will become table stakes for any fund that wants to be in the top quartile.”</p></blockquote>
+          <blockquote><p><span class="oq">“</span><mark>Now we spend far less time on infrastructure</mark> and spend more of our time building those relationships and investing behind the best founders in our ecosystems. I think Specter will become table stakes for any fund that wants to be in the top quartile.”</p></blockquote>
           <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/richard-dulude.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/underscore-vc.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Richard Dulude</b>Partner at Underscore VC</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
-          <blockquote><p>“<mark>In a short period of time, Specter has become an integral part</mark> of how we ensure we have 100% coverage of the markets we operate in.”</p></blockquote>
+          <blockquote><p><span class="oq">“</span><mark>In a short period of time, Specter has become an integral part</mark> of how we ensure we have 100% coverage of the markets we operate in.”</p></blockquote>
           <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/gideon-hayden.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/leaders-fund.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Gideon Hayden</b>Partner at Leaders Fund</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
-          <blockquote><p>“<mark>We continually evaluate tools on the market, and Specter repeatedly stands out</mark> with its highly differentiated UX and comprehensive data.”</p></blockquote>
+          <blockquote><p><span class="oq">“</span><mark>We continually evaluate tools on the market, and Specter repeatedly stands out</mark> with its highly differentiated UX and comprehensive data.”</p></blockquote>
           <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/andrea-gurnari.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/moonfire.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Andrea Gurnari</b>Partner at Moonfire</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
-          <blockquote><p>“<mark>Specter has been a useful addition to our sourcing stack</mark> - it’s surfaced interesting companies we might have otherwise missed and helps keep our pipeline fresh.”</p></blockquote>
+          <blockquote><p><span class="oq">“</span><mark>Specter has been a useful addition to our sourcing stack</mark> - it’s surfaced interesting companies we might have otherwise missed and helps keep our pipeline fresh.”</p></blockquote>
           <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/dominique-yadegar.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/bonfire-ventures.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Dominique Yadegar</b>VP at Bonfire Ventures</span></figcaption>
         </figure></li>
       </ul>
@@ -1328,6 +1351,8 @@ html:not(.js) .chat+.chat{display:none}
   var fin = doc.querySelector('.final');
   if (fin) deco(fin, 'waves', '<i></i><i></i><i></i>');
   all('.steps > .step:not(:last-child)').forEach(function(s){ deco(s, 'pulse'); });
+  // A sheen that crosses each quote card now and then, painted under its text
+  all('.q').forEach(function(q){ q.insertBefore(deco(q, 'sheen'), q.firstChild); });
 
   // Card 4: the rows start out of order and re-sort by score. --pitch is the distance from one row to the next.
   var pitch = function(){
@@ -1363,7 +1388,7 @@ html:not(.js) .chat+.chat{display:none}
     el.classList.toggle('run', on);
     all('svg.smil', el).forEach(function(s){ if (s.pauseAnimations) { if (on) s.unpauseAnimations(); else s.pauseAnimations(); } });
   };
-  var runners = all('.hero, .pain, .flow, .tile, .final');
+  var runners = all('.hero, .pain, .flow, .tile, .final, .wall');
   if (hasIO) {
     var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ setRun(e.target, e.isIntersecting); }); }, { rootMargin: '80px 0px' });
     runners.forEach(function(el){ rio.observe(el); });
@@ -1427,6 +1452,19 @@ html:not(.js) .chat+.chat{display:none}
       hero.addEventListener('pointerleave', function(){ lit = false; hero.style.setProperty('--spot', '0'); });
     }
     all('.pain, .flow').forEach(function(el){ deco(el, 'spot'); follow(el, '--sx', '--sy'); });
+    // Quote cards tilt a few degrees toward the pointer, with a spotlight where it is
+    all('.q').forEach(function(q){
+      var tx = 0, ty = 0, sx = 0, sy = 0;
+      var paint = frameOnce(function(){ q.style.setProperty('--tx', tx); q.style.setProperty('--ty', ty); q.style.setProperty('--sx', sx + 'px'); q.style.setProperty('--sy', sy + 'px'); });
+      q.addEventListener('pointerenter', function(){ q.classList.add('hot'); });
+      q.addEventListener('pointermove', function(e){
+        var r = q.getBoundingClientRect();
+        sx = Math.round(e.clientX - r.left); sy = Math.round(e.clientY - r.top);
+        tx = Math.max(-1, Math.min(1, sx / r.width * 2 - 1)).toFixed(3); ty = Math.max(-1, Math.min(1, sy / r.height * 2 - 1)).toFixed(3);
+        paint();
+      });
+      q.addEventListener('pointerleave', function(){ q.classList.remove('hot'); tx = 0; ty = 0; paint(); });
+    });
     all('.btn').forEach(function(b){
       var x = 0, y = 0, paint = frameOnce(function(){ b.style.setProperty('--bx', x + 'px'); b.style.setProperty('--by', y + 'px'); });
       b.addEventListener('pointermove', function(e){
