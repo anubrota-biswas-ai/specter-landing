@@ -17,9 +17,9 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Setup in 3 steps | "Claude Desktop and ChatGPT take it as a custom connector; Claude Code adds it with one command." / "Authenticate with your Specter account when prompted." / "Your agent discovers the tools on its own" | [/mcp](https://www.tryspecter.com/mcp) |
 | Your workspace comes with you | "Your workspace, permissions, and usage settings follow you into the agent." | [/mcp](https://www.tryspecter.com/mcp) |
 | Plain English; your AI picks the tools | "Ask in plain English and the client picks the right tools in the right order" | [/mcp](https://www.tryspecter.com/mcp) |
-| Live data, not the model's memory | "Every answer comes from the current Specter record: metrics, funding, headcount, and signals as they stand today, not as your model last saw them." | [/mcp](https://www.tryspecter.com/mcp) |
+| Answers come from Specter's live records, not your AI's memory | "Every answer comes from the current Specter record: metrics, funding, headcount, and signals as they stand today, not as your model last saw them." | [/mcp](https://www.tryspecter.com/mcp) |
 | Writes need your OK; five write tools build lists and saved searches | "every write tool asks for confirmation first" / "5 write tools that build lists and saved searches back in your workspace" | [/mcp](https://www.tryspecter.com/mcp) |
-| Saved searches show only what's new since you last looked | "Saved-search pulls return only what's new since the last read." / "Persist any search to your workspace and pull it on a cadence. Each pull returns only what's new since the last read…" | [/mcp](https://www.tryspecter.com/mcp) |
+| Never the same name twice; saved searches show only what's new since you last looked | "Saved-search pulls return only what's new since the last read." / "Each pull returns only what's new since the last read, so a recurring check never shows the same record twice." | [/mcp](https://www.tryspecter.com/mcp) |
 | Saved searches surface investor interest (chat tab 2) | "Pull new results from your saved searches to stay on top of launches, investor interest, and talent moves" | [MCP launch post](https://www.tryspecter.com/blog/new-specter-mcp-server) |
 | Prompt: "Brief me on [company]" | "Full profiles formatted like investment memos, plus competitors, funding…" | [/mcp](https://www.tryspecter.com/mcp) |
 | Prompt: "Who on my team knows the founders" | "checking your team's network — run as tools behind every prompt" / "See who on your team already knows the founder." | [/integrations](https://www.tryspecter.com/integrations), [/pricing](https://www.tryspecter.com/pricing) |
@@ -29,14 +29,14 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 
 | Claim on the page | Exact source wording | Source |
 | --- | --- | --- |
-| 1,000+ talent signals a day | "Specter delivers you 1,000+ talent signals a day: from new stealth founders, unicorn and Fortune-500 spinouts, fresh YC founders and applicants." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
-| Flagged the day they're detected | "We flag these for you the day they're detected, so you reach stealth founders before anyone else." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
-| Every signal is scored 1–10. Start at the top. | "Every signal is stamped the day it's detected and scored 1–10 for confidence… Rank a day's feed before reading a single profile." / interest: "Each signal is dated and scored 1-10 for strength" | [/signals/talent](https://www.tryspecter.com/signals/talent), [/signals/interest](https://www.tryspecter.com/signals/interest) |
+| 1,000+ talent signals a day (talent signals, not 1,000+ new founders) | "Specter delivers you 1,000+ talent signals a day: from new stealth founders, unicorn and Fortune-500 spinouts, fresh YC founders and applicants." / "1,000+ talent signals a day — new founders, stealth activity, job changes, and promotions" | [/signals/talent](https://www.tryspecter.com/signals/talent), [homepage](https://www.tryspecter.com/) |
+| Your AI sees new founders the day Specter flags them | "We flag these for you the day they're detected, so you reach stealth founders before anyone else." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
+| Every signal is scored 1–10. Call the 10/10s first. | "Every signal is stamped the day it's detected and scored 1–10 for confidence… Rank a day's feed before reading a single profile." / interest: "Each signal is dated and scored 1-10 for strength" | [/signals/talent](https://www.tryspecter.com/signals/talent), [/signals/interest](https://www.tryspecter.com/signals/interest) |
 | Each talent signal shows how many months it beat the announcement | "Every signal is stamped with how many months it beat the public announcement." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
 | Prompt: leavers from OpenAI or Stripe | "Save a tracker for OpenAI, Stripe, or any company whose alumni you want to meet first." | [/signals/talent](https://www.tryspecter.com/signals/talent) |
 | 7,000+ interest signals a week | "7,000+ interest signals a week — VC, PE, and M&A interest mapped to the companies you follow." | [homepage](https://www.tryspecter.com/) |
 | Interest signals name who's circling | "Which investors are showing interest, named on every signal: funds, angels, banks, and the people around them." | [/signals/interest](https://www.tryspecter.com/signals/interest) |
-| Often weeks before a round | "Signals often land weeks before a round or acquisition goes public" | [/signals/interest](https://www.tryspecter.com/signals/interest) |
+| Often weeks before the round is announced | "often weeks before a round or acquisition is announced" / "Signals often land weeks before a round or acquisition goes public, so you're in the conversation first." | [/signals/interest](https://www.tryspecter.com/signals/interest) |
 
 ## Pricing and next step
 
@@ -45,7 +45,7 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | MCP costs nothing extra; 100 free calls a day across all 29 tools | "Does Specter MCP cost extra? No. Every user gets 100 free tool calls a day across all 29 tools." | [/pricing](https://www.tryspecter.com/pricing) |
 | Resets daily | "Every user gets 100 calls a day at no cost, resetting daily." | [/mcp](https://www.tryspecter.com/mcp) |
 | Admin decides on credit use past the allowance | "Past the daily allowance a workspace admin can let calls draw on your team's API credits at per-tool rates or keep that switched off." | [/pricing](https://www.tryspecter.com/pricing) |
-| MCP included with every seat | "Platform (per seat: … CRM sync and Specter MCP)" | [llms.txt](https://www.tryspecter.com/llms.txt) |
+| MCP included with every seat (hero and final notes) | "Platform (per seat: … CRM sync and Specter MCP)" | [llms.txt](https://www.tryspecter.com/llms.txt) |
 | Lookups, lists and saved searches never use credits | "The essentials never draw credits at all: resolving a company, person or investor and creating or managing lists and saved searches." | [/pricing](https://www.tryspecter.com/pricing) |
 | No public price list; plans per seat, sized on a call | "No public price list" / "Specter sizes plans on a call" | [llms.txt](https://www.tryspecter.com/llms.txt), [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook) |
 | 15-minute demo | "/contact: Book a 15-minute demo." | [llms.txt](https://www.tryspecter.com/llms.txt) |

@@ -7,8 +7,8 @@
 **Why the page fits**
 - The first line names them, and the headline is their goal: find founders before they raise, inside the assistant they already use.
 - The hero shows the job: a chat that finds new stealth founders, then the investors already circling (Specter's own sample records).
-- "Sound familiar?" names four moments they know, like a Monday pipeline meeting with last week's names. One switch flips each to what changes with Specter.
-- One next step, "Book a 15-min demo", with the risk taken out: 15-minute call, free trial, 100 free tool calls a day. The email pre-fills Specter's demo form.
+- "Sound familiar?" names four moments they know, and one switch flips each to its fix in the same words: "Monday pipeline meeting. Same names as last week." becomes "Never the same name twice."
+- One next step, "Book a 15-min demo", with the risk taken out: 15-minute call, free trial, MCP included with every seat. The email pre-fills Specter's demo form.
 - Every fact is from tryspecter.com, with sources in fact-sheet.md.
 
 **How it's built to show up**
