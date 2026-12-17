@@ -2,6 +2,8 @@
 
 A one-page landing page for the Specter Growth Marketer Challenge, Part 3. It's a concept page, not an official Specter page.
 
+**Live:** https://anubrota-biswas-ai.github.io/specter-landing/
+
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole page: HTML, CSS and a little JavaScript in one file. No build step. |
@@ -11,13 +13,13 @@ A one-page landing page for the Specter Growth Marketer Challenge, Part 3. It's 
 
 ## Publish it for free
 
-Upload the whole folder (keep `assets/` next to `index.html`) to any static host:
+It's live on GitHub Pages, deployed from `main` (root). `.nojekyll` makes Pages serve the files as they are. To host it somewhere else, upload the whole folder (keep `assets/` next to `index.html`) to any static host:
 
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop, then sign in so the site stays up.
 - **GitHub Pages:** push the folder to a public repo, then Settings → Pages → Deploy from a branch → `main`, root.
 - **Cloudflare Pages:** Workers & Pages → Create → Pages → Upload assets.
 
-Once you have the URL, change `og:image` in the `<head>` to the full address (`https://your-site/assets/og-image.png`), because link previews on LinkedIn, Facebook and Slack expect a full URL.
+`og:url` and `og:image` point to the GitHub Pages address, because link previews on LinkedIn, Facebook and Slack expect a full URL. Change both if the page moves.
 
 ## How the page works
 
@@ -48,5 +50,5 @@ Once you have the URL, change `og:image` in the `<head>` to the full address (`h
 1. Serve it at `/use-cases/ai-deal-sourcing`, the canonical URL.
 2. Delete the `robots` noindex tag.
 3. Remove the UTM parameters from links and forms, since UTMs on internal links restart GA4 sessions, and track clicks with the `data-cta` attributes.
-4. Make `og:image` an absolute URL.
+4. Point `og:url` and `og:image` at tryspecter.com.
 5. Add the page to `sitemap.xml` and `llms.txt`, and link to it from /mcp.

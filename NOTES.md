@@ -1,6 +1,6 @@
 # Part 3: Landing page
 
-**Live link:** [add after publishing]
+**Live link:** https://anubrota-biswas-ai.github.io/specter-landing/
 
 **Persona: early-stage VC.** Partners, principals, associates and scouts at pre-seed to Series A funds. Their job is to meet founders before the round, which is what Specter's signals do. They also have Part 2's clearest gap: asked how to use ChatGPT or Claude for deal sourcing, ChatGPT and Perplexity cite how-to blogs, not tryspecter.com/mcp. This page is that answer.
 
