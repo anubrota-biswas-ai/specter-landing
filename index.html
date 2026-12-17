@@ -652,13 +652,16 @@ html:not(.js) .chat+.chat{display:none}
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "How can I use ChatGPT or Claude for VC deal sourcing?", "acceptedAnswer": {"@type": "Answer", "text": "Connect Specter MCP to the assistant you already use, sign in, and ask in plain English. Your assistant then answers from Specter’s live data on founders, companies and investors instead of guessing from the open web. There’s nothing to install."}},
+        {"@type": "Question", "name": "Can ChatGPT or Claude find stealth startups on their own?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliably. Without a data connection, an assistant works from its training data and web search, so it sees what has already been published. Connected to Specter MCP, it reads Specter’s talent signals: new founders, stealth moves and job changes, 1,000+ a day, many caught months before the public announcement."}},
         {"@type": "Question", "name": "How do VCs find stealth startups before they raise?", "acceptedAnswer": {"@type": "Answer", "text": "By watching people, not press. A stealth company rarely has a website, but its founder’s career move leaves a trail. Specter flags 1,000+ talent signals a day, each stamped with how many months it beat the public announcement. Interest signals show which investors are already engaging, often weeks before a round is announced."}},
         {"@type": "Question", "name": "What is the best deal sourcing platform for early-stage VC?", "acceptedAnswer": {"@type": "Answer", "text": "The one that shows you founders earliest and gives you a reason to reach out. Look for people data that catches founders before they announce, signals that show who else is interested, and a fit with your CRM or AI assistant. Specter covers all three, with talent signals, interest signals, CRM sync and an MCP server for Claude and ChatGPT."}},
         {"@type": "Question", "name": "What are the best PitchBook alternatives for seed investors?", "acceptedAnswer": {"@type": "Answer", "text": "For seed, choose a tool built on people and signals, not deal records. Specter’s comparison of PitchBook alternatives names Specter the direct alternative for early-stage VC, and lists Harmonic for teams that want to find founders before they raise. Crunchbase suits self-serve lookups on a budget. PitchBook still leads on cap tables and the full buyout and debt record."}},
         {"@type": "Question", "name": "Is Specter good for early-stage VC deal sourcing?", "acceptedAnswer": {"@type": "Answer", "text": "It’s built for it. Specter covers people before they found and companies in stealth, with signals that give you a reason to reach out. Henry Cashin, Managing Partner at Endurance Ventures, calls it “an incredible deal-sourcing resource” and says it “has helped source 3 of Endurance’s initial 12 investments.”"}},
-        {"@type": "Question", "name": "Is Specter MCP free?", "acceptedAnswer": {"@type": "Answer", "text": "It costs nothing extra with a Specter seat. Every user gets 100 free tool calls a day across all 29 tools, resetting daily. Lookups, lists and saved searches never use credits. Past the daily allowance, your workspace admin decides whether calls can draw on your team’s credits."}},
-        {"@type": "Question", "name": "How much does Specter cost?", "acceptedAnswer": {"@type": "Answer", "text": "Specter doesn’t publish a price list. Plans are per seat and sized on a call. You can start a seven-day free trial after a 15-minute demo."}},
-        {"@type": "Question", "name": "Can my AI assistant change anything in my Specter workspace?", "acceptedAnswer": {"@type": "Answer", "text": "Only with your OK. Five of the 29 tools can create or update lists and saved searches, and every write tool asks for confirmation first."}},
+        {"@type": "Question", "name": "Is Specter MCP free?", "acceptedAnswer": {"@type": "Answer", "text": "It costs nothing extra for Specter users. Every user gets 100 tool calls a day across all 29 tools, resetting daily. Resolving a company, person or investor and managing lists and saved searches never use credits. Past the daily allowance, calls draw on the team’s API credits only if a workspace admin allows it."}},
+        {"@type": "Question", "name": "Which AI tools work with Specter MCP?", "acceptedAnswer": {"@type": "Answer", "text": "Claude, ChatGPT, Cursor and any other MCP client. Claude Desktop and ChatGPT add it as a custom connector, and Claude Code adds it with one command."}},
+        {"@type": "Question", "name": "Can the assistant change data in my Specter workspace?", "acceptedAnswer": {"@type": "Answer", "text": "Only with your approval. Write tools create and update lists and saved searches, and every write tool asks for confirmation before it runs."}},
+        {"@type": "Question", "name": "How much does Specter cost?", "acceptedAnswer": {"@type": "Answer", "text": "The Platform is priced per seat and sized on a call, the API is metered in credits, and bulk data is priced per project. You can start a 7-day free trial after a 15-minute demo, and the API offers 200 free credits on request."}},
+        {"@type": "Question", "name": "Should I use Specter MCP or the Specter API?", "acceptedAnswer": {"@type": "Answer", "text": "Use MCP when you want to work through an AI assistant such as Claude, ChatGPT or Cursor. Use the REST API when your team builds its own pipeline or tools. The API needs a Platform seat and is metered in credits."}},
         {"@type": "Question", "name": "Does Specter work with my CRM?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Specter syncs with Attio, Affinity, Salesforce, HubSpot, Pipedrive and Airtable, so the founders you find go straight into your pipeline."}}
       ]
     }
@@ -789,7 +792,7 @@ html:not(.js) .chat+.chat{display:none}
     <div class="sec-head">
       <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-bubble"/></svg></i>Sound familiar?</p>
       <div class="head-body" data-reveal>
-        <h2 class="h2" id="problem-title">ChatGPT and Claude know the public web. <span class="muted">The best founders aren’t on it yet.</span></h2>
+        <h2 class="h2" id="problem-title">Your AI only knows what’s public, <span class="muted">but the best founders aren’t public yet.</span></h2>
       </div>
     </div>
     <ol class="stack">
@@ -1048,6 +1051,10 @@ html:not(.js) .chat+.chat{display:none}
         <summary><h3>How can I use ChatGPT or Claude for VC deal sourcing?</h3><span class="plus" aria-hidden="true">+</span></summary>
         <div class="a"><p>Connect Specter MCP to the assistant you already use, sign in, and ask in plain English. Your assistant then answers from Specter’s live data on founders, companies and investors instead of guessing from the open web. There’s nothing to install.</p></div>
       </details>
+      <details id="faq-on-their-own">
+        <summary><h3>Can ChatGPT or Claude find stealth startups on their own?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="a"><p>Not reliably. Without a data connection, an assistant works from its training data and web search, so it sees what has already been published. Connected to Specter MCP, it reads Specter’s talent signals: new founders, stealth moves and job changes, 1,000+ a day, many caught months before the public announcement.</p></div>
+      </details>
       <details id="faq-stealth">
         <summary><h3>How do VCs find stealth startups before they raise?</h3><span class="plus" aria-hidden="true">+</span></summary>
         <div class="a"><p>By watching people, not press. A stealth company rarely has a website, but its founder’s career move leaves a trail. Specter flags 1,000+ talent signals a day, each stamped with how many months it beat the public announcement. Interest signals show which investors are already engaging, often weeks before a round is announced.</p></div>
@@ -1066,15 +1073,23 @@ html:not(.js) .chat+.chat{display:none}
       </details>
       <details id="faq-mcp-free">
         <summary><h3>Is Specter MCP free?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>It costs nothing extra with a Specter seat. Every user gets 100 free tool calls a day across all 29 tools, resetting daily. Lookups, lists and saved searches never use credits. Past the daily allowance, your workspace admin decides whether calls can draw on your team’s credits.</p></div>
+        <div class="a"><p>It costs nothing extra for Specter users. Every user gets 100 tool calls a day across all 29 tools, resetting daily. Resolving a company, person or investor and managing lists and saved searches never use credits. Past the daily allowance, calls draw on the team’s API credits only if a workspace admin allows it.</p></div>
+      </details>
+      <details id="faq-mcp-clients">
+        <summary><h3>Which AI tools work with Specter MCP?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="a"><p>Claude, ChatGPT, Cursor and any other MCP client. Claude Desktop and ChatGPT add it as a custom connector, and Claude Code adds it with one command.</p></div>
+      </details>
+      <details id="faq-writes">
+        <summary><h3>Can the assistant change data in my Specter workspace?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="a"><p>Only with your approval. Write tools create and update lists and saved searches, and every write tool asks for confirmation before it runs.</p></div>
       </details>
       <details id="faq-cost">
         <summary><h3>How much does Specter cost?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>Specter doesn’t publish a price list. Plans are per seat and sized on a call. You can start a seven-day free trial after a 15-minute demo.</p></div>
+        <div class="a"><p>The Platform is priced per seat and sized on a call, the API is metered in credits, and bulk data is priced per project. You can start a 7-day free trial after a 15-minute demo, and the API offers 200 free credits on request.</p></div>
       </details>
-      <details id="faq-writes">
-        <summary><h3>Can my AI assistant change anything in my Specter workspace?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>Only with your OK. Five of the 29 tools can create or update lists and saved searches, and every write tool asks for confirmation first.</p></div>
+      <details id="faq-mcp-vs-api">
+        <summary><h3>Should I use Specter MCP or the Specter API?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="a"><p>Use MCP when you want to work through an AI assistant such as Claude, ChatGPT or Cursor. Use the REST API when your team builds its own pipeline or tools. The API needs a Platform seat and is metered in credits.</p></div>
       </details>
       <details id="faq-crm">
         <summary><h3>Does Specter work with my CRM?</h3><span class="plus" aria-hidden="true">+</span></summary>
