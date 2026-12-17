@@ -12,7 +12,7 @@
 -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.tryspecter.com/use-cases/ai-deal-sourcing">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#4459e8">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="Meet founders before the round, right inside ChatGPT or Claude">
 <meta property="og:description" content="For early-stage VCs: ask your AI who just left to build and which investors are already circling. Specter answers from live data on 700M+ people and 50M+ companies.">
 <meta property="og:url" content="https://anubrota-biswas-ai.github.io/specter-landing/">
-<meta property="og:image" content="https://anubrota-biswas-ai.github.io/specter-landing/assets/og-image.png">
+<meta property="og:image" content="https://anubrota-biswas-ai.github.io/specter-landing/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
 @font-face{font-family:"Geist";src:url(assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(assets/fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --brand:#586eff;--brand-50:#f6f7ff;--brand-100:#dadfff;--brand-200:#b9c2ff;--brand-300:#909fff;--brand-600:#4459e8;--brand-700:#3747bb;
+  --brand:#586eff;--brand-50:#f6f7ff;--brand-100:#dadfff;--brand-200:#b9c2ff;--brand-300:#909fff;--brand-400:#798bff;--brand-600:#4459e8;--brand-700:#3747bb;--brand-800:#2e3d9e;--brand-900:#212c72;
   --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5dc;--g400:#99a1af;--g500:#6a7282;--g600:#4a5565;--g700:#364153;--g900:#101828;--g950:#030712;
   --muted-lg:#868e9c;
   --green-50:#ecfdf5;--green-700:#007956;--amber-50:#fffbeb;--amber-700:#b75000;
@@ -75,12 +75,20 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .lead{margin-top:18px;max-width:56ch;font-size:18px;line-height:1.6;color:var(--g600);text-wrap:pretty}
 .lead strong{color:var(--g900);font-weight:500}
 
-/* Header */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100)}
+/* Header: white over the page. Over the blue hero and the blue closing band it turns blue with a white logo (JS sets .on-blue; without JS it stays white). */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100);transition:background-color .3s ease,border-color .3s ease}
 .nav{max-width:1340px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--head);padding:0 var(--pad)}
 .nav .logo{display:flex;align-items:center}
-.nav .logo svg{height:24px;width:auto}
+.nav .logo svg{height:24px;width:auto;color:var(--g900);transition:color .3s ease}
+.logo .lm{fill:var(--brand);transition:fill .3s ease}
+.logo .lw{fill:currentColor}
 .progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand-200),var(--brand));pointer-events:none}
+.js .on-blue{background:#4459e8f2;border-bottom-color:transparent}
+.js .on-blue .logo svg{color:#fff}
+.js .on-blue .logo .lm{fill:#fff}
+.js .on-blue .progress{background:#fff}
+.js .on-blue .btn-primary:hover{background:var(--brand-900)}
+.js .on-blue .btn:focus-visible{outline-color:#fff}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background-color .3s ease,transform .1s ease}
@@ -96,41 +104,46 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .capture{position:relative;display:flex;align-items:center;gap:6px;max-width:520px;margin:0 auto;padding:6px;background:#fff;border:1px solid var(--g200);border-radius:999px;box-shadow:var(--shadow)}
 .capture input[type=email]{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--g900);padding:12px 8px 12px 20px}
 .capture input::placeholder{color:var(--g500)}
-.capture:focus-within{border-color:var(--brand-200);box-shadow:var(--shadow),0 0 0 4px #586eff1f}
-.note{margin-top:14px;font-size:14px;color:var(--g500)}
+/* Both forms sit on a blue band, so focus shows as a white ring around the field */
+.capture:focus-within{border-color:var(--brand-200);box-shadow:var(--shadow),0 0 0 2px var(--brand-600),0 0 0 4px #fff}
+.note{margin-top:14px;font-size:14px;color:#ffffffeb}
 @media (max-width:520px){
   .capture{flex-direction:column;border-radius:20px;padding:8px}
   .capture input[type=email]{width:100%;padding:12px 14px;text-align:center}
   .capture .btn{width:100%}
 }
 
-/* 1. Hero */
-.hero{position:relative;isolation:isolate;text-align:center;padding:88px var(--pad) 0;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,#586eff2e 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%);mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%)}
-.glow{position:absolute;left:50%;top:-320px;z-index:-1;width:1240px;height:840px;margin-left:-620px;pointer-events:none;background:radial-gradient(closest-side,#586eff1f,transparent);transform:translate3d(0,var(--hy,0px),0)}
-.pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--g700);background:#fff;border:1px solid var(--g200);border-radius:999px;padding:6px 14px 6px 11px;box-shadow:0 1px 2px #0000000d}
-.pill i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--brand-100)}
-.hero h1{margin:26px auto 0;max-width:12em;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.045em}
-.hero .sub{margin:26px auto 36px;max-width:34em;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--g600);text-wrap:balance}
-.trust{margin:48px auto 0;font-size:14px;line-height:1.6;color:var(--g500)}
-.trust strong{color:var(--g900);font-weight:500}
+/* 1. Hero: a full-bleed band of Specter blue. Brand-600 is the shade that keeps white text above 4.5:1.
+   It runs up behind the sticky header and gives way to white partway down the product window. */
+.hero{position:relative;isolation:isolate;text-align:center;margin-top:calc(-1px - var(--head));padding:calc(var(--head) + 1px + 88px) var(--pad) 0;overflow:hidden;color:#fff;background:var(--brand-600)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,#ffffff29 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%);mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%)}
+.glow{position:absolute;left:50%;top:calc(var(--head) + 1px);z-index:-1;width:1240px;height:360px;margin-left:-620px;pointer-events:none;background:radial-gradient(closest-side,#ffffff0d,transparent);transform:translate3d(0,var(--hy,0px),0)}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#fff;border:1px solid #ffffff59;border-radius:999px;padding:4px 14px 4px 4px}
+.pill i{flex:none;width:24px;height:24px;border-radius:50%;background:#fff url(assets/mark.svg) no-repeat 50% 50%/auto 13px}
+.hero h1{margin:26px auto 0;max-width:12em;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.045em;color:var(--brand-100)}
+.hero .hl{color:#fff}
+.hero .sub{margin:26px auto 36px;max-width:34em;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#fff;text-wrap:balance}
+.trust{margin:48px auto 0;font-size:14px;line-height:1.6;color:#ffffffeb}
+.trust strong{color:#fff;font-weight:500}
 .logos{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;justify-items:center;gap:14px 32px;margin-top:14px}
-.logos img{display:block;width:auto;height:calc(var(--h) * .75);filter:grayscale(1);opacity:.6}
-.l-index{--h:24px}.l-bessemer{--h:32px}.l-felicis{--h:24px}.l-peakxv{--h:28px}.l-bain{--h:26px}.l-goldman{--h:30px}
-/* Even out the gray: the source files run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis) */
-.logos .l-bessemer{filter:grayscale(1) brightness(.5)}.logos .l-felicis{filter:grayscale(1) brightness(.27)}.logos .l-peakxv,.logos .l-goldman{opacity:.52}
+/* White logos: invert the dark ink to white, and the screen blend drops what was light, so Bain Capital's shaded emblem keeps its shape.
+   Brightness first evens out the source files, which run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis). */
+.logos img{display:block;width:auto;height:calc(var(--h) * .75);filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9}
+.l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}.l-bain{--h:26px}.l-goldman{--h:30px}
 @media (min-width:760px){.logos{display:flex;flex-wrap:wrap;gap:16px 44px}.logos img{height:var(--h)}}
 
 /* Hero demo: an AI assistant with Specter connected. It tilts back and settles flat as it scrolls up. */
 .demo{position:relative;max-width:1120px;margin:56px auto 0;padding:0 0 96px}
 .demo-tabs{display:none}
-.js .demo-tabs{position:relative;z-index:3;display:inline-flex;gap:4px;margin:0 auto 18px;padding:4px;background:#fffd;border:1px solid var(--g200);border-radius:999px;box-shadow:0 1px 2px #0000000d}
+.js .demo-tabs{position:relative;z-index:3;display:inline-flex;gap:4px;margin:0 auto 18px;padding:4px;background:#fff;border:1px solid #fff;border-radius:999px;box-shadow:0 1px 2px #212c721f,0 12px 28px -14px #212c7266}
 .demo-tab{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--g600);cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
 .demo-tab:hover{color:var(--g950)}
 .demo-tab[aria-selected=true]{background:var(--brand-50);color:var(--brand-700);box-shadow:inset 0 0 0 1px var(--brand-200)}
-.stage{position:relative;perspective:1600px;perspective-origin:50% 0}
-.stage::before{content:"";position:absolute;inset:12% 2% -10%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#586eff38,transparent 75%);opacity:calc(.25 + var(--tp,1) * .75)}
-.window{position:relative;z-index:1;max-width:680px;margin:0 auto;text-align:left;background:#fff;border:1px solid var(--g200);border-radius:18px;box-shadow:var(--lift),0 48px 96px -48px #586eff80;overflow:hidden;transform-origin:50% 0;transform:translate3d(0,calc((1 - var(--tp,1)) * 36px),0) rotateX(calc((1 - var(--tp,1)) * 22deg)) scale(calc(.9 + var(--tp,1) * .1))}
+.stage{--cut:.55;position:relative;perspective:1600px;perspective-origin:50% 0}
+/* A soft light behind the window, and the white the blue band gives way to, partway down the window (JS reads --cut) */
+.stage::before{content:"";position:absolute;inset:6% 0 -10%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#909fff66,transparent 75%);opacity:calc(.25 + var(--tp,1) * .75)}
+.stage::after{content:"";position:absolute;z-index:-1;top:calc(var(--cut) * 100%);bottom:-100vh;left:50%;width:100vw;margin-left:-50vw;background:#fff;pointer-events:none}
+.window{position:relative;z-index:1;max-width:680px;margin:0 auto;text-align:left;color:var(--g600);background:#fff;border:1px solid var(--g200);border-radius:18px;box-shadow:0 1px 2px #212c721f,0 24px 48px -24px #212c7259,0 56px 120px -40px #212c7273;overflow:hidden;transform-origin:50% 0;transform:translate3d(0,calc((1 - var(--tp,1)) * 36px),0) rotateX(calc((1 - var(--tp,1)) * 22deg)) scale(calc(.9 + var(--tp,1) * .1))}
 .motion .window{will-change:transform}
 .win-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--g100);background:var(--g50)}
 .dots{display:flex;gap:6px}
@@ -180,27 +193,29 @@ html:not(.js) .chat+.chat{display:none}
 .confirm-done svg{width:16px;height:16px}
 .confirm.done .confirm-q,.confirm.done .confirm-btns{display:none}
 .confirm.done .confirm-done{display:inline-flex}
-.demo figcaption{margin-top:16px;font-size:12px;color:var(--g500);text-align:center}
+.demo figcaption{position:relative;z-index:1;margin-top:16px;font-size:12px;color:var(--g600);text-align:center}
 
 /* 2. The problem: four pains as cards that stack while you scroll (stacking switches on in JS, only when every card fits the screen) */
 .stack{padding:8px var(--pad) clamp(64px,9vw,112px)}
-.pain{position:relative;display:grid;gap:28px;padding:clamp(24px,3.4vw,44px);background:#fff;border:1px solid var(--g200);border-radius:24px;box-shadow:var(--lift);transform-origin:50% 0;transform:scale(calc(1 - var(--d,0) * .035))}
+/* Each card is deep Specter navy (800 into 900) with a dot grid, and signal rings behind the product visual */
+.pain{position:relative;display:grid;gap:28px;padding:clamp(24px,3.4vw,44px);color:#ffffffbf;background:radial-gradient(circle at 1px 1px,#ffffff17 1px,transparent 1.5px) 0 0/24px 24px,linear-gradient(180deg,var(--brand-800) 30%,var(--brand-900));background-color:var(--brand-800);border:1px solid #ffffff1a;border-radius:24px;box-shadow:0 1px 2px #212c721f,0 24px 48px -24px #212c7280;transform-origin:50% 0;transform:scale(calc(1 - var(--d,0) * .035))}
 .pain+.pain{margin-top:clamp(20px,3vw,32px)}
-.pain::after{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;background:var(--g100);opacity:min(.6,calc(var(--d,0) * .3));pointer-events:none}
+.pain::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at var(--rx,78%) var(--ry,50%),transparent 0 55px,#ffffff1f 56px 57px);-webkit-mask-image:radial-gradient(circle 380px at var(--rx,78%) var(--ry,50%),#000 25%,transparent);mask-image:radial-gradient(circle 380px at var(--rx,78%) var(--ry,50%),#000 25%,transparent)}
+.pain::after{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;background:#0e1540;opacity:min(.55,calc(var(--d,0) * .3));pointer-events:none}
 .stacking .pain{position:sticky;top:calc(var(--head) + 24px + var(--i,0) * 14px)}
 .stacking .pain:nth-child(2){--i:1}.stacking .pain:nth-child(3){--i:2}.stacking .pain:nth-child(4){--i:3}
 @media (min-width:900px){.pain{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:56px}}
-.p-num{display:flex;gap:10px;font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--g500)}
-.p-num span{color:var(--brand-600)}
-.p-pain{margin-top:16px;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.028em;color:var(--g950);font-weight:500;text-wrap:balance}
-.pain h3{display:flex;align-items:flex-start;gap:12px;margin-top:24px;font-size:clamp(17px,1.5vw,19px);line-height:1.35;letter-spacing:-.012em;color:var(--brand-700)}
-.pain h3::before{content:"";flex:none;width:20px;height:2px;margin-top:calc(.675em - 1px);border-radius:2px;background:var(--brand)}
+.p-num{display:flex;gap:10px;font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:#ffffffa6}
+.p-num span{color:var(--brand-200)}
+.p-pain{margin-top:16px;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.028em;color:#fff;font-weight:500;text-wrap:balance}
+.pain h3{display:flex;align-items:flex-start;gap:12px;margin-top:24px;font-size:clamp(17px,1.5vw,19px);line-height:1.35;letter-spacing:-.012em;color:var(--brand-200)}
+.pain h3::before{content:"";flex:none;width:20px;height:2px;margin-top:calc(.675em - 1px);border-radius:2px;background:var(--brand-400)}
 .p-detail{margin-top:8px;max-width:50ch;font-size:16px;line-height:1.6;text-wrap:pretty}
-.p-detail b{color:var(--g900);font-weight:500}
-.pain-visual{padding:clamp(12px,2vw,22px);border-radius:18px;background:var(--g50);border:1px solid var(--g100)}
+.p-detail b{color:#fff;font-weight:500}
+.pain-visual{padding:clamp(12px,2vw,22px);border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f}
 /* On phones the cards keep just the words, so each one fits the screen and the stack can run */
-@media (max-width:639px){.pain-visual{display:none}}
-.mini{display:grid;gap:12px;padding:16px;background:#fff;border:1px solid var(--g200);border-radius:14px;box-shadow:var(--shadow);font-size:14px;line-height:1.5}
+@media (max-width:639px){.pain-visual{display:none}.pain{--rx:100%;--ry:0%}}
+.mini{display:grid;gap:12px;padding:16px;color:var(--g600);background:#fff;border:1px solid var(--g200);border-radius:14px;box-shadow:var(--shadow);font-size:14px;line-height:1.5}
 .mini-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--g500)}
 .mini .result{padding:0}
 .mini .msg-user{justify-self:end}
@@ -285,11 +300,12 @@ html:not(.js) .chat+.chat{display:none}
   .faq details[open]::details-content{height:auto}
 }
 
-/* 6. Final CTA, with the price questions answered next to the button */
-.final{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--g100);text-align:center;padding:112px var(--pad) 104px;background:radial-gradient(60% 80% at 50% 100%,var(--brand-50),#fff 70%)}
-.final::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 50% 115%,transparent 0 71px,#586eff17 72px 73px);-webkit-mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%);mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%)}
-.final h2{max-width:14ch;margin:0 auto;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.04em}
-.final-sub{margin:20px auto 34px;max-width:30em;font-size:18px;text-wrap:balance}
+/* 6. Final CTA: the hero's blue again, full-bleed and deepening toward the footer. The price answers sit under the button. */
+.final{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:112px var(--pad) 104px;color:#fff;background:var(--brand-600) linear-gradient(180deg,var(--brand-600) 35%,var(--brand-700))}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 50% 115%,transparent 0 71px,#ffffff1f 72px 73px);-webkit-mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%);mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%)}
+.final h2{max-width:14ch;margin:0 auto;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.04em;color:var(--brand-100)}
+.final .hl{color:#fff}
+.final-sub{margin:20px auto 34px;max-width:30em;font-size:18px;color:#ffffffeb;text-wrap:balance}
 .final .note{margin-top:18px}
 
 /* Footer */
@@ -375,7 +391,6 @@ html:not(.js) .chat+.chat{display:none}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="logo" viewBox="56.504 56.227 192.230 40.266"><path fill="#586EFF" d="M 77.61 95.21 C 76.7 95.73 75.56 95.99 74.42 95.99 C 73.28 95.99 72.13 95.73 71.22 95.21 L 57.75 87.56 L 59.32 84.89 L 72.79 92.54 C 73.62 93.02 75.21 93.02 76.05 92.54 L 87.5 86.03 C 88.24 85.61 88.7 84.83 88.7 83.98 L 88.7 82.52 L 87.5 82.52 C 77.18 82.52 79.65 67.92 74.42 67.92 C 69.18 67.92 71.66 82.52 61.34 82.52 L 57 82.52 L 57 69.43 C 57 67.29 58.17 65.3 60.05 64.23 L 71.37 57.8 C 73.25 56.73 75.59 56.73 77.46 57.8 L 88.79 64.23 C 90.66 65.3 91.83 67.29 91.83 69.43 L 91.83 76.54 L 88.7 76.54 L 88.7 69.43 C 88.7 68.39 88.13 67.42 87.22 66.9 L 75.9 60.47 C 74.98 59.95 73.85 59.95 72.94 60.47 L 61.62 66.9 C 60.7 67.42 60.14 68.39 60.14 69.43 L 60.14 79.43 L 61.34 79.43 C 69 79.43 65.87 64.83 74.42 64.83 C 83.01 64.83 79.8 79.43 87.5 79.43 L 91.83 79.43 L 91.83 84 C 91.83 85.94 90.79 87.73 89.08 88.7 Z M 77.61 95.21"/><path fill="currentColor" d="M 109.69 65.5 C 113.37 65.5 116.2 66.78 118.17 69.3 L 114.76 71.91 C 113.5 70.27 111.89 69.26 109.69 69.26 C 107.4 69.26 106.01 70.18 106.01 71.64 C 106.01 72.97 106.77 73.72 109.46 74.34 L 112.34 75 C 116.96 76.02 118.93 77.96 118.93 81.32 C 118.93 85.56 115.39 88.12 109.64 88.12 C 105.47 88.12 102.38 86.71 100.22 83.66 L 103.81 81.14 C 105.29 83.26 107.09 84.32 109.64 84.32 C 112.74 84.32 114.31 83.3 114.31 81.67 C 114.31 80.26 113.5 79.64 110.36 78.84 L 107.49 78.18 C 103.32 77.16 101.48 75.13 101.48 71.82 C 101.48 68.02 104.57 65.5 109.69 65.5 Z M 122.12 65.94 L 126.12 65.94 L 126.43 69.61 L 126.52 69.61 C 127.96 67.09 130.47 65.5 134.24 65.5 C 140.12 65.5 144.52 69.74 144.52 76.81 C 144.52 84.01 140.16 88.12 134.2 88.12 C 130.74 88.12 128.5 86.84 126.88 84.68 L 126.74 84.68 L 126.74 95.37 L 122.12 95.37 Z M 133.25 69.48 C 129.48 69.48 126.7 72.3 126.7 76.81 C 126.7 81.5 129.44 84.14 133.21 84.14 C 137.07 84.14 139.71 81.32 139.71 76.81 C 139.71 72.3 137.02 69.48 133.25 69.48 Z M 158.65 88.12 C 153.45 88.12 149.59 85.56 148.06 81.45 C 146.98 78.71 146.98 75.09 148.06 72.26 C 149.59 68.11 153.45 65.5 158.47 65.5 C 163.95 65.5 167.68 68.46 168.89 73.14 C 169.29 74.73 169.38 76.5 169.25 78.45 L 152.01 78.45 C 152.41 82.11 154.88 84.28 158.79 84.28 C 161.35 84.28 163.28 83.35 164.58 81.5 L 167.86 83.88 C 165.93 86.71 162.78 88.12 158.65 88.12 Z M 152.1 74.69 L 164.67 74.69 C 164.35 71.33 162.11 69.39 158.56 69.39 C 155.02 69.39 152.68 71.33 152.1 74.69 Z M 183.29 88.12 C 176.61 88.12 171.98 83.57 171.98 76.86 C 171.98 70.14 176.56 65.5 183.38 65.5 C 187.29 65.5 190.34 67.09 192.49 70.09 L 188.99 72.75 C 187.6 70.67 185.8 69.61 183.29 69.61 C 179.34 69.61 176.65 72.44 176.65 76.86 C 176.65 81.19 179.34 84.01 183.29 84.01 C 185.98 84.01 187.87 82.91 189.26 80.74 L 192.67 83.3 C 190.56 86.53 187.42 88.12 183.29 88.12 Z M 194.74 65.94 L 198.19 65.94 L 198.19 60.82 L 202.86 59.98 L 202.86 65.94 L 209.37 65.94 L 209.37 70.23 L 202.86 70.23 L 202.86 80.88 C 202.86 82.64 203.67 83.53 205.46 83.53 L 209.37 83.53 L 209.37 87.68 L 205.2 87.68 C 200.84 87.68 198.19 85.34 198.19 80.92 L 198.19 70.23 L 194.74 70.23 Z M 222.2 88.12 C 217 88.12 213.14 85.56 211.61 81.45 C 210.54 78.71 210.54 75.09 211.61 72.26 C 213.14 68.11 217 65.5 222.02 65.5 C 227.5 65.5 231.23 68.46 232.44 73.14 C 232.84 74.73 232.93 76.5 232.8 78.45 L 215.56 78.45 C 215.96 82.11 218.43 84.28 222.34 84.28 C 224.9 84.28 226.83 83.35 228.13 81.5 L 231.41 83.88 C 229.48 86.71 226.33 88.12 222.2 88.12 Z M 215.65 74.69 L 228.22 74.69 C 227.9 71.33 225.66 69.39 222.11 69.39 C 218.57 69.39 216.23 71.33 215.65 74.69 Z M 236.34 87.68 L 236.34 65.94 L 240.02 65.94 L 240.38 69.92 L 240.47 69.92 C 241.41 67.22 243.34 65.94 246.44 65.94 L 248.23 65.94 L 248.23 70.23 L 246.39 70.23 C 242.85 70.23 241.01 72.08 241.01 76.02 L 241.01 87.68 Z M 236.34 87.68"/></symbol>
     <symbol id="i-check" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
     <symbol id="i-replay" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M2.6 2.4v2.9h2.9"/></symbol>
   </defs>
@@ -383,9 +398,9 @@ html:not(.js) .chat+.chat{display:none}
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header on-blue">
   <div class="nav">
-    <span class="logo"><svg viewBox="0 0 192.230 40.266" role="img" aria-label="Specter" style="color:#101828"><use href="#logo"/></svg></span>
+    <span class="logo"><svg viewBox="56.504 56.227 192.230 40.266" role="img" aria-label="Specter"><path class="lm" d="M 77.61 95.21 C 76.7 95.73 75.56 95.99 74.42 95.99 C 73.28 95.99 72.13 95.73 71.22 95.21 L 57.75 87.56 L 59.32 84.89 L 72.79 92.54 C 73.62 93.02 75.21 93.02 76.05 92.54 L 87.5 86.03 C 88.24 85.61 88.7 84.83 88.7 83.98 L 88.7 82.52 L 87.5 82.52 C 77.18 82.52 79.65 67.92 74.42 67.92 C 69.18 67.92 71.66 82.52 61.34 82.52 L 57 82.52 L 57 69.43 C 57 67.29 58.17 65.3 60.05 64.23 L 71.37 57.8 C 73.25 56.73 75.59 56.73 77.46 57.8 L 88.79 64.23 C 90.66 65.3 91.83 67.29 91.83 69.43 L 91.83 76.54 L 88.7 76.54 L 88.7 69.43 C 88.7 68.39 88.13 67.42 87.22 66.9 L 75.9 60.47 C 74.98 59.95 73.85 59.95 72.94 60.47 L 61.62 66.9 C 60.7 67.42 60.14 68.39 60.14 69.43 L 60.14 79.43 L 61.34 79.43 C 69 79.43 65.87 64.83 74.42 64.83 C 83.01 64.83 79.8 79.43 87.5 79.43 L 91.83 79.43 L 91.83 84 C 91.83 85.94 90.79 87.73 89.08 88.7 Z M 77.61 95.21"/><path class="lw" d="M 109.69 65.5 C 113.37 65.5 116.2 66.78 118.17 69.3 L 114.76 71.91 C 113.5 70.27 111.89 69.26 109.69 69.26 C 107.4 69.26 106.01 70.18 106.01 71.64 C 106.01 72.97 106.77 73.72 109.46 74.34 L 112.34 75 C 116.96 76.02 118.93 77.96 118.93 81.32 C 118.93 85.56 115.39 88.12 109.64 88.12 C 105.47 88.12 102.38 86.71 100.22 83.66 L 103.81 81.14 C 105.29 83.26 107.09 84.32 109.64 84.32 C 112.74 84.32 114.31 83.3 114.31 81.67 C 114.31 80.26 113.5 79.64 110.36 78.84 L 107.49 78.18 C 103.32 77.16 101.48 75.13 101.48 71.82 C 101.48 68.02 104.57 65.5 109.69 65.5 Z M 122.12 65.94 L 126.12 65.94 L 126.43 69.61 L 126.52 69.61 C 127.96 67.09 130.47 65.5 134.24 65.5 C 140.12 65.5 144.52 69.74 144.52 76.81 C 144.52 84.01 140.16 88.12 134.2 88.12 C 130.74 88.12 128.5 86.84 126.88 84.68 L 126.74 84.68 L 126.74 95.37 L 122.12 95.37 Z M 133.25 69.48 C 129.48 69.48 126.7 72.3 126.7 76.81 C 126.7 81.5 129.44 84.14 133.21 84.14 C 137.07 84.14 139.71 81.32 139.71 76.81 C 139.71 72.3 137.02 69.48 133.25 69.48 Z M 158.65 88.12 C 153.45 88.12 149.59 85.56 148.06 81.45 C 146.98 78.71 146.98 75.09 148.06 72.26 C 149.59 68.11 153.45 65.5 158.47 65.5 C 163.95 65.5 167.68 68.46 168.89 73.14 C 169.29 74.73 169.38 76.5 169.25 78.45 L 152.01 78.45 C 152.41 82.11 154.88 84.28 158.79 84.28 C 161.35 84.28 163.28 83.35 164.58 81.5 L 167.86 83.88 C 165.93 86.71 162.78 88.12 158.65 88.12 Z M 152.1 74.69 L 164.67 74.69 C 164.35 71.33 162.11 69.39 158.56 69.39 C 155.02 69.39 152.68 71.33 152.1 74.69 Z M 183.29 88.12 C 176.61 88.12 171.98 83.57 171.98 76.86 C 171.98 70.14 176.56 65.5 183.38 65.5 C 187.29 65.5 190.34 67.09 192.49 70.09 L 188.99 72.75 C 187.6 70.67 185.8 69.61 183.29 69.61 C 179.34 69.61 176.65 72.44 176.65 76.86 C 176.65 81.19 179.34 84.01 183.29 84.01 C 185.98 84.01 187.87 82.91 189.26 80.74 L 192.67 83.3 C 190.56 86.53 187.42 88.12 183.29 88.12 Z M 194.74 65.94 L 198.19 65.94 L 198.19 60.82 L 202.86 59.98 L 202.86 65.94 L 209.37 65.94 L 209.37 70.23 L 202.86 70.23 L 202.86 80.88 C 202.86 82.64 203.67 83.53 205.46 83.53 L 209.37 83.53 L 209.37 87.68 L 205.2 87.68 C 200.84 87.68 198.19 85.34 198.19 80.92 L 198.19 70.23 L 194.74 70.23 Z M 222.2 88.12 C 217 88.12 213.14 85.56 211.61 81.45 C 210.54 78.71 210.54 75.09 211.61 72.26 C 213.14 68.11 217 65.5 222.02 65.5 C 227.5 65.5 231.23 68.46 232.44 73.14 C 232.84 74.73 232.93 76.5 232.8 78.45 L 215.56 78.45 C 215.96 82.11 218.43 84.28 222.34 84.28 C 224.9 84.28 226.83 83.35 228.13 81.5 L 231.41 83.88 C 229.48 86.71 226.33 88.12 222.2 88.12 Z M 215.65 74.69 L 228.22 74.69 C 227.9 71.33 225.66 69.39 222.11 69.39 C 218.57 69.39 216.23 71.33 215.65 74.69 Z M 236.34 87.68 L 236.34 65.94 L 240.02 65.94 L 240.38 69.92 L 240.47 69.92 C 241.41 67.22 243.34 65.94 246.44 65.94 L 248.23 65.94 L 248.23 70.23 L 246.39 70.23 C 242.85 70.23 241.01 72.08 241.01 76.02 L 241.01 87.68 Z M 236.34 87.68"/></svg></span>
     <!-- One goal: every link on this page books the demo. UTMs are only for this off-site practice host. On tryspecter.com, drop them (UTMs on internal links restart GA4 sessions) and track clicks with data-cta. -->
     <a class="btn btn-primary btn-sm" data-cta="nav" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=nav">Book a 15-min demo</a>
   </div>
@@ -393,7 +408,6 @@ html:not(.js) .chat+.chat{display:none}
 </header>
 
 <main id="main">
-<div class="frame">
 
   <!-- 1. HERO: the early-stage VC's goal, one next step, who already uses it, then the product -->
   <section class="hero" aria-labelledby="hero-title">
@@ -475,6 +489,8 @@ html:not(.js) .chat+.chat{display:none}
       <figcaption>Illustration with sample records from Specter’s public product pages.</figcaption>
     </figure>
   </section>
+
+<div class="frame">
 
   <!-- 2. THE PROBLEM: four pains in the investor's own words, each with Specter's answer -->
   <section class="sec" id="problem" aria-labelledby="problem-title">
@@ -673,6 +689,8 @@ html:not(.js) .chat+.chat{display:none}
     </div>
   </section>
 
+</div>
+
   <!-- 6. FINAL CTA -->
   <section class="final" aria-labelledby="final-title">
     <h2 id="final-title" data-reveal>Be in the conversation <span class="hl">first</span>.</h2>
@@ -688,8 +706,6 @@ html:not(.js) .chat+.chat{display:none}
     </form>
     <p class="note">MCP included with every seat · 100 free tool calls a day · Plans sized on a call</p>
   </section>
-
-</div>
 </main>
 
 <footer class="site-footer">
@@ -715,19 +731,20 @@ html:not(.js) .chat+.chat{display:none}
     io.observe(el);
   }
 
-  // 1. Scroll: reading progress in the header, then depth. The hero glow drifts slower than the page,
-  //    the product window settles flat, each pain card sinks as the next slides over it, and the
-  //    line through the setup steps fills as you read. Everything stays still with reduced motion.
-  var header = doc.querySelector('.site-header'), glow = doc.querySelector('.glow'), stage = doc.querySelector('.stage');
+  // 1. Scroll: the header turns blue while it sits on a blue band, and shows reading progress. Then depth:
+  //    the hero glow drifts slower than the page, the product window settles flat, each pain card sinks as
+  //    the next slides over it, and the line through the setup steps fills as you read. Nothing moves with reduced motion.
+  var header = doc.querySelector('.site-header'), glow = doc.querySelector('.glow'), stage = doc.querySelector('.stage'), fin = doc.querySelector('.final');
   var stack = doc.querySelector('.stack'), cards = stack ? [].slice.call(stack.children) : [];
   var stepsBox = doc.querySelector('.steps'), steps = stepsBox ? [].slice.call(stepsBox.children) : [];
-  var vh = innerHeight, tops = [], ticking = false;
+  var vh = innerHeight, headH = header.offsetHeight, cut = 0, tops = [], ticking = false;
   function measure(){
-    vh = innerHeight;
+    vh = innerHeight; headH = header.offsetHeight;
+    // The hero's blue gives way to white this far down the stage (its --cut)
+    if (stage) cut = parseFloat(getComputedStyle(stage).getPropertyValue('--cut')) || 0;
     if (!motion || !stack) return;
     // Stack only if every card fits under the header when it sticks, or part of a card would stay hidden
-    var head = header.offsetHeight;
-    var fits = cards.every(function(c, i){ return c.offsetHeight + head + 24 + i * 14 + 16 <= vh; });
+    var fits = cards.every(function(c, i){ return c.offsetHeight + headH + 24 + i * 14 + 16 <= vh; });
     stack.classList.toggle('stacking', fits);
     tops = cards.map(function(c){ return parseFloat(getComputedStyle(c).top) || 0; });
     if (!fits) cards.forEach(function(c){ c.style.removeProperty('--d'); });
@@ -735,13 +752,13 @@ html:not(.js) .chat+.chat{display:none}
   function frame(){
     ticking = false;
     var y = window.pageYOffset || root.scrollTop, max = root.scrollHeight - root.clientHeight;
+    var sr = stage && stage.getBoundingClientRect(), fr = fin && fin.getBoundingClientRect();
+    var onBlue = (sr && sr.top + sr.height * cut > headH) || (fr && fr.top < headH && fr.bottom > headH);
+    header.classList.toggle('on-blue', !!onBlue);
     header.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
     if (!motion) return;
     if (glow && y < vh * 2) glow.style.setProperty('--hy', (y * .3).toFixed(1) + 'px');
-    if (stage) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty('--tp', clamp((vh - r.top) / (vh * .6)).toFixed(3));
-    }
+    if (sr) stage.style.setProperty('--tp', clamp((vh - sr.top) / (vh * .6)).toFixed(3));
     if (stack && stack.classList.contains('stacking')) {
       var arrive = cards.map(function(c, i){ return i ? clamp((vh - c.getBoundingClientRect().top) / Math.max(1, vh - tops[i])) : 1; });
       cards.forEach(function(c, i){
