@@ -11,6 +11,18 @@ A one-page landing page for the Specter Growth Marketer Challenge, Part 3. It's 
 | `fact-sheet.md` | Every Specter claim on the page, with the exact source wording and URL. |
 | `NOTES.md` | The half-page Part 3 notes. |
 
+## How the page meets the brief
+
+| The brief asks for | Where the page does it |
+| --- | --- |
+| One persona | Early-stage VCs at pre-seed to Series A funds. The pill says "For early-stage VCs", and the headline is their goal: "Meet founders before the round." |
+| A real page at a live link, on a free host | GitHub Pages. The email forms work: they open Specter's own demo form with the email filled in. |
+| Their problem | Four pain cards: sourcing, stealth, timing and outreach, each with its fix. |
+| Their words | The pains are put the way VCs put them ("Warm intros only take you so far" is a Venture Stars principal's line), and the FAQ asks the Part 2 questions word for word. |
+| One clear next step | "Book a 15-min demo" is the only action: header, hero form, setup section and closing form. No other links. |
+| Show up for the Part 2 questions | Question 1 is in the title, meta description, an H2 and the HowTo data. All six are FAQ questions (the pricing one split in two), with the same answers in FAQPage data. This practice copy is noindex, so it's never cited instead of Specter; on tryspecter.com it would be indexed. |
+| Every fact from a public source | Each claim is in `fact-sheet.md`, with the exact source wording and URL. |
+
 ## Publish it for free
 
 It's live on GitHub Pages, deployed from `main` (root). `.nojekyll` makes Pages serve the files as they are. To host it somewhere else, upload the whole folder (keep `assets/` next to `index.html`) to any static host:
