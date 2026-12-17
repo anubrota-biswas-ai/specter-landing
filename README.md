@@ -35,7 +35,7 @@ The page has one goal: book a demo. It has no navigation, no Log in and no links
 | Pricing | Answers "Is Specter MCP free?" in the first line, then what happens after you book. | Second email form (`utm_content=pricing`). |
 | FAQ | All six Part 2 questions, plus write access and CRM, each answered in the first sentence. | Native `<details>`, so it works without JavaScript, and it animates open where the browser supports it. The same text is in the FAQPage structured data. |
 | Final CTA | One last ask. | Third email form (`utm_content=final`). |
-| Footer | Says it's a concept page and where every fact comes from. | The sources list is closed by default and plain text, so reviewers can check the facts without the page offering a way out. The full list with links is in `fact-sheet.md`. |
+| Footer | Says it's a concept page. | One line: not an official Specter page, and every fact comes from tryspecter.com. The sources, with links, are in `fact-sheet.md`, so the page itself offers no way out. |
 
 ## Under the hood
 

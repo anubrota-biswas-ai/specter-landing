@@ -332,13 +332,8 @@ html:not(.js) .flip .after{grid-area:2/1}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--g100);background:var(--g50)}
-.foot{max-width:1340px;margin:0 auto;border-left:1px solid var(--g100);border-right:1px solid var(--g100);padding:24px var(--pad) 0}
-.sources{font-size:13px;color:var(--g500)}
-.sources summary{cursor:pointer;color:var(--g700)}
-.sources ul{margin-top:10px;columns:2 260px;column-gap:32px}
-.sources li{margin:4px 0;break-inside:avoid}
-.src{font-family:var(--mono);font-size:12px;color:var(--g700);overflow-wrap:anywhere}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:20px;border-top:1px solid var(--g100);padding:20px 0 28px;font-size:13px;color:var(--g500)}
+.foot{max-width:1340px;margin:0 auto;border-left:1px solid var(--g100);border-right:1px solid var(--g100);padding:0 var(--pad)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:24px 0;font-size:13px;color:var(--g500)}
 
 /* Cursor spotlight on cards (pointer devices only) */
 [data-spot]::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#586eff14,transparent 65%)}
@@ -757,24 +752,9 @@ html:not(.js) .flip .after{grid-area:2/1}
 
 <footer class="site-footer">
   <div class="foot">
-    <details class="sources">
-      <summary>Where the facts on this page come from</summary>
-      <ul>
-        <li><span class="src">tryspecter.com/mcp</span>: tools, setup, server URL, free calls, write confirmations, tool names, Underscore VC quote</li>
-        <li><span class="src">tryspecter.com/pricing</span>: MCP included, credits, CRM list, who runs demos</li>
-        <li><span class="src">tryspecter.com/signals/talent</span>: 1,000+ a day, 1–10 scores, months ahead, sample founder records</li>
-        <li><span class="src">tryspecter.com/signals/interest</span>: weeks before a round is announced, 1–10 scores, sample investor-interest records</li>
-        <li><span class="src">tryspecter.com</span> (homepage): 7,000+ interest signals a week, the customer logos in the hero, Endurance quote</li>
-        <li><span class="src">tryspecter.com/integrations</span>: 400+ investment firms, team network via MCP</li>
-        <li><span class="src">tryspecter.com/llms.txt</span>: coverage, seven-day trials, 15-minute demo, no public price list</li>
-        <li><span class="src">tryspecter.com/comparisons/specter-vs-pitchbook</span> and <span class="src">tryspecter.com/comparisons/pitchbook-alternatives</span>: free trial after a demo, early-stage fit, alternatives for seed</li>
-        <li><span class="src">tryspecter.com/blog/new-specter-mcp-server</span>: saved searches surface investor interest</li>
-        <li><span class="src">tryspecter.com/customers/venture-stars</span>: cold outreach result and deal-ticker quote</li>
-      </ul>
-    </details>
     <div class="legal">
       <span>Concept page for the Specter Growth Marketer Challenge. Not an official Specter page.</span>
-      <span>Every fact about Specter comes from tryspecter.com. See the sources above.</span>
+      <span>Every fact about Specter comes from tryspecter.com.</span>
     </div>
   </div>
 </footer>
