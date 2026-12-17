@@ -88,7 +88,24 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Quote wall, Moonfire | "We continually evaluate tools on the market, and Specter repeatedly stands out with its highly differentiated UX and comprehensive data." — Andrea Gurnari, Partner at Moonfire | [homepage](https://www.tryspecter.com/), same section |
 | Quote wall, Bonfire Ventures (the page uses a curly apostrophe in "it’s") | "Specter has been a useful addition to our sourcing stack - it's surfaced interesting companies we might have otherwise missed and helps keep our pipeline fresh." — Dominique Yadegar, VP at Bonfire Ventures | [homepage](https://www.tryspecter.com/), same section |
 | Quote wall highlights: the phrase marked in each quote | The same phrase is set in bold with a lavender highlight on the homepage: "Now we spend far less time on infrastructure", "In a short period of time, Specter has become an integral part", "We continually evaluate tools on the market, and Specter repeatedly stands out", "Specter has been a useful addition to our sourcing stack" | [homepage](https://www.tryspecter.com/) |
-| Quote wall avatars: each fund's logo beside the speaker's initials (no headshots) | Logos as served next to these quotes: `/logos/companies/underscore.vc.jpg`, `/logos/companies/leaders.vc.jpg`, `/logos/companies/moonfire.com.png`, `/images/bonfire-logo.jpeg`; resized to 72×72 WebP in `assets/logos/funds/` | [homepage](https://www.tryspecter.com/) |
+| Quote wall avatars: each speaker's headshot with their fund's logo beside it | Headshots as served next to these quotes: `/images/richard.avif`, `/images/gideon.jpeg`, `/images/andrea-gurnari.webp`, `/images/dominique.jpeg`, each beside the speaker's name; resized to 96×96 WebP in `assets/people/`. Fund logos as served next to the same quotes: `/logos/companies/underscore.vc.jpg`, `/logos/companies/leaders.vc.jpg`, `/logos/companies/moonfire.com.png`, `/images/bonfire-logo.jpeg`; resized to 72×72 WebP in `assets/logos/funds/` | [homepage](https://www.tryspecter.com/) |
+| Henry Cashin's headshot beside the Endurance Ventures figure | `/images/henry-cashin.jpg`, served beside his Endurance Ventures quote; resized to 96×96 WebP | [homepage](https://www.tryspecter.com/) |
+
+## Workflow section
+
+Specter's homepage section of the same name, in the same order. Every line under a tile heading is the homepage's own sentence.
+
+| Claim on the page | Exact source wording | Source |
+| --- | --- | --- |
+| H2: "Specter fits the workflow you already run. Your CRM, your network, your browser and your AI." | "Specter fits the workflow you already run — your CRM, your network, your browser, and your stack." The page says "your AI" for "your stack", since its fourth tile is the AI agents one. | [homepage](https://www.tryspecter.com/) |
+| Your CRM, always current | "Your CRM, always current. Native two-way sync for Salesforce, Attio, Affinity, HubSpot, and more — pull setup defines exactly what flows in." | [homepage](https://www.tryspecter.com/) |
+| The CRM logos that take turns in the picture: Salesforce, Attio, Affinity, HubSpot, Pipedrive, Airtable | "CRM sync for Attio, Affinity, Salesforce, HubSpot, Pipedrive and Airtable". Icons as served on /integrations: `/salesforce.png`, `/attio.png`, `/affinity.png`, `/hubspot.svg`, `/pipedrive.png`, `/airtable.png` (resized to 96×96 WebP; HubSpot kept as its SVG) | [/pricing](https://www.tryspecter.com/pricing), [/integrations](https://www.tryspecter.com/integrations) |
+| Tap into your team's network | "Specter graphs your team's connections and shows the warmest path to the deal, and alerts you when someone in that network moves." | [homepage](https://www.tryspecter.com/) |
+| Specter on every page | "The Chrome extension reads the company you're browsing and lays its full Specter profile alongside." | [homepage](https://www.tryspecter.com/) |
+| Plug your agents into Specter | "Specter MCP puts job-oriented tools inside Claude, Cursor, and any agent your team runs." | [homepage](https://www.tryspecter.com/) |
+| The agents in the picture: Claude, ChatGPT, Cursor, Windsurf, OpenCode | MCP client tabs: "Claude, Cursor, ChatGPT, Windsurf, OpenCode". Icons as served on /integrations: `/ai-claude2-clean.png`, `/ai-openai.png`, `/ai-cursor2-clean.png`, `/favicons/windsurf.com.png`, `/favicons/opencode.ai.png` (resized to 96×96 WebP) | [/mcp](https://www.tryspecter.com/mcp), [/integrations](https://www.tryspecter.com/integrations) |
+| Every data point, one call away | "Every data point, one call away. REST endpoints for companies, people, investors, and signals — 250+ data points per call." The homepage's other line for this tile, "the most complete and best priced API on the market", is left out: it can't be checked. | [homepage](https://www.tryspecter.com/) |
+| The dataset, delivered in bulk | "Full refreshes straight to AWS S3, Google Cloud, or Snowflake — the same data underneath the platform." | [homepage](https://www.tryspecter.com/) |
 
 ## Company details in the structured data
 
@@ -112,7 +129,18 @@ Tab 2, "Who's already circling" ([/signals/interest](https://www.tryspecter.com/
 - Kiran Mehta. "A Principal at ICONIQ Capital is tracking Kiran Mehta, potentially for seed funding. He is co-founding a stealth startup building custom silicon for next-generation edge AI systems."
 - Jonas Merten. "A GP at CRV, a Partner at OpenOcean, and a VP at Visa are engaging with Jonas Merten, likely ahead of a seed round. He is building in stealth, focused on open language models."
 
+On wide screens two cards float beside the chat window. They repeat two of these records: Gavin Ostrow (talent signal, "New Company", "Live", 10/10) and Thanh Vu (interest signal, 9/10, with Andreessen Horowitz among those exploring).
+
 Tool names `search`, `get_person_talent_signals` and `get_saved_search_items`, and the confirmation before any write, come from [/mcp](https://www.tryspecter.com/mcp). No public page names an interest-signal tool, so tab 2 shows a plain "Interest signals" tag rather than an invented tool name.
+
+## Sample records in the workflow pictures
+
+The pictures are hidden from screen readers and labelled on the page: "The pictures use sample records from Specter's homepage." Every record is the homepage's own sample, shown in its Workflow section (checked on the rendered page, since this part loads with JavaScript):
+
+- Network: "LinkedIn — Connected" / "Your 5,639 connections are synced."; "Lovable Hired From Your Network" / "Erik Lindblad joined Lovable."; "Linda Apsley — Senior Advisor" / "Started advisory role at RunPod."; "Varun Mohan — CEO at Windsurf" / "3 team connections." The small initials beside each alert stand for the teammates the homepage names: "Marco is connected", "Phil is connected", "Alex is connected".
+- Chrome extension: "Asana — Home"; "June Rank: 419,664"; "Cloud work-management platform to plan, track and manage work."; "San Francisco, US", "Founded 2008", "B2B", "SaaS", "$453.2m raised"; "Key People": "Dustin Moskovitz", "Co-Founder & Director"; "Team": "4k", "▲ 0.3%".
+- Logos in these pictures, as served on the homepage: `/logos/companies/linkedin.com.jpg`, `/logos/companies/lovable.dev.jpg`, `/logos/companies/asana.jpg` (resized to 96×96 WebP).
+- CRM picture: the dots that travel between Specter and the CRM carry the initials of the hero's sample records (Sanjiv Rao, Gavin Ostrow, Thanh Vu, Vincent Lau). They are decoration, not data.
 
 ## Inconsistencies spotted on Specter's own pages (not used on the page)
 

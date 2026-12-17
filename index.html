@@ -96,8 +96,8 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .js .on-blue .btn:focus-visible{outline-color:#fff}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .1s ease}
-.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;translate:var(--bx,0px) var(--by,0px);transition:background-color .3s ease,color .3s ease,scale .1s ease,translate .3s var(--ease)}
+.btn:active{scale:.97}
 .btn-primary{background:#000;color:#fff}
 .btn-primary:hover{background:var(--brand-600)}
 .btn-sm{font-size:14px;padding:9px 18px}
@@ -123,6 +123,8 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .hero{position:relative;isolation:isolate;text-align:center;margin-top:calc(-1px - var(--head));padding:calc(var(--head) + 1px + 88px) var(--pad) 0;overflow:hidden;color:#fff;background:var(--brand-600)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,#ffffff29 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%);mask-image:radial-gradient(ellipse 60% 40% at 50% 24%,#000,transparent 74%)}
 .glow{position:absolute;left:50%;top:calc(var(--head) + 1px);z-index:-1;width:1240px;height:360px;margin-left:-620px;pointer-events:none;background:radial-gradient(closest-side,#ffffff0d,transparent);transform:translate3d(0,var(--hy,0px),0)}
+/* A brighter patch of the dot grid follows the pointer (JS sets --mx, --my and --spot, for mouse and trackpad only) */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--spot,0);transition:opacity .5s ease;background:radial-gradient(circle at 1px 1px,#ffffff8c 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(300px circle at var(--mx,50%) var(--my,30%),#ffffff1a,transparent 70%);-webkit-mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,30%),#000,transparent);mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,30%),#000,transparent)}
 .pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#fff;border:1px solid #ffffff59;border-radius:999px;padding:4px 14px 4px 4px}
 .pill i{flex:none;width:24px;height:24px;border-radius:50%;background:#fff url(assets/mark.svg) no-repeat 50% 50%/auto 13px}
 .hero h1{margin:26px auto 0;max-width:12em;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.045em;color:var(--brand-100)}
@@ -131,11 +133,12 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .trust{margin:48px auto 0;font-size:14px;line-height:1.6;color:#ffffffeb}
 .trust strong{color:#fff;font-weight:500}
 /* A framed logo grid, as on tryspecter.com's "Trusted by 400+ elite firms" strip: thin white lines between the cells */
-.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:1000px;margin:16px auto 0;background:#ffffff2e;border:1px solid #ffffff2e;border-radius:16px;overflow:hidden}
-.logos li{display:grid;place-items:center;height:64px;padding:0 12px;background:var(--brand-600)}
+.logos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:1000px;margin:16px auto 0;background:#ffffff2e;border:1px solid #ffffff2e;border-radius:16px;overflow:hidden}
+.logos li{display:grid;place-items:center;height:64px;padding:0 12px;background:var(--brand-600);transition:background-color .35s ease}
+.logos li:hover{background:var(--brand)}
 /* White logos: invert the dark ink to white, and the screen blend drops what was light, so Bain Capital's shaded emblem keeps its shape.
    Brightness first evens out the source files, which run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis). */
-.logos img{display:block;width:auto;height:calc(var(--h) * .75);object-fit:contain;filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9}
+.logos img{display:block;width:auto;height:calc(var(--h) * .75);object-fit:contain;filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9;transition:transform .5s var(--ease)}
 .l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}.l-bain{--h:23px}.l-goldman{--h:30px}
 @media (min-width:760px){.logos{grid-template-columns:repeat(6,minmax(0,1fr))}.logos li{height:76px}.logos img{height:var(--h)}}
 
@@ -201,6 +204,17 @@ html:not(.js) .chat+.chat{display:none}
 .confirm.done .confirm-q,.confirm.done .confirm-btns{display:none}
 .confirm.done .confirm-done{display:inline-flex}
 .demo figcaption{position:relative;z-index:1;margin-top:16px;font-size:12px;color:var(--g600);text-align:center}
+/* Two signal cards float beside the window on wide screens. Same sample records as the demo. */
+.floats{display:none}
+@media (min-width:1180px){
+  .floats{position:absolute;inset:0;z-index:2;display:block;pointer-events:none}
+  .float{position:absolute;display:grid;gap:9px;width:208px;padding:11px 12px;text-align:left;font-size:12px;line-height:1.35;color:var(--g500);background:#fff;border:1px solid var(--g200);border-radius:14px;box-shadow:0 1px 2px #212c721f,0 18px 36px -18px #212c7266}
+  .f1{right:calc(50% + 324px);top:15%}
+  .f2{left:calc(50% + 324px);top:38%}
+}
+.f-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:500}
+.f-who{display:flex;align-items:center;gap:10px}
+.f-who b{display:block;font-size:13px;font-weight:500;color:var(--g900)}
 
 /* 2. The problem: four pains as cards that stack while you scroll (stacking switches on in JS, only when every card fits the screen) */
 .stack{padding:8px var(--pad) clamp(64px,9vw,112px)}
@@ -243,6 +257,7 @@ html:not(.js) .chat+.chat{display:none}
 .flow::before,.flow::after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff2e;pointer-events:none}
 .flow::before{left:14%;top:-72px;width:min(46%,560px);height:120px;border-top:0;border-radius:0 0 36px 36px}
 .flow::after{right:-48px;bottom:-48px;width:260px;height:190px;border-right:0;border-bottom:0;border-radius:36px 0 0 0}
+@media (max-width:640px){.flow::after{display:none}}
 .steps{--gap:28px;display:grid;grid-template-columns:1fr;gap:var(--gap)}
 @media (min-width:900px){.steps{--gap:48px;grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* A step box lights up (brighter edge, white icon disc) once the reader gets to it. Lit is the default, so no-JS and reduced motion see every step lit. */
@@ -255,8 +270,17 @@ html:not(.js) .chat+.chat{display:none}
 .step h3{font-size:17px;line-height:1.3;letter-spacing:-.015em;color:#fff}
 .node-n{margin-left:auto;font-family:var(--mono);font-size:12px;color:#ffffffcc}
 .step p{padding:14px 10px 6px;font-size:15px;line-height:1.6;text-wrap:pretty}
-.url-box{margin:8px 10px 6px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff14;padding:9px 12px}
-.url-box code{font-family:var(--mono);font-size:13px;color:#fff;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.url-box{display:flex;align-items:center;gap:10px;margin:8px 10px 6px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff14;padding:9px 9px 9px 12px}
+.url-box code{flex:1;min-width:0;font-family:var(--mono);font-size:13px;color:#fff;overflow-wrap:break-word;-webkit-user-select:all;user-select:all}
+@media (max-width:420px){.url-box{gap:8px;padding-left:10px}.url-box code{font-size:12px}}
+/* Copy button, added by JS: one click puts the URL on the clipboard, and a small "Copied" bubble confirms it */
+.copy-btn{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;color:#fff;background:#ffffff1f;border:1px solid #ffffff4d;border-radius:8px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.copy-btn:hover{background:#ffffff38}
+.copy-btn:focus-visible{outline-color:#fff}
+.copy-btn svg{width:14px;height:14px}
+.copy-btn.copied{color:var(--brand-800);background:#fff;border-color:#fff}
+.copy-tip{position:absolute;left:50%;bottom:calc(100% + 8px);padding:4px 8px;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;color:var(--brand-800);background:#fff;border-radius:6px;box-shadow:0 8px 18px -8px #0e1540a6;opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.copied .copy-tip{opacity:1;transform:translate(-50%,0)}
 /* The links between the boxes: down the left on phones, straight across on wider screens. Each fills white as you read down. */
 .step:not(:last-child)::before,.step:not(:last-child)::after{content:"";position:absolute;left:31px;top:100%;width:2px;height:calc(var(--gap) + 2px);border-radius:2px;pointer-events:none}
 .step:not(:last-child)::before{background:#ffffff33}
@@ -268,7 +292,17 @@ html:not(.js) .chat+.chat{display:none}
 .try{margin-top:clamp(28px,3.4vw,40px);padding-top:clamp(22px,2.6vw,28px);border-top:1px solid #ffffff1f}
 .try-label{margin-bottom:14px;font-size:14px;color:#ffffffbf}
 .prompts{display:flex;flex-wrap:wrap;gap:10px}
-.prompts li{font-size:15px;line-height:1.4;color:#fff;background:#ffffff14;border:1px solid #ffffff1f;padding:10px 14px;border-radius:14px 14px 4px 14px}
+.prompts li{font-size:15px;line-height:1.4;color:#fff;background:#ffffff14;border:1px solid #ffffff1f;padding:10px 14px;border-radius:14px 14px 4px 14px;transition:background-color .35s ease,border-color .35s ease,translate .35s var(--ease)}
+/* The chip being typed into the prompt bar lights up */
+.prompts li.typing{background:#ffffff2e;border-color:#ffffff8c;translate:0 -2px}
+/* A prompt bar, added by JS, that types each example in turn (decorative, hidden from screen readers) */
+.ask{display:flex;align-items:flex-end;gap:10px;max-width:660px;margin-bottom:14px;padding:8px 8px 8px 16px;color:var(--g900);background:#fff;border-radius:16px;box-shadow:0 1px 2px #0e15401f,0 18px 36px -18px #0e1540a6}
+.ask-text{flex:1;min-width:0;align-self:center;font-size:15px;line-height:1.45}
+.ask .caret{vertical-align:-2px}
+.ask-send{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;background:var(--g300);transition:background-color .25s ease,scale .25s var(--ease)}
+.ask-send svg{width:16px;height:16px}
+.ask.ready .ask-send{background:var(--g950)}
+.ask.sent .ask-send{background:var(--brand-600);scale:.9}
 /* The parts you'd swap for your own, shown as chips (like Harmonic's query builder): names solid, placeholders dashed */
 .tok{display:inline-block;padding:0 7px;border-radius:6px;font-weight:500;color:var(--brand-800);background:#fff}
 .tok-var{color:#fff;background:transparent;box-shadow:inset 0 0 0 1px #ffffff8c}
@@ -277,7 +311,84 @@ html:not(.js) .chat+.chat{display:none}
 .how-cta p{font-size:16px;color:var(--g700)}
 .how-cta strong{color:var(--g950);font-weight:500}
 
-/* 4. Proof */
+/* 4. Workflow: after the "Workflow" section on tryspecter.com. Framed tiles, each with a small working picture on Specter's grey panel. */
+.tiles{display:grid;grid-template-columns:1fr;border-top:1px solid var(--g100)}
+.tile{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,44px) var(--pad)}
+.tile+.tile{border-top:1px solid var(--g100)}
+@media (min-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(2){border-top:0}.tile:nth-child(even){border-left:1px solid var(--g100)}}
+.tile h3{font-size:18px;line-height:1.35;letter-spacing:-.015em}
+.tile>p{margin:8px 0 28px;max-width:46ch;font-size:15px;line-height:1.6;text-wrap:pretty}
+.tile-sm{padding-top:28px;padding-bottom:28px}
+.tile-sm>p{margin-bottom:0}
+.viz{position:relative;display:grid;place-items:center;height:260px;margin-top:auto;padding:18px;overflow:hidden;border-radius:16px;background:var(--g50);border:1px solid var(--g100);transition:border-color .4s ease}
+.tile:hover .viz{border-color:var(--brand-100)}
+@media (max-width:520px){.viz{height:232px;padding:14px}}
+.viz-note{padding:14px var(--pad);border-top:1px solid var(--g100);font-size:12px;color:var(--g600)}
+/* App squares: Specter's black tile with the white mark, and a white one for the other app */
+.app{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;box-shadow:0 1px 2px #1018281a,0 10px 24px -12px #10182859}
+.app-specter{background:var(--g950)}
+.app-specter img{width:24px;height:auto;filter:brightness(0) invert(1)}
+@media (max-width:520px){.app{width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:14px}.app-specter img{width:20px}}
+/* CRM: records travel both ways round the loop, while the CRM square cycles through the apps Specter syncs with */
+.orbit,.hub{position:relative;width:min(100%,456px);aspect-ratio:19/10}
+.orbit svg,.hub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit ellipse{fill:none;stroke:var(--g200);stroke-width:1.5}
+.arc{fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-dasharray:.4 4.6;opacity:.75}
+.rec circle{fill:#fff;stroke:var(--brand-200);stroke-width:1.2}
+.rec text{font-size:7.5px;font-weight:600;fill:var(--brand-700);text-anchor:middle}
+.orbit .app-specter{left:10.53%}
+.app-crm{left:89.47%;background:#fff}
+.app-crm img{position:absolute;width:32px;height:32px;object-fit:contain;opacity:0}
+.app-crm img:first-child{opacity:1}
+@media (max-width:520px){.app-crm img{width:26px;height:26px}}
+/* Network: the LinkedIn sync card, then the alerts, joined by a thin line like the one on tryspecter.com */
+.net{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;width:100%;max-width:430px;height:100%}
+.card{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:12px;line-height:1.35;color:var(--g500);background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:0 1px 2px #1018280a}
+.card>img{flex:none;width:30px;height:30px;border-radius:8px}
+.card b{display:block;font-size:13px;font-weight:500;color:var(--g900)}
+.card .avatar{width:30px;height:30px;font-size:11px}
+.feed{position:relative;min-height:0;overflow:hidden;padding-left:26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16px,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16px,#000 72%,transparent)}
+.feed::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:var(--g200)}
+.feed li{position:relative;margin-bottom:8px}
+.feed li::before{content:"";position:absolute;left:-17px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#fff;border:1px solid var(--g300)}
+.team{display:flex;flex:none;margin-left:auto;padding-left:6px}
+.team i{display:grid;place-items:center;width:20px;height:20px;margin-left:-5px;border-radius:50%;font-style:normal;font-size:9px;font-weight:600;color:var(--brand-700);background:var(--brand-50);border:1.5px solid #fff;box-shadow:0 0 0 1px var(--brand-100)}
+/* Browser: a page with Specter's extension panel opened alongside */
+.browser{position:relative;width:100%;max-width:470px;height:100%;overflow:hidden;background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:0 1px 2px #1018280a}
+.b-bar{display:flex;align-items:flex-end;gap:10px;height:36px;padding:0 10px;background:var(--g50);border-bottom:1px solid var(--g200)}
+.b-bar .dots{align-self:center}
+.b-bar .dots i{width:8px;height:8px;background:var(--g300)}
+.b-tab{display:flex;align-items:center;gap:6px;height:27px;margin-bottom:-1px;padding:0 12px;font-size:11px;color:var(--g700);background:#fff;border:1px solid var(--g200);border-bottom-color:#fff;border-radius:8px 8px 0 0}
+.b-tab img{width:12px;height:12px}
+.b-ext{align-self:center;display:grid;place-items:center;width:24px;height:24px;margin-left:auto;border-radius:7px;background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand-200)}
+.b-ext img{width:11px;height:auto}
+.b-page{display:grid;gap:10px;padding:16px 14px}
+.b-page i{position:relative;overflow:hidden;display:block;height:8px;border-radius:4px;background:var(--g100)}
+.b-page i:nth-child(1){width:34%;height:12px}.b-page i:nth-child(2){width:70%}.b-page i:nth-child(3){width:58%}.b-page i:nth-child(4){width:82%;height:46px;border-radius:8px}.b-page i:nth-child(5){width:50%}
+.ext{position:absolute;right:10px;top:46px;display:grid;gap:7px;width:min(280px,calc(100% - 20px));padding:11px 12px;font-size:11px;line-height:1.4;color:var(--g500);background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:0 1px 2px #1018280d,0 18px 36px -18px #10182852;transition:transform .9s var(--ease) .35s,opacity .7s var(--ease) .35s}
+.ext-head{display:flex;align-items:center;gap:8px}
+.ext-head img{width:22px;height:22px;border-radius:6px}
+.ext-head b{font-size:13px;font-weight:500;color:var(--g900)}
+.ext-tag,.ext-tags span{padding:2px 6px;border-radius:5px;font-size:10.5px;white-space:nowrap;color:var(--g700);background:var(--g100)}
+.ext-desc{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--g600)}
+.ext-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ext-foot{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px;padding-top:8px;border-top:1px solid var(--g100)}
+.ext-foot small{display:block;margin-bottom:3px;font-size:10px;color:var(--g500)}
+.ext-person{display:flex;align-items:center;gap:6px;color:var(--g900)}
+.ext-person .avatar{width:22px;height:22px;font-size:8.5px}
+.ext-person em{display:block;font-style:normal;font-size:10px;color:var(--g500)}
+.ext-team{font-size:15px;font-weight:500;line-height:1.2;color:var(--g900)}
+.up{font-size:10px;font-weight:500;color:var(--green-700)}
+/* Agents: Specter in the middle, wired to the assistants that can use it */
+.wires path{fill:none;stroke:var(--g200);stroke-width:1.5}
+.wires-flow path{fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2 3;opacity:.7}
+.hub .app-specter{left:18.42%}
+.agents li{position:absolute;left:62.1%;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:1;color:var(--g900);transform:translateY(-50%)}
+.agents li:nth-child(1){top:11%}.agents li:nth-child(2){top:30.5%}.agents li:nth-child(3){top:50%}.agents li:nth-child(4){top:69.5%}.agents li:nth-child(5){top:89%}
+.agents img{flex:none;width:28px;height:28px;padding:3px;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--g200),0 2px 6px #1018280f}
+@media (max-width:520px){.agents li{gap:6px;font-size:12px}.agents img{width:22px;height:22px;padding:2px;border-radius:6px}}
+
+/* 5. Proof */
 .proof{display:grid;grid-template-columns:1fr;border-top:1px solid var(--g100)}
 @media (min-width:1024px){.proof{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.proof>*+*{border-left:1px solid var(--g100)}}
 @media (max-width:1023px){.proof>*+*{border-top:1px solid var(--g100)}}
@@ -288,10 +399,10 @@ html:not(.js) .chat+.chat{display:none}
 .feature figcaption b{display:block;font-weight:500;color:var(--g900)}
 .strike{position:relative;color:var(--muted-lg);white-space:nowrap}
 .strike::after{content:"";position:absolute;left:-2px;right:-1px;top:54%;height:3px;border-radius:2px;background:var(--brand);transform-origin:0 50%}
-.motion .strike::after{transform:scaleX(0);transition:transform .8s var(--ease) .45s}
+.motion .strike::after{transform:scaleX(0);transition:transform .8s var(--ease) .95s}
 .motion .in .strike::after{transform:scaleX(1)}
 .feature mark{color:inherit;background:linear-gradient(#586eff2e,#586eff2e) no-repeat 0 0/100% 100%;border-radius:4px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.motion .feature mark{background-size:0 100%;transition:background-size .9s var(--ease) 1.1s}
+.motion .feature mark{background-size:0 100%;transition:background-size .9s var(--ease) 1.5s}
 .motion .feature.in mark{background-size:100% 100%}
 .side{display:grid}
 .side>*+*{border-top:1px solid var(--g100)}
@@ -300,6 +411,8 @@ html:not(.js) .chat+.chat{display:none}
 .stat .big .of{color:var(--muted-lg)}
 .stat p{font-size:15px;line-height:1.55;text-wrap:pretty}
 .stat figcaption{font-size:13px;color:var(--g500)}
+.stat .by{display:flex;align-items:center;gap:10px}
+.by img{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--g100)}
 .motion .side .stat+.stat{transition-delay:.12s}
 /* The quote wall: the investor quotes from tryspecter.com's "Powering over 400 teams" section, in that section's style:
    white cards on a hatched panel, with Specter's own highlight on the key phrase. Two by two on desktop, so no card is left half empty. */
@@ -312,12 +425,21 @@ html:not(.js) .chat+.chat{display:none}
 .q mark{color:inherit;background:linear-gradient(#586eff29,#586eff29);border-radius:3px;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .q figcaption{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:var(--g500)}
 .q figcaption b{display:block;font-size:14px;font-weight:500;color:var(--g900)}
-.who{display:flex;flex:none}
-.who .ini{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600;color:var(--brand-700);background:var(--brand-50);border:1px solid var(--brand-100)}
-.who img{width:36px;height:36px;margin-left:-8px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--g200)}
-.motion .quotes>li:nth-child(2) .q{transition-delay:.08s}.motion .quotes>li:nth-child(3) .q{transition-delay:.16s}.motion .quotes>li:nth-child(4) .q{transition-delay:.24s}
+/* Each investor's headshot with their fund's logo tucked beside it, the pairing tryspecter.com uses */
+.who{display:flex;align-items:center;flex:none}
+.who .face{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--g100)}
+.who .fund{width:40px;height:40px;margin-left:-10px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--g200);transition:translate .4s var(--ease)}
+.q{transition:border-color .4s ease}
+.q:hover{border-color:var(--g300)}
+.motion .q{transition:opacity 1s var(--ease) var(--qd,0s),transform 1s var(--ease) var(--qd,0s),filter 1s var(--ease) var(--qd,0s),translate .4s var(--ease),box-shadow .4s var(--ease),border-color .4s ease}
+.motion .quotes>li:nth-child(2) .q{--qd:.08s}.motion .quotes>li:nth-child(3) .q{--qd:.16s}.motion .quotes>li:nth-child(4) .q{--qd:.24s}
+.motion .q:hover{translate:0 -4px;box-shadow:var(--lift)}
+.motion .q:hover .fund{translate:6px 0}
+/* The highlight draws in once the card is on screen */
+.motion .q mark{background-repeat:no-repeat;background-size:0 100%;transition:background-size 1.1s var(--ease) calc(var(--qd,0s) + .55s)}
+.motion .q.in mark{background-size:100% 100%}
 
-/* 5. FAQ */
+/* 6. FAQ */
 .faq{border-top:1px solid var(--g100)}
 .faq details{border-bottom:1px solid var(--g100);transition:background-color .3s}
 .faq details[open]{background:linear-gradient(90deg,var(--brand-50),#fff 70%)}
@@ -336,7 +458,7 @@ html:not(.js) .chat+.chat{display:none}
   .faq details[open]::details-content{height:auto}
 }
 
-/* 6. Final CTA: the hero's blue again, full-bleed and deepening toward the footer. The price answers sit under the button. */
+/* 7. Final CTA: the hero's blue again, full-bleed and deepening toward the footer. The price answers sit under the button. */
 .final{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:112px var(--pad) 104px;color:#fff;background:var(--brand-600) linear-gradient(180deg,var(--brand-600) 35%,var(--brand-700))}
 .final::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 50% 115%,transparent 0 71px,#ffffff1f 72px 73px);-webkit-mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%);mask-image:radial-gradient(75% 95% at 50% 100%,#000,transparent 75%)}
 .final h2{max-width:14ch;margin:0 auto;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.04em;color:var(--brand-100)}
@@ -350,10 +472,107 @@ html:not(.js) .chat+.chat{display:none}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:24px 0;font-size:13px;color:var(--g500)}
 
 /* Sections rise into place. Only when JS runs and motion is allowed, so crawlers, no-JS and reduced-motion visitors see everything at once. */
-.motion [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.motion [data-reveal].in{opacity:1;transform:none}
+.motion [data-reveal]{opacity:0;transform:translate3d(0,28px,0);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.motion [data-reveal].in{opacity:1;transform:none;filter:none}
 .motion .chat [data-step]{opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .motion .chat [data-step].shown{opacity:1;transform:none}
+
+/* Motion. All of it needs JS and no reduced-motion preference (.motion). Loops play only while their section is on screen (.run sets --play).
+   States that wait on the motion script hang off .fx, which that script adds, so nothing stays hidden if it doesn't run. */
+.run{--play:running}
+@keyframes rise{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(8px)}}
+@keyframes fade-up{from{opacity:0;transform:translate3d(0,12px,0)}}
+@keyframes ping{0%{opacity:0;transform:scale(.08)}12%{opacity:1}100%{opacity:0;transform:scale(1)}}
+@keyframes dot{70%,100%{opacity:0;transform:scale(2.8)}}
+@keyframes bob{50%{transform:translate3d(0,-9px,0)}}
+@keyframes sweep{0%{transform:translateX(-110%)}22%,100%{transform:translateX(560%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.15)}100%{transform:none}}
+@keyframes glow{from{box-shadow:0 0 0 0 #586eff99}to{box-shadow:0 0 0 8px #586eff00}}
+@keyframes travel-y{0%{opacity:0;transform:none}20%,80%{opacity:1}100%{opacity:0;transform:translate3d(0,var(--gap),0)}}
+@keyframes travel-x{0%{opacity:0;transform:none}20%,80%{opacity:1}100%{opacity:0;transform:translate3d(var(--gap),0,0)}}
+@keyframes dash{to{stroke-dashoffset:-5}}
+@keyframes cycle{0%,13%{opacity:1;transform:none}16%,97%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
+@keyframes feed{to{transform:translate3d(0,-50%,0)}}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes nudge{0%,14%,100%{transform:none}7%{transform:scale(1.14)}}
+@keyframes halo{from{opacity:.55;transform:none}to{opacity:0;transform:scale(1.5)}}
+@keyframes press{50%{transform:scale(.86);box-shadow:inset 0 0 0 1px var(--brand-200),0 0 0 4px var(--brand-100)}}
+/* Hero: the copy and logos rise in on load, two signal cards float, and now and then a light crosses the logo grid */
+.motion .hero>.pill,.motion .hero>h1,.motion .hero>.sub,.motion .hero>.capture,.motion .hero>.note,.motion #trust-label{animation:rise 1.1s var(--ease) backwards}
+.motion .hero>h1{animation-delay:.08s}.motion .hero>.sub{animation-delay:.18s}.motion .hero>.capture{animation-delay:.28s}.motion .hero>.note{animation-delay:.36s}.motion #trust-label{animation-delay:.44s}
+.motion .logos img{animation:fade-up .9s var(--ease) backwards}
+.motion .logos li:nth-child(1) img{animation-delay:.5s}.motion .logos li:nth-child(2) img{animation-delay:.56s}.motion .logos li:nth-child(3) img{animation-delay:.62s}.motion .logos li:nth-child(4) img{animation-delay:.68s}.motion .logos li:nth-child(5) img{animation-delay:.74s}.motion .logos li:nth-child(6) img{animation-delay:.8s}
+.motion .logos li:hover img{transform:scale(1.07)}
+.motion .logos::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffff1f 50%,transparent);transform:translateX(-110%);animation:sweep 9s ease-in-out 2.4s infinite;animation-play-state:var(--play,paused)}
+.motion .demo-tabs{animation:fade-up .9s var(--ease) .55s backwards}
+.motion .float{opacity:clamp(0,calc((var(--tp,1) - .4) * 3),1);translate:0 calc((1 - var(--tp,1)) * 70px);animation:bob 7s ease-in-out infinite;animation-play-state:var(--play,paused)}
+.motion .f2{opacity:clamp(0,calc((var(--tp,1) - .55) * 3),1);translate:0 calc((1 - var(--tp,1)) * 120px);animation-delay:-3.5s}
+.win-status i,.live i{position:relative}
+.motion .win-status i::after,.motion .live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#00bb7f;animation:dot 2.4s cubic-bezier(0,0,.2,1) infinite;animation-play-state:var(--play,paused)}
+/* Pain cards: signal rings pulse out from the picture, a soft light follows the pointer, and each picture plays in
+   when its card arrives (in card 4 the list re-sorts itself by score) */
+.pings,.spot{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.pings{overflow:hidden}
+.pings i{position:absolute;left:var(--rx,78%);top:var(--ry,50%);width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:1px solid #ffffff3d;opacity:0;transform:scale(.08);animation:ping 6.6s cubic-bezier(.25,.6,.35,1) infinite;animation-play-state:var(--play,paused)}
+.pings i:nth-child(2){animation-delay:-2.2s}.pings i:nth-child(3){animation-delay:-4.4s}
+.spot{opacity:0;transition:opacity .45s ease;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),#ffffff17,transparent 70%)}
+@media (hover:hover){.pain:hover .spot,.flow:hover .spot{opacity:1}}
+.motion .pain .mini>*{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.fx .pain:not(.play) .mini>*{opacity:0;transform:translate3d(0,10px,0)}
+.motion .pain.play .mini>:nth-child(2){transition-delay:.15s}.motion .pain.play .mini>:nth-child(3){transition-delay:.3s}
+.motion .pain .mini .chip{transition:opacity .35s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.fx .pain:not(.play) .mini .chip{opacity:0;transform:scale(.6)}
+.motion .pain.play .mini .chip{transition-delay:.45s}.motion .pain.play .mini .chip+.chip{transition-delay:.55s}.motion .pain.play .mini .chip+.chip+.chip{transition-delay:.65s}
+.rank li{position:relative;background:#fff}
+.rank li:first-child{z-index:1}
+.motion .rank li{transition:transform .9s var(--ease) .9s}
+.fx .pain:not(.play) .rank li:first-child{transform:translate3d(0,calc(var(--pitch,0px) * 2),0)}
+.fx .pain:not(.play) .rank li+li{transform:translate3d(0,calc(var(--pitch,0px) * -1),0)}
+.motion .pain.play .chip-top{animation:glow 1.3s ease-out 1.8s 2 backwards}
+/* How it works: each icon pops as its step lights up; once all three are lit, pulses run along the links */
+.motion .step.lit .node-ic{animation:pop .6s var(--ease)}
+.step:hover{border-color:#ffffff99}
+.pulse{position:absolute;left:28px;top:100%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #ffffff33,0 0 14px 2px #ffffffb3;opacity:0;pointer-events:none}
+.motion .all-lit .pulse{animation:travel-y 2.6s cubic-bezier(.45,0,.25,1) infinite;animation-play-state:var(--play,paused)}
+.motion .all-lit .step:nth-child(2) .pulse{animation-delay:1.3s}
+@media (min-width:900px){.pulse{left:100%;top:26px;margin:0 0 0 -4px}.motion .all-lit .pulse{animation-name:travel-x}}
+.ask .caret{animation:blink 1.05s steps(1) infinite}
+/* Workflow tiles: each picture runs quietly while it's on screen */
+.motion .arc{animation:dash 1.1s linear infinite;animation-play-state:var(--play,paused)}
+.motion .app-crm img{animation:cycle 12s ease-in-out infinite;animation-play-state:var(--play,paused)}
+.motion .app-crm img:nth-child(2){animation-delay:-10s}.motion .app-crm img:nth-child(3){animation-delay:-8s}.motion .app-crm img:nth-child(4){animation-delay:-6s}.motion .app-crm img:nth-child(5){animation-delay:-4s}.motion .app-crm img:nth-child(6){animation-delay:-2s}
+.motion .feed ul{animation:feed 15s linear infinite;animation-play-state:var(--play,paused)}
+@media (hover:hover){.motion .feed:hover ul{animation-play-state:paused}}
+.motion .b-page i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffffd9,transparent);transform:translateX(-100%);animation:shimmer 2.2s ease-in-out infinite;animation-play-state:var(--play,paused)}
+.fx .tile:not(.play) .ext{opacity:0;transform:translate3d(24px,0,0)}
+.motion .ext>*{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.fx .tile:not(.play) .ext>*{opacity:0;transform:translate3d(0,6px,0)}
+.motion .tile.play .ext>:nth-child(1){transition-delay:.6s}.motion .tile.play .ext>:nth-child(2){transition-delay:.68s}.motion .tile.play .ext>:nth-child(3){transition-delay:.76s}.motion .tile.play .ext>:nth-child(4){transition-delay:.84s}
+.motion .tile.play .b-ext{animation:press .5s var(--ease) .05s}
+.motion .wires-flow path{animation:dash .9s linear infinite;animation-play-state:var(--play,paused)}
+.motion .agents img{animation:nudge 5s var(--ease) infinite;animation-play-state:var(--play,paused)}
+.motion .agents li:nth-child(2) img{animation-delay:1s}.motion .agents li:nth-child(3) img{animation-delay:2s}.motion .agents li:nth-child(4) img{animation-delay:3s}.motion .agents li:nth-child(5) img{animation-delay:4s}
+.hub .app-specter::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--brand);opacity:0;pointer-events:none}
+.motion .hub .app-specter::after{animation:halo 2.6s ease-out infinite;animation-play-state:var(--play,paused)}
+/* Proof: the numbers roll up like an odometer (JS builds the digit strips, and keeps the real number for screen readers) */
+.od{position:relative;display:inline-block;clip-path:inset(0 -.06em)}
+.od-g{visibility:hidden}
+.od-s{position:absolute;left:0;top:0;transition:transform 1.8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.25s + var(--o,0) * .12s)}
+.od-s i{display:block;font-style:normal}
+.in .od-s{transform:translate3d(0,calc(var(--v,0) * -1em),0)}
+/* Headings, pain lines and the big quote come in word by word (JS wraps the words) */
+.motion .w{position:relative;top:.45em;opacity:0;filter:blur(6px);transition:top .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease);transition-delay:calc(.06s + var(--w,0) * 38ms)}
+.motion .in .w,.motion .play .w{top:0;opacity:1;filter:none}
+/* Buttons lean toward the pointer (JS sets --bx and --by), and a light passes over the big ones on hover */
+.motion .btn-lg{position:relative;overflow:hidden;isolation:isolate}
+.motion .btn-lg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffff47 50%,transparent 65%);transform:translateX(-101%)}
+.motion .btn-lg:hover::after{transform:translateX(101%);transition:transform .8s var(--ease)}
+/* Closing band: rings keep rising from below the form */
+.waves{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.waves i{position:absolute;left:50%;top:115%;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;border:1px solid #ffffff38;opacity:0;transform:scale(.1);animation:ping 9s cubic-bezier(.25,.6,.35,1) infinite;animation-play-state:var(--play,paused)}
+.waves i:nth-child(2){animation-delay:-3s}.waves i:nth-child(3){animation-delay:-6s}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -437,6 +656,9 @@ html:not(.js) .chat+.chat{display:none}
     <symbol id="i-plug" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 1.75v3M10 1.75v3M4.25 4.75h7.5v2.5a3.75 3.75 0 0 1-7.5 0zM8 11v3.25"/></symbol>
     <symbol id="i-key" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.25" cy="10.75" r="3"/><path d="M7.4 8.6l6.35-6.35M11.5 4.5l1.75 1.75"/></g></symbol>
     <symbol id="i-search" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4l3.35 3.35"/></g></symbol>
+    <symbol id="i-apps" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1.4"/><rect x="9" y="2" width="5" height="5" rx="1.4"/><rect x="2" y="9" width="5" height="5" rx="1.4"/><path d="M11.5 9v5M9 11.5h5"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2"/><path d="M10.75 5.25V4.25c0-1.1-.9-2-2-2h-4.5c-1.1 0-2 .9-2 2v4.5c0 1.1.9 2 2 2h1"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 13V3.25M3.75 7.5L8 3.25l4.25 4.25"/></symbol>
   </defs>
 </svg>
 
@@ -528,6 +750,10 @@ html:not(.js) .chat+.chat{display:none}
               </div>
             </div>
           </div>
+        </div>
+        <div class="floats" aria-hidden="true">
+          <div class="float f1"><span class="f-top">Talent signal<span class="chip chip-top">10/10</span></span><span class="f-who"><span class="avatar">GO</span><span><b>Gavin Ostrow</b>New Company · Live</span></span></div>
+          <div class="float f2"><span class="f-top">Interest signal<span class="chip chip-score">9/10</span></span><span class="f-who"><span class="avatar">TV</span><span><b>Thanh Vu</b>Andreessen Horowitz exploring</span></span></div>
         </div>
       </div>
       <figcaption>Illustration with sample records from Specter’s public product pages.</figcaption>
@@ -628,7 +854,7 @@ html:not(.js) .chat+.chat{display:none}
           <li class="step">
             <div class="node-head"><span class="node-ic" aria-hidden="true"><svg><use href="#i-plug"/></svg></span><h3>Add the connector</h3><span class="node-n" aria-hidden="true">01</span></div>
             <p>Add this URL as a custom connector in Claude or ChatGPT.</p>
-            <div class="url-box"><code>https://mcp.tryspecter.com/mcp</code></div>
+            <div class="url-box"><code>https://<wbr>mcp.tryspecter.com<wbr>/mcp</code></div>
           </li>
           <li class="step">
             <div class="node-head"><span class="node-ic" aria-hidden="true"><svg><use href="#i-key"/></svg></span><h3>Sign in</h3><span class="node-n" aria-hidden="true">02</span></div>
@@ -657,7 +883,87 @@ html:not(.js) .chat+.chat{display:none}
     </div>
   </section>
 
-  <!-- 4. PROOF -->
+  <!-- 4. WORKFLOW: where Specter plugs in. Headings and lines are Specter's own, from the "Workflow" section on tryspecter.com.
+       The small pictures use the sample records Specter shows there. They're decorative, so screen readers skip them. -->
+  <section class="sec" id="workflow" aria-labelledby="workflow-title">
+    <div class="sec-head">
+      <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-apps"/></svg></i>Workflow</p>
+      <div class="head-body" data-reveal>
+        <h2 class="h2" id="workflow-title">Specter fits the workflow you already run. <span class="muted">Your CRM, your network, your browser and your AI.</span></h2>
+      </div>
+    </div>
+    <ul class="tiles">
+      <li class="tile" data-reveal>
+        <h3>Your CRM, always current.</h3>
+        <p>Native two-way sync for Salesforce, Attio, Affinity, HubSpot, and more — pull setup defines exactly what flows in.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="orbit">
+            <svg viewBox="0 0 380 200"><ellipse cx="190" cy="100" rx="150" ry="70"/><path class="arc" pathLength="100" d="M40 100A150 70 0 0 1 340 100"/><path class="arc" pathLength="100" d="M340 100A150 70 0 0 1 40 100"/></svg>
+            <span class="app app-specter"><img src="assets/mark.svg" alt="" width="36" height="40"></span>
+            <span class="app app-crm"><img src="assets/integrations/salesforce.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><img src="assets/integrations/attio.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><img src="assets/integrations/affinity.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><img src="assets/integrations/hubspot.svg" alt="" width="100" height="105" loading="lazy" decoding="async"><img src="assets/integrations/pipedrive.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><img src="assets/integrations/airtable.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+          </div>
+        </div>
+      </li>
+      <li class="tile" data-reveal>
+        <h3>Tap into your team’s network.</h3>
+        <p>Specter graphs your team’s connections and shows the warmest path to the deal, and alerts you when someone in that network moves.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="net">
+            <div class="card"><img src="assets/integrations/linkedin.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>LinkedIn — Connected</b>Your 5,639 connections are synced.</span></div>
+            <div class="feed"><ul>
+              <li class="card"><img src="assets/integrations/lovable.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Lovable Hired From Your Network</b>Erik Lindblad joined Lovable.</span><span class="team"><i>M</i><i>P</i></span></li>
+              <li class="card"><span class="avatar">LA</span><span><b>Linda Apsley — Senior Advisor</b>Started advisory role at RunPod.</span><span class="team"><i>P</i></span></li>
+              <li class="card"><span class="avatar">VM</span><span><b>Varun Mohan — CEO at Windsurf</b>3 team connections.</span><span class="team"><i>M</i><i>P</i><i>A</i></span></li>
+            </ul></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile" data-reveal>
+        <h3>Specter on every page.</h3>
+        <p>The Chrome extension reads the company you’re browsing and lays its full Specter profile alongside.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="browser">
+            <div class="b-bar"><span class="dots"><i></i><i></i><i></i></span><span class="b-tab"><img src="assets/integrations/asana.webp" alt="" width="96" height="96" loading="lazy" decoding="async">Asana — Home</span><span class="b-ext"><img src="assets/mark.svg" alt="" width="36" height="40"></span></div>
+            <div class="b-page"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ext">
+              <div class="ext-head"><img src="assets/integrations/asana.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><b>Asana</b><span class="ext-tag">June Rank: 419,664</span></div>
+              <p class="ext-desc">Cloud work-management platform to plan, track and manage work.</p>
+              <p class="ext-tags"><span>San Francisco, US</span><span>Founded 2008</span><span>B2B</span><span>SaaS</span><span>$453.2m raised</span></p>
+              <div class="ext-foot"><div><small>Key People</small><span class="ext-person"><span class="avatar">DM</span><span>Dustin Moskovitz<em>Co-Founder &amp; Director</em></span></span></div><div><small>Team</small><span class="ext-team">4k <span class="up">▲ 0.3%</span></span></div></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="tile" data-reveal>
+        <h3>Plug your agents into Specter.</h3>
+        <p>Specter MCP puts job-oriented tools inside Claude, Cursor, and any agent your team runs.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="hub">
+            <svg viewBox="0 0 380 200"><g class="wires"><path d="M96 100C166 100 166 22 236 22"/><path d="M96 100C166 100 166 61 236 61"/><path d="M96 100H236"/><path d="M96 100C166 100 166 139 236 139"/><path d="M96 100C166 100 166 178 236 178"/></g><g class="wires-flow"><path pathLength="100" d="M96 100C166 100 166 22 236 22"/><path pathLength="100" d="M96 100C166 100 166 61 236 61"/><path pathLength="100" d="M96 100H236"/><path pathLength="100" d="M96 100C166 100 166 139 236 139"/><path pathLength="100" d="M96 100C166 100 166 178 236 178"/></g></svg>
+            <span class="app app-specter"><img src="assets/mark.svg" alt="" width="36" height="40"></span>
+            <ul class="agents">
+              <li><img src="assets/integrations/claude.webp" alt="" width="96" height="96" loading="lazy" decoding="async">Claude</li>
+              <li><img src="assets/integrations/chatgpt.webp" alt="" width="96" height="96" loading="lazy" decoding="async">ChatGPT</li>
+              <li><img src="assets/integrations/cursor.webp" alt="" width="96" height="96" loading="lazy" decoding="async">Cursor</li>
+              <li><img src="assets/integrations/windsurf.webp" alt="" width="96" height="96" loading="lazy" decoding="async">Windsurf</li>
+              <li><img src="assets/integrations/opencode.webp" alt="" width="96" height="96" loading="lazy" decoding="async">OpenCode</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="tile tile-sm" data-reveal>
+        <h3>Every data point, one call away.</h3>
+        <p>REST endpoints for companies, people, investors, and signals — 250+ data points per call.</p>
+      </li>
+      <li class="tile tile-sm" data-reveal>
+        <h3>The dataset, delivered in bulk.</h3>
+        <p>Full refreshes straight to AWS S3, Google Cloud, or Snowflake — the same data underneath the platform.</p>
+      </li>
+    </ul>
+    <p class="viz-note">The pictures use sample records from Specter’s homepage.</p>
+  </section>
+
+  <!-- 5. PROOF -->
   <section class="sec" id="proof" aria-labelledby="proof-title">
     <div class="sec-head">
       <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-seal"/></svg></i>Proof</p>
@@ -675,7 +981,7 @@ html:not(.js) .chat+.chat{display:none}
         <figure class="stat" data-reveal>
           <p class="big">3 <span class="of">of</span> 12</p>
           <p>initial investments at Endurance Ventures came with help from a Specter search that tracks top talent leaving unicorns.</p>
-          <figcaption>Henry Cashin, Managing Partner, Endurance Ventures</figcaption>
+          <figcaption class="by"><img src="assets/people/henry-cashin.webp" alt="" width="28" height="28" loading="lazy" decoding="async">Henry Cashin, Managing Partner, Endurance Ventures</figcaption>
         </figure>
         <figure class="stat" data-reveal>
           <p class="big">2 <span class="of">deals</span></p>
@@ -684,30 +990,30 @@ html:not(.js) .chat+.chat{display:none}
         </figure>
       </div>
     </div>
-    <!-- The quotes from tryspecter.com's "Powering over 400 teams in VC, PE, M&A and GTM" section, copied exactly, with the phrase Specter highlights. Fund logos from tryspecter.com; initials instead of headshots. -->
+    <!-- The quotes from tryspecter.com's "Powering over 400 teams in VC, PE, M&A and GTM" section, copied exactly, with the phrase Specter highlights. Headshots and fund logos are the ones tryspecter.com shows beside these quotes. -->
     <div class="wall">
       <ul class="quotes">
         <li><figure class="q" data-reveal>
           <blockquote><p>“<mark>Now we spend far less time on infrastructure</mark> and spend more of our time building those relationships and investing behind the best founders in our ecosystems. I think Specter will become table stakes for any fund that wants to be in the top quartile.”</p></blockquote>
-          <figcaption><span class="who" aria-hidden="true"><span class="ini">RD</span><img src="assets/logos/funds/underscore-vc.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Richard Dulude</b>Partner at Underscore VC</span></figcaption>
+          <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/richard-dulude.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/underscore-vc.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Richard Dulude</b>Partner at Underscore VC</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
           <blockquote><p>“<mark>In a short period of time, Specter has become an integral part</mark> of how we ensure we have 100% coverage of the markets we operate in.”</p></blockquote>
-          <figcaption><span class="who" aria-hidden="true"><span class="ini">GH</span><img src="assets/logos/funds/leaders-fund.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Gideon Hayden</b>Partner at Leaders Fund</span></figcaption>
+          <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/gideon-hayden.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/leaders-fund.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Gideon Hayden</b>Partner at Leaders Fund</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
           <blockquote><p>“<mark>We continually evaluate tools on the market, and Specter repeatedly stands out</mark> with its highly differentiated UX and comprehensive data.”</p></blockquote>
-          <figcaption><span class="who" aria-hidden="true"><span class="ini">AG</span><img src="assets/logos/funds/moonfire.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Andrea Gurnari</b>Partner at Moonfire</span></figcaption>
+          <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/andrea-gurnari.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/moonfire.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Andrea Gurnari</b>Partner at Moonfire</span></figcaption>
         </figure></li>
         <li><figure class="q" data-reveal>
           <blockquote><p>“<mark>Specter has been a useful addition to our sourcing stack</mark> - it’s surfaced interesting companies we might have otherwise missed and helps keep our pipeline fresh.”</p></blockquote>
-          <figcaption><span class="who" aria-hidden="true"><span class="ini">DY</span><img src="assets/logos/funds/bonfire-ventures.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span><span><b>Dominique Yadegar</b>VP at Bonfire Ventures</span></figcaption>
+          <figcaption><span class="who" aria-hidden="true"><img class="face" src="assets/people/dominique-yadegar.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><img class="fund" src="assets/logos/funds/bonfire-ventures.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><b>Dominique Yadegar</b>VP at Bonfire Ventures</span></figcaption>
         </figure></li>
       </ul>
     </div>
   </section>
 
-  <!-- 5. FAQ: the questions early-stage VCs ask, each answer identical to the FAQPage structured data -->
+  <!-- 6. FAQ: the questions early-stage VCs ask, each answer identical to the FAQPage structured data -->
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="sec-head">
       <p class="eyebrow"><i aria-hidden="true"><svg><use href="#i-question"/></svg></i>FAQ</p>
@@ -757,7 +1063,7 @@ html:not(.js) .chat+.chat{display:none}
 
 </div>
 
-  <!-- 6. FINAL CTA -->
+  <!-- 7. FINAL CTA -->
   <section class="final" aria-labelledby="final-title">
     <h2 id="final-title" data-reveal>Be in the conversation <span class="hl">first</span>.</h2>
     <p class="final-sub">Book a 15-minute demo, likely with Marco, Phil or Alex. Then try Specter free for seven days.</p>
@@ -840,6 +1146,7 @@ html:not(.js) .chat+.chat{display:none}
         s.style.setProperty('--f', clamp(p * n - k).toFixed(3));
         s.classList.toggle('lit', p > 0 && p * n >= k - .05);
       });
+      stepsBox.classList.toggle('all-lit', p * n >= n - .05);
     }
   }
   function queue(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -918,6 +1225,220 @@ html:not(.js) .chat+.chat{display:none}
     });
   });
   onView(win, function(){ play(current()); }, '0px 0px -30% 0px');
+})();
+</script>
+<script>
+// 4. Motion and small interactions, kept apart from the script above so a problem here can't stop the demo.
+//    The copy button works for everyone. Everything else needs .motion (JS on, no reduced-motion preference).
+(function(){
+  var doc = document, root = doc.documentElement;
+  var hasIO = 'IntersectionObserver' in window;
+  var fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function all(sel, ctx){ return [].slice.call((ctx || doc).querySelectorAll(sel)); }
+  function make(tag, cls, html){ var e = doc.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
+  function deco(parent, cls, html){ var e = make('span', cls, html); e.setAttribute('aria-hidden', 'true'); parent.appendChild(e); return e; }
+  function frameOnce(fn){ var q = false; return function(){ if (!q) { q = true; requestAnimationFrame(function(){ q = false; fn(); }); } }; }
+  function seen(el, fn, margin){
+    if (!hasIO) { fn(); return; }
+    var io = new IntersectionObserver(function(es){
+      if (es.some(function(e){ return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { rootMargin: margin || '0px 0px -25% 0px' });
+    io.observe(el);
+  }
+
+  // Copy the connector URL. If the clipboard is blocked, select the URL so Ctrl+C or Command+C copies it.
+  var box = doc.querySelector('.url-box');
+  if (box) {
+    var code = box.querySelector('code'), url = code.textContent.trim(), reset = 0;
+    var btn = make('button', 'copy-btn'), said = make('span', 'sr-only');
+    btn.type = 'button'; said.setAttribute('role', 'status');
+    btn.title = 'Copy URL';
+    btn.innerHTML = '<svg aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy the connector URL</span><span class="copy-tip" aria-hidden="true">Copied</span>';
+    var icon = btn.querySelector('use');
+    var label = function(done){ icon.setAttribute('href', done ? '#i-check' : '#i-copy'); btn.classList.toggle('copied', done); };
+    var result = function(ok){
+      label(ok);
+      said.textContent = ok ? 'Connector URL copied.' : 'URL selected. Press Ctrl+C or Command+C to copy it.';
+      clearTimeout(reset);
+      reset = setTimeout(function(){ label(false); said.textContent = ''; }, 2400);
+    };
+    var fallback = function(){
+      var r = doc.createRange(), sel = window.getSelection(), ok = false;
+      r.selectNodeContents(code); sel.removeAllRanges(); sel.addRange(r);
+      try { ok = doc.execCommand('copy'); } catch (e) {}
+      result(ok);
+    };
+    label(false);
+    box.appendChild(btn); box.appendChild(said);
+    btn.addEventListener('click', function(){
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function(){ result(true); }, fallback);
+      else fallback();
+    });
+  }
+
+  if (!root.classList.contains('motion')) return;
+  root.classList.add('fx');
+
+  // Pain cards and workflow tiles play their entrance once, as they arrive
+  all('.pain, .tile').forEach(function(el){ seen(el, function(){ el.classList.add('play'); }); });
+
+  // Word by word: wrap each word in a span, inside highlights and marks too
+  function split(el){
+    var i = 0;
+    (function walk(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3 || !/\S/.test(n.nodeValue)) return;
+        var f = doc.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(function(part){
+          if (!part) return;
+          if (/^\s+$/.test(part)) { f.appendChild(doc.createTextNode(part)); return; }
+          var w = make('span', 'w'); w.textContent = part; w.style.setProperty('--w', i++); f.appendChild(w);
+        });
+        node.replaceChild(f, n);
+      });
+    })(el);
+  }
+  all('.sec-head .h2, .p-pain, .final h2, .feature blockquote').forEach(function(el){ split(el); });
+
+  // Odometers: each digit becomes a strip of digits that rolls to its value. Screen readers get the plain number.
+  var strip = '';
+  for (var d = 0; d < 20; d++) strip += '<i>' + (d % 10) + '</i>';
+  all('.stat .big').forEach(function(big){
+    var txt = big.textContent.replace(/\s+/g, ' ').trim(), vis = make('span'), sr = make('span', 'sr-only'), o = 0;
+    vis.setAttribute('aria-hidden', 'true');
+    while (big.firstChild) vis.appendChild(big.firstChild);
+    [].slice.call(vis.childNodes).forEach(function(n){
+      if (n.nodeType !== 3 || !/\d/.test(n.nodeValue)) return;
+      var f = doc.createDocumentFragment();
+      n.nodeValue.split(/(\d)/).forEach(function(part){
+        if (!part) return;
+        if (!/^\d$/.test(part)) { f.appendChild(doc.createTextNode(part)); return; }
+        var od = make('span', 'od', '<span class="od-g">' + part + '</span><span class="od-s">' + strip + '</span>');
+        od.style.setProperty('--v', 10 + Number(part)); od.style.setProperty('--o', o++);
+        f.appendChild(od);
+      });
+      vis.replaceChild(f, n);
+    });
+    sr.textContent = txt;
+    big.appendChild(sr); big.appendChild(vis);
+  });
+
+  // Decorations: signal rings in the pain cards, rising rings in the closing band, pulses on the step links
+  all('.pain').forEach(function(p){ deco(p, 'pings', '<i></i><i></i><i></i>'); });
+  var fin = doc.querySelector('.final');
+  if (fin) deco(fin, 'waves', '<i></i><i></i><i></i>');
+  all('.steps > .step:not(:last-child)').forEach(function(s){ deco(s, 'pulse'); });
+
+  // Card 4: the rows start out of order and re-sort by score. --pitch is the distance from one row to the next.
+  var pitch = function(){
+    all('.rank').forEach(function(r){
+      var a = r.children[0], b = r.children[1];
+      if (a && b) r.style.setProperty('--pitch', (b.offsetTop - a.offsetTop) + 'px');
+    });
+  };
+  pitch();
+  addEventListener('resize', frameOnce(pitch));
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(pitch);
+
+  // Network feed: repeat the alerts so the list loops without a seam
+  all('.feed ul').forEach(function(ul){ [].slice.call(ul.children).forEach(function(li){ ul.appendChild(li.cloneNode(true)); }); });
+
+  // CRM: records travel round the loop, out along the top and back along the bottom (SVG motion paths)
+  var NS = 'http://www.w3.org/2000/svg';
+  var svgEl = function(name, attrs){ var e = doc.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  all('.orbit svg').forEach(function(svg){
+    var out = 'M40 100A150 70 0 0 1 340 100', back = 'M340 100A150 70 0 0 1 40 100';
+    [['SR', out, 0], ['GO', out, -2.4], ['TV', back, -1.2], ['VL', back, -3.6]].forEach(function(r){
+      var g = svgEl('g', { 'class': 'rec' }), t = svgEl('text', { y: '2.7' });
+      t.textContent = r[0];
+      g.appendChild(svgEl('circle', { r: '10' })); g.appendChild(t);
+      g.appendChild(svgEl('animateMotion', { path: r[1], dur: '4.8s', begin: r[2] + 's', repeatCount: 'indefinite' }));
+      svg.appendChild(g);
+    });
+    svg.classList.add('smil');
+  });
+
+  // Loops run only while their section is on screen. The SVG motion pauses with them.
+  var setRun = function(el, on){
+    el.classList.toggle('run', on);
+    all('svg.smil', el).forEach(function(s){ if (s.pauseAnimations) { if (on) s.unpauseAnimations(); else s.pauseAnimations(); } });
+  };
+  var runners = all('.hero, .pain, .flow, .tile, .final');
+  if (hasIO) {
+    var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ setRun(e.target, e.isIntersecting); }); }, { rootMargin: '80px 0px' });
+    runners.forEach(function(el){ rio.observe(el); });
+  } else runners.forEach(function(el){ setRun(el, true); });
+
+  // Prompt bar: types each example in turn while its chip lights up, only while the card is on screen
+  var prompts = doc.querySelector('.prompts'), flow = doc.querySelector('.flow');
+  if (prompts && flow) {
+    var chips = [].slice.call(prompts.children);
+    var texts = chips.map(function(li){ return li.textContent.replace(/\s+/g, ' ').trim(); });
+    var ask = make('div', 'ask', '<span class="ask-text"><span class="ask-typed"></span><span class="caret"></span></span><span class="ask-send"><svg><use href="#i-send"/></svg></span>');
+    ask.setAttribute('aria-hidden', 'true');
+    prompts.parentNode.insertBefore(ask, prompts);
+    var typed = ask.querySelector('.ask-typed'), area = ask.querySelector('.ask-text');
+    var k = 0, n = 0, timer = 0, live = false;
+    // Hold the height of the longest example, so nothing below jumps while it types
+    var fit = function(){
+      var keep = typed.textContent, h = 0;
+      area.style.minHeight = '';
+      texts.forEach(function(t){ typed.textContent = t; h = Math.max(h, area.offsetHeight); });
+      typed.textContent = keep; area.style.minHeight = h + 'px';
+    };
+    var tick = function(){
+      timer = 0;
+      if (!live) return;
+      var t = texts[k];
+      if (n === 0) chips.forEach(function(c, j){ c.classList.toggle('typing', j === k); });
+      if (n < t.length) {
+        n = Math.min(t.length, n + (Math.random() < .3 ? 2 : 1));
+        typed.textContent = t.slice(0, n);
+        ask.classList.add('ready');
+        timer = setTimeout(tick, 32 + Math.random() * 46);
+        return;
+      }
+      ask.classList.add('sent');
+      timer = setTimeout(function(){
+        n = 0; typed.textContent = ''; k = (k + 1) % texts.length;
+        ask.classList.remove('ready', 'sent');
+        timer = live ? setTimeout(tick, 420) : 0;
+      }, 1900);
+    };
+    fit();
+    addEventListener('resize', frameOnce(fit));
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+    var setLive = function(on){ live = on; if (on && !timer) timer = setTimeout(tick, 500); };
+    if (hasIO) new IntersectionObserver(function(es){ setLive(es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -15% 0px' }).observe(flow);
+    else setLive(true);
+  }
+
+  // Pointer effects, for mouse and trackpad only: a light that follows the pointer, and buttons that lean toward it
+  if (fine) {
+    var follow = function(el, xv, yv){
+      var x = 0, y = 0, paint = frameOnce(function(){ el.style.setProperty(xv, x + 'px'); el.style.setProperty(yv, y + 'px'); });
+      el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); x = Math.round(e.clientX - r.left); y = Math.round(e.clientY - r.top); paint(); });
+    };
+    var hero = doc.querySelector('.hero');
+    if (hero) {
+      follow(hero, '--mx', '--my');
+      var lit = false;
+      hero.addEventListener('pointermove', function(){ if (!lit) { lit = true; hero.style.setProperty('--spot', '1'); } });
+      hero.addEventListener('pointerleave', function(){ lit = false; hero.style.setProperty('--spot', '0'); });
+    }
+    all('.pain, .flow').forEach(function(el){ deco(el, 'spot'); follow(el, '--sx', '--sy'); });
+    all('.btn').forEach(function(b){
+      var x = 0, y = 0, paint = frameOnce(function(){ b.style.setProperty('--bx', x + 'px'); b.style.setProperty('--by', y + 'px'); });
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        x = Math.max(-6, Math.min(6, (e.clientX - r.left - r.width / 2) * .2)).toFixed(1);
+        y = Math.max(-3, Math.min(3, (e.clientY - r.top - r.height / 2) * .3)).toFixed(1);
+        paint();
+      });
+      b.addEventListener('pointerleave', function(){ x = 0; y = 0; paint(); });
+    });
+  }
 })();
 </script>
 </body>
