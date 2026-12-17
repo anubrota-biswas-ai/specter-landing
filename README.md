@@ -33,7 +33,7 @@ The page has one goal: book a demo. It has no navigation, no Log in and no links
 | How it works | Three setup steps from /mcp, four example questions, then a demo button for anyone without an account. | A line between the steps fills as you scroll, lighting each number in turn. The server URL is plain text that selects in one click. The example questions look like chat messages but aren't buttons. The demo button is tagged `utm_content=how`. |
 | Proof | Results from early-stage funds. | Venture Stars leads: "around 5 hours" is struck through and "about 5 minutes" highlighted as it comes into view. Endurance Ventures (3 of 12) and Venture Stars (2 deals) sit beside it, then Underscore VC's quote. All quoted exactly, with sources named but not linked. |
 | FAQ | All six Part 2 questions, plus write access and CRM, each answered in the first sentence. | Native `<details>`, so it works without JavaScript. The same text is in the FAQPage structured data. |
-| Final CTA | One last ask: bring a thesis to the demo. | Second email form (`utm_content=final`), with MCP, free calls and pricing in one line under it. |
+| Final CTA | One last ask. | Second email form (`utm_content=final`), with MCP, free calls and pricing in one line under it. |
 | Footer | Says it's a concept page. | One line: not an official Specter page, and every fact comes from tryspecter.com. The sources, with links, are in `fact-sheet.md`, so the page itself offers no way out. |
 
 ## Copy sources
