@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tryspecter.com homepage teardown: what's costing demos, and what to put there instead</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Geist;src:url(../assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../assets/fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#F7F6F2; --card:#fff; --ink:#141414; --ink2:#4A4A48; --ink3:#7A7975; --line:#E3E1DA;
+  --red:#C8321F; --redbg:#FCEDEA; --amber:#A86200; --amberbg:#FDF3E2; --green:#0E7A57; --greenbg:#E6F4EE;
+  --blue:#586EFF; --blue7:#4459E8; --bluebg:#EEF0FF;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue7)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.15;margin:0}
+p{margin:0 0 .8em}
+
+/* ---------- top ---------- */
+.top{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.top h1{font-size:clamp(34px,5vw,58px);font-weight:600;margin:14px 0 18px;max-width:17ch}
+.top .lede{font-size:19px;color:var(--ink2);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font:13px/1.4 var(--mono);color:var(--ink3)}
+
+section.block{padding:56px 0;border-bottom:1px solid var(--line)}
+.block > .wrap > h2{font-size:30px;font-weight:600;margin-bottom:8px}
+.block > .wrap > .sub{color:var(--ink2);max-width:70ch;margin-bottom:28px}
+
+/* verdict */
+.verdict{background:var(--ink);color:#fff;border-radius:16px;padding:32px 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.verdict h2{font-size:26px;font-weight:600;margin-bottom:14px}
+.verdict p{color:#D7D6D2}
+.verdict strong{color:#fff}
+.score{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-content:start;font-size:14px}
+.score div{color:#CFCDC7}
+.score b{font:600 13px/1.6 var(--mono);text-align:right}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:#333;margin-top:-6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff}
+
+/* five second test */
+.fivesec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.q .ask{font-weight:600;margin-bottom:8px}
+.q .ans{font-size:14px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-bottom:10px}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--amberbg);color:var(--amber)}
+.p-yes{background:var(--greenbg);color:var(--green)}
+
+/* fixes table */
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);background:#FBFAF7}
+tr:last-child td{border-bottom:0}
+td.n{font:600 14px var(--mono);color:var(--ink3);width:36px}
+.imp{font:600 12px var(--mono)}
+
+/* page map */
+.mapgrid{display:grid;grid-template-columns:130px 1fr;gap:36px;align-items:start}
+.map{position:relative;width:104px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.map img{width:104px}
+.pin{position:absolute;left:0;right:0;border-top:2px solid var(--red)}
+.pin span{position:absolute;right:-30px;top:-10px;width:22px;height:20px;border-radius:5px;background:var(--red);color:#fff;font:600 11px/20px var(--mono);text-align:center}
+.pin.g{border-color:var(--green)} .pin.g span{background:var(--green)}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed var(--ink)}
+.fold span{position:absolute;left:4px;top:2px;font:600 9px var(--mono);background:var(--ink);color:#fff;padding:1px 4px;border-radius:3px}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;color:var(--ink2);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+
+/* teardown cards */
+.td{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 36px;overflow:hidden}
+.td-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px 26px;border-bottom:1px solid var(--line);background:#FCFBF8}
+.tag{font:700 13px/1 var(--mono);background:var(--ink);color:#fff;border-radius:7px;padding:7px 9px}
+.td-head h3{font-size:22px;font-weight:600}
+.where{font:12px var(--mono);color:var(--ink3)}
+.verb{margin-left:auto;font:700 11px/1 var(--mono);letter-spacing:.06em;padding:7px 10px;border-radius:999px;text-transform:uppercase}
+.v-fix{background:var(--amberbg);color:var(--amber)}
+.v-move{background:var(--bluebg);color:var(--blue7)}
+.v-cut{background:var(--redbg);color:var(--red)}
+.v-keep{background:var(--greenbg);color:var(--green)}
+.v-add{background:var(--ink);color:#fff}
+.td-body{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:24px 26px;min-width:0}
+.side + .side{border-left:1px solid var(--line);background:#FBFCFF}
+.side-h{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.asis .side-h{color:var(--red)}
+.tobe .side-h{color:var(--green)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px;background:#fff}
+.shot figcaption{font:11px/1.4 var(--mono);color:var(--ink3);padding:7px 10px;border-top:1px solid var(--line);background:#FBFAF7}
+.quote-now{font-size:14px;border-left:3px solid var(--line);padding:4px 0 4px 12px;color:var(--ink2);margin:0 0 14px}
+.quote-now b{color:var(--ink)}
+.issues{list-style:none;margin:0;padding:0}
+.issues li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.issues li:first-child{border-top:0;padding-top:2px}
+.iid{font:600 12px var(--mono);color:var(--ink3);margin-right:6px}
+.sev{font:700 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 6px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.s-crit{background:var(--red);color:#fff}
+.s-high{background:var(--redbg);color:var(--red)}
+.s-med{background:var(--amberbg);color:var(--amber)}
+.s-low{background:#EFEEEA;color:var(--ink3)}
+.s-good{background:var(--greenbg);color:var(--green)}
+.why{display:block;font-size:13.5px;color:var(--ink3);margin-top:4px}
+
+.rw{border:1px solid #D9E9E1;background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.rw-l{font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rw-l em{font-style:normal;background:var(--greenbg);padding:3px 6px;border-radius:4px}
+.rw-l .rec{background:var(--green);color:#fff;padding:3px 6px;border-radius:4px}
+.rw .f{font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:10px 0 4px}
+.rw .f:first-of-type{margin-top:0}
+.rw .h{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.rw .b{font-size:15px;color:var(--ink2)}
+.rw .note{font-size:13px;color:var(--ink3);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ph{background:#FFF4CC;border-radius:3px;padding:0 3px;font-family:var(--mono);font-size:.88em}
+
+/* ---------- mockups (Specter-styled) ---------- */
+.mock{border:1px solid #E5E7EB;border-radius:12px;background:#fff;overflow:hidden;margin:6px 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(17,24,39,.12);font-family:Geist,sans-serif;color:#0A0A0A}
+.mock-l{font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue7);margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+.mock-l em{font-style:normal;background:var(--bluebg);padding:3px 6px;border-radius:4px}
+.chrome{display:flex;gap:5px;padding:8px 10px;border-bottom:1px solid #EEF0F3;background:#FAFAFA}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#E5E5E5}
+.mnav{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #F0F0F0;font-size:11px}
+.mnav .logo{font-weight:700;font-size:13px;letter-spacing:-.03em;display:flex;align-items:center;gap:5px}
+.mnav .logo img{width:14px;height:14px}
+.mnav .links{display:flex;gap:12px;color:#404040}
+.mnav .r{margin-left:auto;display:flex;gap:10px;align-items:center;color:#525252}
+.btn{display:inline-flex;align-items:center;gap:6px;background:#0A0A0A;color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:500;white-space:nowrap}
+.btn.lg{padding:10px 16px;font-size:13px}
+.btn.ghost{background:#fff;color:#0A0A0A;border:1px solid #E5E5E5}
+.mhero{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;padding:22px 18px 16px;background:radial-gradient(600px 220px at 80% 10%,#EEF0FF 0,transparent 70%)}
+.eyebrow{display:inline-block;font-size:10.5px;font-weight:500;color:#4459E8;background:#EEF0FF;border:1px solid #DDE2FF;border-radius:999px;padding:4px 9px;margin-bottom:10px}
+.mh1{font-size:30px;font-weight:600;letter-spacing:-.045em;line-height:1.02;margin-bottom:10px}
+.msub{font-size:12.5px;color:#525252;line-height:1.5;margin-bottom:12px}
+.form{display:flex;align-items:center;border:1px solid #E5E5E5;border-radius:999px;padding:4px 4px 4px 12px;background:#fff;font-size:11.5px;color:#A3A3A3;margin-bottom:8px}
+.form .btn{margin-left:auto}
+.micro{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;color:#525252}
+.micro span::before{content:"✓ ";color:#0E7A57;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:10.5px;border:1px solid #E5E5E5;border-radius:999px;padding:4px 9px;color:#404040;background:#fff}
+.chip.on{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+.feed{display:flex;flex-direction:column;gap:8px}
+.sig{border:1px solid #ECECEC;border-radius:10px;padding:9px 10px;background:#fff;box-shadow:0 2px 8px -4px rgba(0,0,0,.08);font-size:11px}
+.sig .t{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.sig .k{color:#4459E8;font-weight:600}
+.sig .tm{margin-left:auto;color:#A3A3A3;font-size:10px}
+.sig .sc{font:600 9.5px var(--mono);background:#ECFDF3;color:#067647;border-radius:4px;padding:2px 5px}
+.sig .st{font:600 9.5px var(--mono);background:#FFF4E5;color:#B54708;border-radius:4px;padding:2px 5px}
+.sig b{font-weight:600}
+.sig .d{color:#525252}
+.sig .stamp{margin-top:6px;font:600 9.5px var(--mono);color:#4459E8;border-top:1px dashed #E5E7EB;padding-top:6px}
+.callout{font:600 9.5px var(--mono);color:#C8321F}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:12px 16px 16px;border-top:1px solid #F3F3F3}
+.logos .lbl{width:100%;text-align:center;font-size:10px;color:#737373;letter-spacing:.02em}
+.logos img{height:15px;width:auto;filter:grayscale(1);opacity:.65}
+.mband{padding:18px}
+.mh2{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-bottom:6px}
+.mp{font-size:12px;color:#525252;line-height:1.5}
+.tl{position:relative;margin:16px 4px 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,#586EFF,#586EFF 66%,#D4D4D4 66%)}
+.tl .st{position:relative;padding-top:24px;font-size:11px}
+.tl .st::before{content:"";position:absolute;top:3px;left:0;width:14px;height:14px;border-radius:50%;background:#586EFF;border:3px solid #fff;box-shadow:0 0 0 1px #586EFF}
+.tl .st.late::before{background:#D4D4D4;box-shadow:0 0 0 1px #D4D4D4}
+.tl .when{font:600 10px var(--mono);color:#737373}
+.tl .who{font-weight:600;margin:2px 0}
+.tl .sp{color:#4459E8;font-weight:600}
+.tl .db{color:#A3A3A3}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ECECEC;border-radius:10px;overflow:hidden;font-size:11.5px;margin-top:12px}
+.cmp div{padding:8px 10px;border-top:1px solid #F1F1F1}
+.cmp .hd{font-weight:600;background:#FAFAFA;border-top:0}
+.cmp .hd.sp{color:#4459E8;background:#F5F6FF}
+.cmp div:nth-child(even){border-left:1px solid #F1F1F1;background:#FCFCFF}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #F0F0F0}
+.stat{padding:14px 12px;border-left:1px solid #F0F0F0}
+.stat:first-child{border-left:0}
+.stat .n{font-size:24px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .n small{font-size:14px;color:#A3A3A3}
+.stat .l{font-size:10.5px;color:#525252;margin-top:6px;line-height:1.4}
+.stat .s{font-size:9.5px;color:#A3A3A3;margin-top:5px;font-family:var(--mono)}
+.prompt{border:1px solid #E5E7EB;border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:0 6px 18px -10px rgba(88,110,255,.35);margin:10px 0}
+.prompt .go{float:right;width:20px;height:20px;border-radius:6px;background:#586EFF;color:#fff;font-size:11px;text-align:center;line-height:20px}
+.steps{font:11px/1.8 var(--mono);color:#525252}
+.steps b{color:#067647}
+.rows{border:1px solid #ECECEC;border-radius:10px;overflow:hidden;font-size:11px;margin-top:10px}
+.rows div{display:grid;grid-template-columns:1.6fr .8fr .7fr;padding:7px 10px;border-top:1px solid #F3F3F3}
+.rows div:first-child{border-top:0;background:#FAFAFA;color:#737373;font-size:10px}
+.rows .nw{color:#067647;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pills span{font-size:11px;border:1px solid #E5E5E5;border-radius:8px;padding:5px 9px;background:#fff}
+.pills span.first{border-color:#C7CEFF;background:#F5F6FF;color:#3341C4;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.trio div{border:1px solid #ECECEC;border-radius:10px;padding:9px;font-size:11px}
+.trio b{display:block;margin-bottom:3px}
+.bigq{font-size:19px;font-weight:500;letter-spacing:-.025em;line-height:1.3}
+.bigq mark{background:#E4E8FF;color:inherit;padding:0 2px}
+.by{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:11px;color:#525252}
+.by i{width:22px;height:22px;border-radius:50%;background:#E5E5E5;display:inline-block}
+.faq div{border-top:1px solid #F0F0F0;padding:9px 0;font-size:12px}
+.faq div:first-child{border-top:0}
+.faq b{display:flex;justify-content:space-between;font-weight:600}
+.faq b::after{content:"+";color:#A3A3A3;font-weight:400}
+.faq p{margin:4px 0 0;color:#525252;font-size:11.5px}
+.dark{background:#0A0A0A;color:#fff;padding:22px 18px;text-align:center}
+.dark .mh2{color:#fff}
+.dark .mp{color:#A3A3A3}
+.dark .form{background:#171717;border-color:#2A2A2A;color:#737373;max-width:340px;margin:12px auto 8px}
+.dark .form .btn{background:#fff;color:#0A0A0A}
+.dark .micro{justify-content:center;color:#A3A3A3}
+.dock{display:inline-flex;align-items:center;gap:10px;background:#0A0A0A;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;font-size:12px}
+.dock small{color:#A3A3A3;font-size:10.5px}
+.dock .a{width:24px;height:24px;border-radius:50%;background:#262626;display:grid;place-items:center}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.frame .ft{font:600 11px var(--mono);color:var(--ink3);margin-bottom:8px}
+.frame .scr{border:1px dashed #D4D4D4;border-radius:8px;padding:10px;min-height:96px;font-size:12px;background:#FCFCFF}
+.frame .cap{font-size:13px;margin-top:8px;color:var(--ink2)}
+
+/* proposed flow */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.col h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between}
+.col h3 span{font:600 12px var(--mono);color:var(--ink3)}
+.st-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:14px}
+.st-row .s{font:600 11px var(--mono);color:var(--ink3)}
+.st-row .x{font:700 10px var(--mono);padding:3px 6px;border-radius:4px}
+.st-row.bad{opacity:.75}
+.good-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.good-list div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.good-list b{display:block;margin-bottom:4px}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{font:500 12px var(--mono);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.toc a:hover{border-color:var(--ink)}
+footer{padding:40px 0 70px;font-size:13px;color:var(--ink3)}
+
+@media (max-width:980px){
+  .td-body,.verdict,.flow,.mapgrid{grid-template-columns:1fr}
+  .side + .side{border-left:0;border-top:1px solid var(--line)}
+  .fivesec,.good-list,.board{grid-template-columns:1fr 1fr}
+  .mhero{grid-template-columns:1fr}
+  .map{margin:0 auto}
+}
+@media (max-width:600px){
+  table{display:block;overflow-x:auto;font-size:14px}
+  th,td{padding:10px}
+  .wrap{padding:0 16px}
+  .fivesec,.good-list,.board,.stats,.trio{grid-template-columns:1fr 1fr}
+  .side{padding:18px 16px}
+  .verdict{padding:24px}
+}
+@media print{body{background:#fff}.td{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Homepage teardown · tryspecter.com · for VC, PE and early-stage investors</div>
+    <h1>The product is ahead of the pitch.</h1>
+    <p class="lede">Specter's homepage looks premium and shows real product, but it leads with a slogan, buries the two signals investors buy it for six screens down, and hides its best proof inside quotes. This document labels each section, says what's wrong and why it costs demos, and puts a rewrite and a redesign beside it.</p>
+    <div class="meta">
+      <span>Captured 17 Dec 2026</span>
+      <span>Desktop 1440px: 15,273px tall ≈ 17 screens</span>
+      <span>Mobile 390px: 17,104px ≈ 20 screens</span>
+      <span>18 sections audited · 3 added</span>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#verdict">Verdict</a><a href="#fixes">Top 7 fixes</a><a href="#map">Page map</a>
+      <a href="#A">A Nav</a><a href="#B">B Hero copy</a><a href="#C">C Hero CTA</a><a href="#D">D Logos</a><a href="#E">E Hero visual</a>
+      <a href="#F">F Problem</a><a href="#G">G 3 columns</a><a href="#H">H Data</a><a href="#I">I Signals</a><a href="#J">J Sourcing</a>
+      <a href="#K">K Monitor</a><a href="#L">L Testimonials</a><a href="#M">M Workflow</a><a href="#N">N Agents</a><a href="#O">O Proof</a>
+      <a href="#P">P Demo counter</a><a href="#Q">Q Final CTA</a><a href="#R">R Mobile</a>
+      <a href="#S">+S Fund paths</a><a href="#T">+T Objections</a><a href="#U">+U After you book</a>
+      <a href="#flow">New page order</a><a href="#test">Test plan</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= VERDICT ================= -->
+<section class="block" id="verdict">
+  <div class="wrap">
+    <div class="verdict">
+      <div>
+        <div class="kicker" style="color:#9A9893">Verdict</div>
+        <h2>A great product page in the wrong order.</h2>
+        <p>An investor decides in the first screen whether a tool is <strong>for them</strong>, <strong>different from the database they already pay for</strong>, and <strong>worth 15 minutes</strong>. Specter's first screen answers none of the three. "Source the deal of the decade" could sit on any data vendor's site, the audience line spans VC, PE, M&amp;A <em>and</em> GTM, and the button doesn't say what happens next.</p>
+        <p>Everything that would win the click is already on the page, just low down: "Deals get crowded by the time you see them" (screen 2), "Meet founders on day zero" and "See which investors are circling" (screen 6), "3 of Endurance's initial 12 investments" (screen 10), and "table stakes for any fund that wants to be in the top quartile" (screen 15).</p>
+        <p style="margin:0"><strong>The fix is mostly moving and sharpening what's already there, not inventing anything new.</strong> Every rewrite below uses Specter's own published claims. Anything Specter would have to confirm is marked <span class="ph">[like this]</span>.</p>
+      </div>
+      <div>
+        <div class="kicker" style="color:#9A9893;margin-bottom:14px">Scorecard, out of 5</div>
+        <div class="score">
+          <div>Visual design &amp; product credibility</div><b>4.5</b><div class="bar"><i style="width:90%"></i></div>
+          <div>Clarity: what it is, in 5 seconds</div><b>2</b><div class="bar"><i style="width:40%"></i></div>
+          <div>Relevance to investors specifically</div><b>2.5</b><div class="bar"><i style="width:50%"></i></div>
+          <div>Differentiation vs PitchBook / Harmonic</div><b>2</b><div class="bar"><i style="width:40%"></i></div>
+          <div>Proof placed where doubt happens</div><b>1.5</b><div class="bar"><i style="width:30%"></i></div>
+          <div>CTA clarity &amp; risk removal</div><b>2</b><div class="bar"><i style="width:40%"></i></div>
+          <div>Length &amp; focus</div><b>1.5</b><div class="bar"><i style="width:30%"></i></div>
+          <div>Trust signals that reconcile</div><b>2</b><div class="bar"><i style="width:40%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 SECOND TEST ================= -->
+<section class="block">
+  <div class="wrap">
+    <h2>The first-screen test: what an investor needs before they'll scroll</h2>
+    <p class="sub">The four questions a partner, principal or PE associate asks in the first screen, and whether Specter's first screen (1440×900) answers them.</p>
+    <div class="fivesec">
+      <div class="q"><span class="pill p-part">Partly</span><div class="ask">Is this for me?</div><div class="ans">"400 teams in VC, PE, M&amp;A and GTM." Investors are named, next to sales teams. No path for <em>my</em> kind of fund.</div></div>
+      <div class="q"><span class="pill p-no">No</span><div class="ask">How is this different from my database?</div><div class="ans">The mechanism (signals the day they happen) isn't in the first screen. "Unrivalled insight" is a claim, not a difference.</div></div>
+      <div class="q"><span class="pill p-part">Partly</span><div class="ask">Do funds like mine use it?</div><div class="ans">Strong logos, but they're unlabelled, moving, and mixed with Red Bull and Aramco. No numbers, no quote.</div></div>
+      <div class="q"><span class="pill p-no">No</span><div class="ask">What happens if I click?</div><div class="ans">"Book a demo." How long? With whom? Can I try it? Specter answers all three on other pages (15 min, a named person, 7-day trial), but not here.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOP FIXES ================= -->
+<section class="block" id="fixes">
+  <div class="wrap">
+    <h2>Top 7 fixes, ranked by likely effect on demo bookings</h2>
+    <p class="sub">Effect is a judgement call from conversion practice, not measured data. Effort assumes the existing design system and components.</p>
+    <table>
+      <thead><tr><th>#</th><th>Fix</th><th>Sections</th><th>Effect</th><th>Effort</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><b>Rewrite the hero around the mechanism and the investor.</b> Outcome (first to the deal) + how (signals the day they happen) + who (investors), in under 35 words.</td><td>B, F</td><td class="imp" style="color:var(--red)">Very high</td><td class="imp">Low</td></tr>
+        <tr><td class="n">2</td><td><b>Move Signals to screen 2.</b> "Day zero founders" and "investors circling" are the reasons to buy; they sit 34% of the way down.</td><td>I, H</td><td class="imp" style="color:var(--red)">Very high</td><td class="imp">Low</td></tr>
+        <tr><td class="n">3</td><td><b>Turn buried proof into numbers.</b> 3 of 12 (Endurance), ~30% cold-to-call and 5 hrs → 5 min (Venture Stars), "table stakes for top quartile" (Underscore).</td><td>L, O</td><td class="imp" style="color:var(--red)">High</td><td class="imp">Low</td></tr>
+        <tr><td class="n">4</td><td><b>Take the risk out of the CTA.</b> "15-min demo · 7-day trial after · you'll talk to Marco, Phil or Alex." Remove the demo counter, whose numbers don't reconcile.</td><td>C, P, Q, U</td><td class="imp" style="color:var(--red)">High</td><td class="imp">Low</td></tr>
+        <tr><td class="n">5</td><td><b>Add fund-type paths</b> (Pre-seed &amp; seed · Series A–C · Growth &amp; PE · M&amp;A) so each investor sees their own use case and proof.</td><td>A, S</td><td class="imp" style="color:var(--amber)">High</td><td class="imp">Medium</td></tr>
+        <tr><td class="n">6</td><td><b>Cut about 45% of the length.</b> Agents is pitched three times, the API twice; integrations take ~3 screens. Target ~9 screens.</td><td>G, M, N</td><td class="imp" style="color:var(--amber)">Medium</td><td class="imp">Medium</td></tr>
+        <tr><td class="n">7</td><td><b>Answer the objections on the page</b>: vs PitchBook, data freshness, CRM fit, pricing model, trial. Specter already has candid answers on its comparison pages.</td><td>T</td><td class="imp" style="color:var(--amber)">Medium</td><td class="imp">Low</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PAGE MAP ================= -->
+<section class="block" id="map">
+  <div class="wrap">
+    <h2>Page map: where the persuasion sits</h2>
+    <p class="sub">The full desktop page, shrunk. Red pins are the moments that should be near the top; the dashed line is the end of the first screen. NN/g's eye-tracking found 57% of page-viewing time goes above the fold and 74% to the first two screens (<a href="https://www.nngroup.com/articles/scrolling-and-attention/">Scrolling and Attention</a>, 2018).</p>
+    <div class="mapgrid">
+      <div class="map">
+        <img src="img/pagemap.jpg" alt="The whole Specter homepage shrunk to a thin strip, with pins marking key sections">
+        <div class="fold" style="top:5.9%"><span>FOLD</span></div>
+        <div class="pin g" style="top:1.2%"><span>H1</span></div>
+        <div class="pin" style="top:10.6%"><span>1</span></div>
+        <div class="pin" style="top:34.5%"><span>2</span></div>
+        <div class="pin" style="top:39.6%"><span>3</span></div>
+        <div class="pin" style="top:54.1%"><span>4</span></div>
+        <div class="pin" style="top:83.8%"><span>5</span></div>
+        <div class="pin" style="top:90.9%"><span>6</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Pin</th><th>What's there</th><th>Depth</th><th>Screen</th><th>Should be</th></tr></thead>
+        <tbody>
+          <tr><td class="n" style="color:var(--green)">H1</td><td>"Source the deal of the decade." Slogan, no mechanism</td><td>1%</td><td>1</td><td>Replaced</td></tr>
+          <tr><td class="n">1</td><td>"Deals get crowded by the time you see them. Specter gets you to the table first." The page's best line</td><td>11%</td><td>2</td><td>Screen 1</td></tr>
+          <tr><td class="n">2</td><td>"Meet founders on day zero" / "See which investors are circling." The reasons to buy</td><td>34%</td><td>6</td><td>Screen 2</td></tr>
+          <tr><td class="n">3</td><td>"97% of firms using Specter triage deals faster." Unsourced stat</td><td>40%</td><td>7</td><td>Sourced or cut</td></tr>
+          <tr><td class="n">4</td><td>Endurance Ventures: "helped source 3 of Endurance's initial 12 investments." Best proof</td><td>54%</td><td>10</td><td>Screen 2–3</td></tr>
+          <tr><td class="n">5</td><td>Underscore VC: "table stakes for any fund that wants to be in the top quartile." Best quote</td><td>84%</td><td>15</td><td>Screen 3–4</td></tr>
+          <tr><td class="n">6</td><td>Labelled customer logos, "Trusted by 400+ elite firms"</td><td>91%</td><td>16</td><td>Screen 1, labelled</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend" style="margin-top:28px">
+      <span><span class="tag">B1</span> Issue ID</span>
+      <span><span class="sev s-crit">Critical</span> costs demos now</span>
+      <span><span class="sev s-high">High</span></span>
+      <span><span class="sev s-med">Medium</span></span>
+      <span><span class="sev s-good">Keep</span> working, leave it</span>
+      <span><span class="verb v-fix" style="margin:0">Fix</span><span class="verb v-move" style="margin:0">Move</span><span class="verb v-cut" style="margin:0">Cut</span><span class="verb v-add" style="margin:0">Add</span> section verdict</span>
+      <span><span class="ph">[confirm]</span> Specter must supply or confirm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEARDOWN ================= -->
+<section class="block" style="border-bottom:0;padding-bottom:10px">
+  <div class="wrap">
+    <h2>Section by section</h2>
+    <p class="sub">Left: the page as it is, with each problem labelled. Right: the alternate copy and design, labelled to match.</p>
+
+<!-- A NAV -->
+<article class="td" id="A">
+  <div class="td-head"><span class="tag">A</span><h3>Navigation bar</h3><span class="where">Screen 1 · sticky</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot" style="margin:0 0 16px"><img src="img/01-nav.jpg" alt="Specter nav: Platform, Agents, API, Integrations, Customers, Blog, Pricing, Log in, Get started"><figcaption>Platform ▾ · Agents · API · Integrations ▾ · Customers · Blog · Pricing · Log in · Get started</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">A1</span><span class="sev s-high">High</span><b>Two names for one action.</b> "Get started" (nav) and "Book a demo" (hero) both open <span class="mono">/contact</span>. "Get started" suggests self-serve sign-up; the reader finds a sales form.<span class="why">A label that doesn't match where it goes feels like a bait-and-switch, and those clicks tend to bounce.</span></li>
+        <li><span class="iid">A2</span><span class="sev s-med">Medium</span><b>Seven top-level items and about 25 links</b> before the one action. "Agents" and "API" are product nouns an investor hasn't learned yet.</li>
+        <li><span class="iid">A3</span><span class="sev s-med">Medium</span><b>No path by fund type.</b> A seed partner, a PE associate and a corp-dev lead have different jobs, but there's no Solutions menu to pick theirs.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>A-R</em> Rewrite: nav labels</div>
+        <div class="f">Left</div><div class="b"><b>Product ▾</b> (Signals · Sourcing agent · Data · Integrations · API &amp; MCP) &nbsp;·&nbsp; <b>Solutions ▾</b> (Pre-seed &amp; seed VC · Growth &amp; multi-stage · Private equity · M&amp;A &amp; corp dev) &nbsp;·&nbsp; <b>Customers</b> &nbsp;·&nbsp; <b>Pricing</b></div>
+        <div class="f">Right</div><div class="b">Log in &nbsp;·&nbsp; <b>[Book a demo]</b>. One label, everywhere.</div>
+        <div class="note">Blog moves to the footer. Agents and API live under Product. Solutions pages are where fund-specific proof and copy go (see S).</div>
+      </div>
+      <div class="mock-l"><em>A-D</em> Redesign</div>
+      <div class="mock">
+        <div class="mnav"><span class="logo"><img src="../assets/mark.svg" alt="">specter</span><span class="links"><span>Product ▾</span><span>Solutions ▾</span><span>Customers</span><span>Pricing</span></span><span class="r"><span>Log in</span><span class="btn">Book a demo →</span></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- B HERO COPY -->
+<article class="td" id="B">
+  <div class="td-head"><span class="tag">B</span><h3>Hero headline &amp; subhead</h3><span class="where">Screen 1 · the most-read words on the site</span><span class="verb v-fix">Rewrite</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/02-hero.jpg" alt="Hero: Source the deal of the decade. Specter offers unrivalled insight into private markets, powering over 400 teams in VC, PE, M&A and GTM."><figcaption>H1 · subhead · email + Book a demo · logo marquee</figcaption></figure>
+      <p class="quote-now"><b>"Source the deal of the decade."</b><br>"Specter offers unrivalled insight into private markets, powering over 400 teams in VC, PE, M&amp;A and GTM."</p>
+      <ul class="issues">
+        <li><span class="iid">B1</span><span class="sev s-crit">Critical</span><b>A wish, not a reason.</b> PitchBook, Harmonic or Crunchbase could each put this line on their homepage word for word. It names the goal every investor has and nothing about how Specter gets them there.<span class="why">Swap test: if a competitor's logo fits above your headline, the headline isn't doing positioning.</span></li>
+        <li><span class="iid">B2</span><span class="sev s-crit">Critical</span><b>The mechanism is missing.</b> Specter's edge is signals the day they happen: new founders, stealth launches, investors starting to look. None of that is in the first screen. The reader has to scroll about five screens to learn it.</li>
+        <li><span class="iid">B3</span><span class="sev s-high">High</span><b>"Unrivalled insight"</b> is an unproven superlative. Investors discount these by reflex; it spends credibility without earning any.</li>
+        <li><span class="iid">B4</span><span class="sev s-high">High</span><b>Four audiences in one line.</b> "VC, PE, M&amp;A and GTM": "GTM" tells an investor this is also a sales-prospecting tool, which weakens "built for investors". "Teams" is vaguer than "firms" or "funds".</li>
+        <li><span class="iid">B5</span><span class="sev s-med">Medium</span><b>Said twice, backed never.</b> "Deal of the decade" comes back as the Sourcing H2 (J). The biggest claim on the page is repeated instead of proven.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>B-R1</em> Rewrite <span class="rec">Recommended</span> all investors</div>
+        <div class="f">Eyebrow</div><div class="b">Deal sourcing for VC and PE</div>
+        <div class="f">H1</div><div class="h">See the deal before it's crowded.</div>
+        <div class="f">Subhead</div><div class="b">Specter flags new founders, stealth launches and investor interest the day they happen, across 50M+ companies and 700M+ people. Your fund gets to the table first.</div>
+        <div class="note"><b>Why it works:</b> the H1 is the reader's pain turned into an outcome (Specter's own "deals get crowded" line, compressed). The subhead gives the mechanism (signals, "the day they happen"), the scale (50M+, 700M+) and the payoff in 30 words. "Your fund" says who it's for without listing four segments.</div>
+      </div>
+      <div class="rw">
+        <div class="rw-l"><em>B-R2</em> Rewrite · A/B variant for early-stage pages</div>
+        <div class="f">H1</div><div class="h">Meet founders before they raise.</div>
+        <div class="f">Subhead</div><div class="b">1,000+ talent signals a day: new founders, stealth launches and job changes, each dated the day Specter detects it and scored 1–10. Track alumni of OpenAI, Stripe or any company you choose.</div>
+      </div>
+      <div class="rw">
+        <div class="rw-l"><em>B-R3</em> Rewrite · A/B variant for growth &amp; PE pages</div>
+        <div class="f">H1</div><div class="h">A live price for every private company.</div>
+        <div class="f">Subhead</div><div class="b">Modeled revenue and valuation between rounds, plus hiring, web-traffic and investor signals, for 50M+ companies.</div>
+        <div class="note">Uses Specter's own Revenue &amp; Valuation launch line ("A live price for every private company"), which today appears only in the nav dropdown.</div>
+      </div>
+      <div class="rw">
+        <div class="rw-l"><em>B-R4</em> Rewrite · the existing best line, promoted as-is</div>
+        <div class="h" style="font-size:19px">Deals get crowded by the time you see them. Specter gets you to the table first.</div>
+        <div class="note">Lowest-effort test: move the screen-2 H2 into the H1 slot. Longer, but it already passes the swap test.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- C HERO CTA -->
+<article class="td" id="C">
+  <div class="td-head"><span class="tag">C</span><h3>Hero call to action</h3><span class="where">Screen 1</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <p class="quote-now">[ Enter your work email ] <b>[ Book a demo ]</b>. Nothing under it.</p>
+      <ul class="issues">
+        <li><span class="iid">C0</span><span class="sev s-good">Keep</span><b>Email-first, two-step form.</b> The email pre-fills the <span class="mono">/contact</span> form, so the first step is cheap. Good pattern; keep it.</li>
+        <li><span class="iid">C1</span><span class="sev s-high">High</span><b>It doesn't answer the three questions people have before they click:</b> how long, with whom, and what happens after. Specter answers all three elsewhere: a <b>15-minute</b> demo (llms.txt), "you'll very likely be talking to <b>Marco, Phil or Alex</b>" (/pricing), and a <b>7-day trial</b> after the demo (vs-PitchBook page). None of it is on the homepage.</li>
+        <li><span class="iid">C2</span><span class="sev s-med">Medium</span><b>Only one, high-commitment path.</b> Associates and analysts who are scouting tools for a partner have no lower step, so they leave and may not come back.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>C-R</em> Rewrite: button + microcopy</div>
+        <div class="f">Button</div><div class="h" style="font-size:18px">Book a 15-min demo →</div>
+        <div class="f">Microcopy under the form</div><div class="b">✓ 15 minutes with Marco, Phil or Alex &nbsp; ✓ 7-day trial after the demo &nbsp; ✓ Used by 400+ investment firms</div>
+        <div class="f">Secondary link (text, not a button)</div><div class="b">See this week's signals for your sector → <span class="ph">[needs a sample page or ungated feed]</span></div>
+        <div class="note">Optional stronger offer to test: <i>"Bring a thesis. We'll run it live in the demo."</i> <span class="ph">[confirm sales can do this in 15 min]</span>. For investors, "see your own deal flow" beats "see our product".</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- D LOGOS -->
+<article class="td" id="D">
+  <div class="td-head"><span class="tag">D</span><h3>Customer logo strip</h3><span class="where">Screen 1</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <p class="quote-now">A moving marquee: Bessemer · NVIDIA · GIC · Aramco · Bain Capital · Goldman Sachs · Peak XV · Prosus · Red Bull… No label.</p>
+      <ul class="issues">
+        <li><span class="iid">D1</span><span class="sev s-high">High</span><b>Unlabelled.</b> Nothing says these are customers. The label "Trusted by 400+ elite firms" appears only at screen 16.</li>
+        <li><span class="iid">D2</span><span class="sev s-med">Medium</span><b>It moves.</b> Logos slide past and get cut off at the edges ("Red Bu…"). People can't scan a moving list for the one name they'd recognise.</li>
+        <li><span class="iid">D3</span><span class="sev s-med">Medium</span><b>Mixed audience.</b> Red Bull and Aramco read as corporate GTM customers. To a VC, what persuades is the funds they measure themselves against.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>D-R</em> Rewrite</div>
+        <div class="f">Label</div><div class="b">Used by 400+ investment firms, including</div>
+        <div class="f">Row, static, investors first</div><div class="b">Index Ventures · Bessemer · Felicis · Peak XV · Sierra Ventures · Bain Capital · Goldman Sachs · GIC</div>
+        <div class="note">Move NVIDIA, Aramco, Red Bull and Prosus to the M&amp;A / corp-dev Solutions page, where they persuade. On fund-type pages, swap the row: seed funds see seed funds.</div>
+      </div>
+      <div class="mock-l"><em>D-D</em> Redesign</div>
+      <div class="mock"><div class="logos" style="border:0"><div class="lbl">Used by 400+ investment firms, including</div>
+        <img src="../assets/logos/index-ventures.svg" alt="Index Ventures"><img src="../assets/logos/bessemer.webp" alt="Bessemer Venture Partners"><img src="../assets/logos/felicis.webp" alt="Felicis"><img src="../assets/logos/peak-xv.webp" alt="Peak XV Partners"><img src="../assets/logos/bain-capital.webp" alt="Bain Capital"><img src="../assets/logos/goldman-sachs.webp" alt="Goldman Sachs"></div></div>
+    </div>
+  </div>
+</article>
+
+<!-- E HERO VISUAL -->
+<article class="td" id="E">
+  <div class="td-head"><span class="tag">E</span><h3>Hero product visual</h3><span class="where">Screens 1–2</span><span class="verb v-fix">Redesign</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/03-heroshot.jpg" alt="A wide table of 14 talent signals with columns Person, Signal Date, Signal Type, Signal Summary, Signal Status"><figcaption>Talent Signals table, 14 rows, 6 columns</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">E1</span><span class="sev s-high">High</span><b>A table of strangers, with no story.</b> It proves there's a product but leaves the reader to work out what "Live / HR / Stealth" and "10/10" mean, and why they should care.</li>
+        <li><span class="iid">E2</span><span class="sev s-high">High</span><b>Unreadable on a phone.</b> At 390px the table shrinks to text a few pixels high (see R).</li>
+        <li><span class="iid">E3</span><span class="sev s-med">Medium</span><b>Headline and picture don't connect.</b> The words say "deal of the decade"; the picture shows a spreadsheet.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="mock-l"><em>E-D</em> Redesign: the full new first screen (B-R1 + C-R + D-R + E)</div>
+      <div class="mock">
+        <div class="chrome"><i></i><i></i><i></i></div>
+        <div class="mnav"><span class="logo"><img src="../assets/mark.svg" alt="">specter</span><span class="links"><span>Product ▾</span><span>Solutions ▾</span><span>Customers</span><span>Pricing</span></span><span class="r"><span>Log in</span><span class="btn">Book a demo</span></span></div>
+        <div class="mhero">
+          <div>
+            <span class="eyebrow">Deal sourcing for VC and PE</span>
+            <div class="mh1">See the deal before it's crowded.</div>
+            <div class="msub">Specter flags new founders, stealth launches and investor interest the day they happen, across 50M+ companies and 700M+ people. Your fund gets to the table first.</div>
+            <div class="form">Work email <span class="btn">Book a 15-min demo →</span></div>
+            <div class="micro"><span>15 min with Marco, Phil or Alex</span><span>7-day trial after</span></div>
+            <div class="chips"><span class="chip on">Pre-seed &amp; seed</span><span class="chip">Series A–C</span><span class="chip">Growth &amp; PE</span><span class="chip">M&amp;A</span></div>
+          </div>
+          <div class="feed">
+            <div class="sig"><div class="t"><span class="k">New company</span><span class="st">Stealth</span><span class="sc">8/10</span><span class="tm">Detected today</span></div><b>Sanjiv Rao</b> <span class="d">· ex-Meta Product Lead, ex-Character.AI</span><div class="d">Launching a stealth AI startup: consumer social with LLM agents.</div><div class="stamp">↳ Beat the public announcement by <span class="ph">[n]</span> months</div></div>
+            <div class="sig"><div class="t"><span class="k">VC interest</span><span class="sc">3 tier-1 VCs</span><span class="tm">now</span></div><b>General Catalyst</b> <span class="d">is interested in Glean.</span></div>
+            <div class="sig"><div class="t"><span class="k">PE interest</span><span class="sc">2 PE firms</span><span class="tm">1 hr</span></div><b>Thoma Bravo</b> <span class="d">is interested in Harvey.</span></div>
+            <div class="callout">← The fund chips swap this feed: seed → founders · growth → investor interest · PE → revenue &amp; valuation</div>
+          </div>
+        </div>
+        <div class="logos"><div class="lbl">Used by 400+ investment firms, including</div><img src="../assets/logos/index-ventures.svg" alt="Index Ventures"><img src="../assets/logos/bessemer.webp" alt="Bessemer"><img src="../assets/logos/felicis.webp" alt="Felicis"><img src="../assets/logos/peak-xv.webp" alt="Peak XV"><img src="../assets/logos/bain-capital.webp" alt="Bain Capital"><img src="../assets/logos/goldman-sachs.webp" alt="Goldman Sachs"></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink3)">Records are Specter's own public homepage samples. The "beat the announcement" stamp is a real Specter field ("Every signal is stamped with how many months it beat the public announcement", /signals/talent); the number needs a real example.</p>
+    </div>
+  </div>
+  <div style="padding:6px 26px 26px">
+    <div class="rw-l" style="margin:14px 0 12px;color:var(--blue7)"><em style="background:var(--bluebg)">E-S</em> Alternate script: 12-second hero loop (replaces the static table)</div>
+    <div class="board">
+      <div class="frame"><div class="ft">0.0–2.0s · DAY 0</div><div class="scr">Card slides in: <b>New company · Stealth · 8/10</b><br>"Sanjiv Rao, ex-Meta, is launching a stealth AI startup."</div><div class="cap">Caption: <i>"Day 0: he leaves to build. Specter flags it."</i></div></div>
+      <div class="frame"><div class="ft">2.0–4.5s · SCORED</div><div class="scr">Score chip pulses 8/10. Profile expands: previous roles, founder highlights, email icon.</div><div class="cap">Caption: <i>"Scored 1–10, with the full profile."</i></div></div>
+      <div class="frame"><div class="ft">4.5–7.0s · CIRCLING</div><div class="scr">Second card: <b>VC interest · 9/10</b>, "A Partner at a tier-1 fund is exploring this founder ahead of a potential seed round."</div><div class="cap">Caption: <i>"Week 3: other investors start looking."</i></div></div>
+      <div class="frame"><div class="ft">7.0–9.0s · WARM PATH</div><div class="scr">Network chip: <b>"Phil is connected"</b>. Button: Save to "AI infra seed".</div><div class="cap">Caption: <i>"Your team already knows him."</i></div></div>
+      <div class="frame"><div class="ft">9.0–11.0s · THE GAP</div><div class="scr">Greyed-out database row appears: <b>"Seed round announced"</b>, timestamp <span class="ph">[n] weeks later</span>.</div><div class="cap">Caption: <i>"Your database finds out now."</i></div></div>
+      <div class="frame"><div class="ft">11.0–12.0s · LOOP</div><div class="scr">Hold on the whole timeline, then fade back to frame 1.</div><div class="cap">Caption: <i>"You were already in the room."</i></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--ink3);margin-top:12px">Storyboard is illustrative. Build it from one real, anonymised customer sequence <span class="ph">[confirm with permission]</span>. Interest-signal wording follows Specter's /signals/interest samples. Respect reduced motion: show the final frame static.</p>
+  </div>
+</article>
+
+<!-- F PROBLEM -->
+<article class="td" id="F">
+  <div class="td-head"><span class="tag">F</span><h3>"Deals get crowded…" problem statement</h3><span class="where">Screen 2 · 11% down</span><span class="verb v-move">Move up + build out</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/04-crowded.jpg" alt="Deals get crowded by the time you see them. Specter gets you to the table first. Private markets run on information asymmetry..."><figcaption>H2 + one paragraph, left-aligned, lots of white space</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">F1</span><span class="sev s-crit">Critical</span><b>The best line on the page is in the wrong place.</b> It names the pain (crowded deals) and the promise (first to the table). That's a hero, and it's sitting at screen 2, smaller than the H1, under a product screenshot.</li>
+        <li><span class="iid">F2</span><span class="sev s-high">High</span><b>It sets up a contrast and never pays it off.</b> "Most database platforms sit on the wrong side of it with stale data." Then the page never shows the difference. Specter has a whole "Live signals vs deal records" comparison; the homepage doesn't use it.</li>
+        <li><span class="iid">F3</span><span class="sev s-med">Medium</span><b>Abstract wording.</b> "Live intelligence on every private company refreshed whenever data moves." What moves? Name it: a founder leaving, a fund taking a meeting, a hiring spike.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>F-R</em> Rewrite</div>
+        <div class="f">H2</div><div class="h">Deal records tell you what happened. Signals tell you what's next.</div>
+        <div class="f">Body</div><div class="b">By the time a round shows up in a database, the term sheet is signed. Specter watches what comes first: a senior engineer leaving to build, tier-1 funds starting to look, a hiring spike. Interest signals often land weeks before a round is announced.</div>
+        <div class="note">"Often land weeks before a round or acquisition goes public" is Specter's own wording on /signals/interest.</div>
+      </div>
+      <div class="mock-l"><em>F-D</em> Redesign: timeline + contrast table</div>
+      <div class="mock"><div class="mband">
+        <div class="mh2">Deal records tell you what happened.<br>Signals tell you what's next.</div>
+        <div class="tl">
+          <div class="st"><div class="when">DAY 0</div><div class="who">Founder leaves to build</div><div class="sp">Specter: new-company signal</div><div class="db">Database: nothing</div></div>
+          <div class="st"><div class="when">WEEK 3</div><div class="who">Tier-1 funds start looking</div><div class="sp">Specter: interest signal</div><div class="db">Database: nothing</div></div>
+          <div class="st late"><div class="when">MONTH <span class="ph">[n]</span></div><div class="who">Round announced</div><div class="sp" style="color:#525252">Specter: already in your CRM</div><div class="db" style="color:#0A0A0A;font-weight:600">Database: record appears</div></div>
+        </div>
+        <div class="cmp">
+          <div class="hd">A deal database</div><div class="hd sp">Specter</div>
+          <div>Shows the round after it's announced</div><div>Flags the founder the day they leave</div>
+          <div>Lists who invested</div><div>Names who's circling, before the round</div>
+          <div>You search when you remember to</div><div>Saved searches surface what's new</div>
+        </div>
+        <div class="mp" style="margin-top:8px;font-size:10.5px;color:#A3A3A3">Illustrative sequence. Contrast follows Specter's own "Live signals vs deal records" framing.</div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- G THREE COLUMNS -->
+<article class="td" id="G">
+  <div class="td-head"><span class="tag">G</span><h3>Three columns: Workspace / Agents / API</h3><span class="where">Screens 2–3</span><span class="verb v-cut">Replace</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/05-threecol.jpg" alt="Three columns: One workspace for the whole market; Ask anything. Agents do the work; Every data point, one call away."><figcaption>Three products, three links out. Note the floating demo pill (P) covering the middle column.</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">G1</span><span class="sev s-high">High</span><b>Three products for three different buyers</b> (partner, analyst, engineer) just as the reader is deciding whether this is for them. Each column links to a different page before the case is made.</li>
+        <li><span class="iid">G2</span><span class="sev s-med">Medium</span><b>"The most complete and best priced API on the market":</b> two unproven superlatives, and no prices anywhere to back "best priced".</li>
+        <li><span class="iid">G3</span><span class="sev s-med">Medium</span><b>Repeats.</b> Agents gets its own section again at screen 13 (N); "Every data point, one call away" appears twice, word for word.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>G-R</em> Rewrite: organise by the investor's job, not by product</div>
+        <div class="f">H2</div><div class="h">From first signal to warm intro, in one workspace.</div>
+        <div class="f">Column 1 · Find</div><div class="b"><b>See companies before they raise.</b> Talent and interest signals, plus an agent that turns your thesis into a ranked list.</div>
+        <div class="f">Column 2 · Qualify</div><div class="b"><b>Know the company in minutes.</b> Funding, headcount, web traffic, modeled revenue and valuation, and the team's career history.</div>
+        <div class="f">Column 3 · Win access</div><div class="b"><b>Get the warm intro.</b> See your team's warmest path into every deal, synced to your CRM.</div>
+        <div class="note">API, bulk data and MCP move to one "For your data team" line in the integrations band (M).</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- H DATA -->
+<article class="td" id="H">
+  <div class="td-head"><span class="tag">H</span><h3>"Data" tab and the four dataset cards</h3><span class="where">Screens 3–5 · first tab of the sticky tour</span><span class="verb v-move">Move down + rewrite</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/06-data.jpg" alt="Specter is the most complete platform for private markets: 50M+ companies, 700M+ people, 350K+ investors, and 1M+ transactions."><figcaption>The tour opens with Data</figcaption></figure>
+      <figure class="shot"><img src="img/07-datacards.jpg" alt="Four cards listing Companies, People, Investors, Transactions data attributes"><figcaption>Dataset cards: lists of nouns</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">H1</span><span class="sev s-high">High</span><b>It leads with the incumbents' strongest ground.</b> Opening with "50M+ companies, 700M+ people" frames Specter as another database, so the reader compares on coverage, which is PitchBook's game. Specter's edge is timing.</li>
+        <li><span class="iid">H2</span><span class="sev s-med">Medium</span><b>The H2 is a list of numbers</b> with no "so what". Four big numbers in one sentence blur together.</li>
+        <li><span class="iid">H3</span><span class="sev s-med">Medium</span><b>Cards list features, not jobs.</b> "Firmographics &amp; funding", "Curated fund profiles", "Follow-on rates". None says what question it answers.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>H-R</em> Rewrite · reorder tabs to Signals → Sourcing → Monitor → Data</div>
+        <div class="f">H2</div><div class="h">Every company, founder and investor, with the context to act.</div>
+        <div class="f">Card · Companies, 50M+</div><div class="b"><b>Is it growing?</b> Headcount, web traffic, funding, and modeled revenue and valuation, 250+ data points each.</div>
+        <div class="f">Card · People, 700M+</div><div class="b"><b>Who's on the team, and what did they do before?</b> Career histories, education, networks and founder highlights.</div>
+        <div class="f">Card · Investors, 350K+</div><div class="b"><b>Who writes this cheque?</b> Check sizes, AUM, portfolios, exits and follow-on rates.</div>
+        <div class="f">Card · Transactions, 1M+</div><div class="b"><b>What just closed?</b> Rounds, acquisitions and IPOs, with 150+ added a day.</div>
+        <div class="note">Same facts, now framed as the question each one answers. Data comes last in the tour, as proof that the signals have depth behind them.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- I SIGNALS -->
+<article class="td" id="I">
+  <div class="td-head"><span class="tag">I</span><h3>Signals: "day zero" founders and "investors circling"</h3><span class="where">Screens 5–6 · 34% down</span><span class="verb v-move">Move to screen 2</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/08-signals.jpg" alt="Meet founders on day zero. 1,000+ talent signals a day. See which investors are circling. 7,000+ interest signals a week."><figcaption>The two strongest cards on the page</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">I0</span><span class="sev s-good">Keep</span><b>The copy is sharp.</b> "Meet founders on day zero" and "See which investors are circling" are the best H3s on the site. Keep the words; change where they sit.</li>
+        <li><span class="iid">I1</span><span class="sev s-crit">Critical</span><b>The reasons to buy are 34% of the way down</b> (about 5,270px, screen 6). Most readers won't get there; they've judged the page by then.</li>
+        <li><span class="iid">I2</span><span class="sev s-high">High</span><b>No proof of the head start.</b> Specter stamps each talent signal with how many months it beat the public announcement, and scores every signal 1–10. The homepage mentions neither, though they're its most persuasive facts.</li>
+        <li><span class="iid">I3</span><span class="sev s-med">Medium</span><b>Animation-dependent.</b> The panels build as you scroll; in our full-page capture the main Signals panel was blank grey. Slow devices and quick scrollers may see empty boxes.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>I-R</em> Rewrite</div>
+        <div class="f">H2</div><div class="h">Two signals your database doesn't have.</div>
+        <div class="f">Card 1 H3</div><div class="b"><b>Meet founders on day zero.</b></div>
+        <div class="f">Card 1 body</div><div class="b">1,000+ talent signals a day: new founders, stealth launches and job changes. Each is dated the day Specter detects it, scored 1–10, and stamped with how many months it beat the public announcement.</div>
+        <div class="f">Card 2 H3</div><div class="b"><b>See which investors are circling.</b></div>
+        <div class="f">Card 2 body</div><div class="b">7,000+ interest signals a week: the funds, angels, banks and corporates looking at a company, named on every signal, often weeks before the round.</div>
+        <div class="f">Proof line under both</div><div class="b">"The team built a custom search that tracks when top talent leaves specific unicorn companies and has helped source 3 of Endurance's initial 12 investments." Henry Cashin, Managing Partner, Endurance Ventures</div>
+      </div>
+      <div class="mock-l"><em>I-D</em> Redesign: signal cards with the stamp and the score made visible</div>
+      <div class="mock"><div class="mband" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><div class="mh2" style="font-size:15px">Meet founders on day zero.</div><div class="mp">1,000+ talent signals a day</div>
+          <div class="sig" style="margin-top:8px"><div class="t"><span class="k">New company</span><span class="st">Stealth</span><span class="sc">8/10</span></div><b>Sanjiv Rao</b><div class="d">Meta → Character.AI → stealth AI startup</div><div class="stamp">⏱ Beat the announcement by <span class="ph">[n]</span> months</div></div></div>
+        <div><div class="mh2" style="font-size:15px">See which investors are circling.</div><div class="mp">7,000+ interest signals a week</div>
+          <div class="sig" style="margin-top:8px"><div class="t"><span class="k">VC interest</span><span class="sc">9/10</span></div><b>3 signals from tier-1 VCs</b><div class="d">General Catalyst is interested in Glean.</div><div class="stamp">Named on every signal: funds, angels, banks</div></div></div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- J SOURCING -->
+<article class="td" id="J">
+  <div class="td-head"><span class="tag">J</span><h3>Sourcing: the 97% claim and the agent demo</h3><span class="where">Screen 7 · 40% down</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/09-sourcing.jpg" alt="Be the reason your fund wins the deal of the decade — 97% of firms using Specter triage deals faster. Agent prompt: Find stealth founders who left Stripe or Adyen after 5+ years in payments infra"><figcaption>H2 with the 97% stat; the agent prompt types itself, then disappears</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">J1</span><span class="sev s-high">High</span><b>"97% of firms using Specter triage deals faster":</b> no source, no sample size, no date, and no definition of "faster". Investors check numbers for a living; an unsourced 97% reads as marketing and makes them doubt the numbers around it.</li>
+        <li><span class="iid">J2</span><span class="sev s-med">Medium</span><b>"Be the reason your fund wins the deal of the decade"</b> repeats the hero (B5).</li>
+        <li><span class="iid">J3</span><span class="sev s-med">Medium</span><b>The best example on the page vanishes.</b> "Find stealth founders who left Stripe or Adyen after 5+ years in payments infra" types itself in an animation, then clears. It should stay on screen, readable and easy to copy.</li>
+        <li><span class="iid">J0</span><span class="sev s-good">Keep</span><b>Thesis language.</b> "Education alumni, university spinouts, ex-Stripe operators, repeat founders, accelerator cohorts" is how investors actually describe a thesis.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>J-R</em> Rewrite</div>
+        <div class="f">H2</div><div class="h">Describe your thesis. Get a ranked list.</div>
+        <div class="f">Body</div><div class="b">Type it the way you'd say it in Monday's partner meeting. Specter's agent plans the search, runs the filters across 250+ data points and comes back with a ranked list, with sources, that you can save.</div>
+        <div class="f">The 97% stat: pick one</div><div class="b">(a) Source it: "97% of <span class="ph">[n]</span> customer firms surveyed in <span class="ph">[month year]</span> say they triage deals faster." &nbsp;or&nbsp; (b) Replace it with a measured result: "Venture Stars' deal ticker went from about 5 hours to about 5 minutes."</div>
+      </div>
+      <div class="mock-l"><em>J-D</em> Redesign: prompt that stays put, plus copyable examples</div>
+      <div class="mock"><div class="mband">
+        <div class="mh2" style="font-size:17px">Describe your thesis. Get a ranked list.</div>
+        <div class="prompt">Which AI infra companies look likely to raise next quarter? <span class="go">↵</span></div>
+        <div class="steps">✓ Searching Specter for "AI infrastructure"<br>✓ Reading investor interest<br>✓ Ranking by raise likelihood<br><b>→ 21 companies ranked by confidence · sources attached · saved to a list</b></div>
+        <div class="pills"><span>Find stealth founders who left Stripe or Adyen after 5+ years in payments infra</span><span>Map the fastest-growing competitors of Modal</span><span>Source seed-stage SaaS digitizing subcontractor payments in commercial construction</span></div>
+        <div class="mp" style="font-size:10.5px;color:#A3A3A3">All four prompts and the result line are taken from Specter's current homepage animations.</div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- K MONITOR -->
+<article class="td" id="K">
+  <div class="td-head"><span class="tag">K</span><h3>Monitor</h3><span class="where">Screen 8</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/10-monitor.jpg" alt="Monitor every move that matters — talent shifts, investor interest, and growth signals in real time. Saved searches table with New Results column."><figcaption>Generic H2; the table underneath does the real selling</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">K1</span><span class="sev s-med">Medium</span><b>"Monitor every move that matters… in real time"</b> could describe any alerts tool. The visual (saved searches like "Stealth Repeat Founders" with "+96 new results") is more concrete than the words.</li>
+        <li><span class="iid">K2</span><span class="sev s-med">Medium</span><b>No link to how funds work.</b> Investors run weekly pipeline meetings and Monday sourcing reviews. Tie the feature to that habit and it becomes a workflow, not a feature.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>K-R</em> Rewrite</div>
+        <div class="f">H2</div><div class="h">Save your thesis once. Start every week with what's new.</div>
+        <div class="f">Body</div><div class="b">Saved searches keep running as the market moves. Open Specter on Monday and see only the founders, companies and investor moves that are new since you last looked, each search with an owner.</div>
+      </div>
+      <div class="mock-l"><em>K-D</em> Redesign</div>
+      <div class="mock"><div class="mband">
+        <div class="mh2" style="font-size:16px">Monday, 9:00. New since last week:</div>
+        <div class="rows">
+          <div><span>Saved search</span><span>New</span><span>Owner</span></div>
+          <div><span>Stealth Repeat Founders</span><span class="nw">+96</span><span>Phil</span></div>
+          <div><span>Ex-FAANG Founding Teams</span><span class="nw">+67</span><span>Marco</span></div>
+          <div><span>Tier-1 Co-Investor Activity</span><span class="nw">+53</span><span>Phil</span></div>
+          <div><span>Portfolio Talent Moves</span><span class="nw">+41</span><span>Alex</span></div>
+        </div>
+        <div class="mp" style="font-size:10.5px;color:#A3A3A3;margin-top:6px">Rows from Specter's homepage sample table.</div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- L TESTIMONIALS -->
+<article class="td" id="L">
+  <div class="td-head"><span class="tag">L</span><h3>Mid-page testimonials (Endurance, Kadan)</h3><span class="where">Screen 10 · 54% down</span><span class="verb v-fix">Turn into numbers</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/11-testi.jpg" alt="Two quotes: Henry Cashin of Endurance Ventures and David Hwan of Kadan Capital"><figcaption>The best proof on the site, set as body text</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">L1</span><span class="sev s-crit">Critical</span><b>The strongest proof is hidden inside a quote.</b> A custom Specter search helped source <b>3 of Endurance Ventures' first 12 investments</b>: a quarter of a fund's first portfolio. It's set in the same type as "the support team is top-notch", and the highlight falls on the generic first sentence, not the number.</li>
+        <li><span class="iid">L2</span><span class="sev s-med">Medium</span><b>The Kadan quote is about support, not results.</b> Next to Endurance it's a weaker second.</li>
+        <li><span class="iid">L3</span><span class="sev s-high">High</span><b>Proof Specter already has isn't here.</b> Its Venture Stars story: nearly 30% of founders they reached cold took the call, and the deal ticker went from about 5 hours to about 5 minutes. Neither is on the homepage.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="mock-l" style="margin-top:0"><em>L-D</em> Redesign: proof band, placed right after Signals (screen 3)</div>
+      <div class="mock">
+        <div class="stats">
+          <div class="stat"><div class="n">3 <small>of 12</small></div><div class="l">of Endurance Ventures' first investments, which a custom Specter search helped source</div><div class="s">Endurance Ventures</div></div>
+          <div class="stat"><div class="n">~30%</div><div class="l">of founders reached cold took the call</div><div class="s">Venture Stars</div></div>
+          <div class="stat"><div class="n">5h→5m</div><div class="l">to build the deal ticker</div><div class="s">Venture Stars</div></div>
+          <div class="stat"><div class="n">400+</div><div class="l">investment firms use Specter</div><div class="s">Specter</div></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="rw-l"><em>L-R</em> Rewrite: case line under the band</div>
+        <div class="b">"The team built a custom search that tracks when top talent leaves specific unicorn companies and has helped source 3 of Endurance's initial 12 investments." <b>Henry Cashin, Managing Partner, Endurance Ventures</b> → <u>Read how</u> <span class="ph">[case study link]</span></div>
+        <div class="note">Highlight the number, not the opening clause. Each stat links to its source story; investors click through to check.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- M WORKFLOW -->
+<article class="td" id="M">
+  <div class="td-head"><span class="tag">M</span><h3>Workflow &amp; integrations</h3><span class="where">Screens 10–13 · about 2.9 screens</span><span class="verb v-fix">Compress</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/12b-integrations.jpg" alt="Integration tiles: CRM, team network, Chrome extension, bulk data"><figcaption>Six tiles, each with a large illustration</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">M0</span><span class="sev s-good">Keep</span><b>Network tracking</b> ("shows the warmest path to the deal") is a top-three benefit for investors. Promote it to the job columns (G).</li>
+        <li><span class="iid">M1</span><span class="sev s-med">Medium</span><b>About three screens for one objection</b> ("will it fit our stack?"). It matters, but it can be answered in one.</li>
+        <li><span class="iid">M2</span><span class="sev s-med">Medium</span><b>Salesforce is named first.</b> For VC readers, Affinity and Attio are the CRMs they use; lead with those.</li>
+        <li><span class="iid">M3</span><span class="sev s-low">Low</span><b>API, bulk data and MCP</b> are for the fund's data team, not the partner. Group them on one line.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>M-R</em> Rewrite</div>
+        <div class="f">H2</div><div class="h">Works inside the tools your fund already uses.</div>
+        <div class="f">Body</div><div class="b">Two-way CRM sync, your team's network, a Chrome extension on every company page, and your AI assistant.</div>
+      </div>
+      <div class="mock-l"><em>M-D</em> Redesign: one screen</div>
+      <div class="mock"><div class="mband">
+        <div class="mh2" style="font-size:16px">Works inside the tools your fund already uses.</div>
+        <div class="pills"><span class="first">Affinity</span><span class="first">Attio</span><span>Salesforce</span><span>HubSpot</span><span>Pipedrive</span><span>Airtable</span></div>
+        <div class="trio">
+          <div><b>Your team's network</b>See who already knows the founder.</div>
+          <div><b>Chrome extension</b>The Specter profile on any company site.</div>
+          <div><b>Claude &amp; ChatGPT</b>Ask Specter from your assistant via MCP.</div>
+        </div>
+        <div class="mp" style="margin-top:10px">For your data team: REST API · bulk delivery to S3, Google Cloud or Snowflake →</div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- N AGENTS -->
+<article class="td" id="N">
+  <div class="td-head"><span class="tag">N</span><h3>Agents section (third time)</h3><span class="where">Screens 13–14</span><span class="verb v-cut">Cut</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/13-agents.jpg" alt="Put Agents on it — the in-app agent that plans the work, runs the tools, and answers with sources. Agent chat UI."><figcaption>Almost a full screen for a message already made twice</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">N1</span><span class="sev s-med">Medium</span><b>The third pitch for Agents</b> (after the three columns and Sourcing), with no new information. Each repeat pushes the proof further down.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>N-R</em> Cut. The agent lives in Sourcing (J-D).</div>
+        <div class="b">If Agents is a launch priority, give it one line in the hero eyebrow instead: <i>"New: Specter Agents, ask in plain English →"</i></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- O PROOF -->
+<article class="td" id="O">
+  <div class="td-head"><span class="tag">O</span><h3>Proof block, quote wall and logo grid</h3><span class="where">Screens 14–16 · 84–91% down</span><span class="verb v-move">Move up + restructure</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/14-proof.jpg" alt="Powering over 400 teams in VC, PE, M&A and GTM. Quotes from Underscore VC and Leaders Fund."><figcaption>76px H2 that repeats the hero subhead</figcaption></figure>
+      <figure class="shot"><img src="img/15-logos.jpg" alt="Trusted by 400+ elite firms logo grid"><figcaption>The first labelled logos, at screen 16</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">O1</span><span class="sev s-high">High</span><b>The biggest type on the page repeats the subhead:</b> "Powering over 400 teams in VC, PE, M&amp;A and GTM."</li>
+        <li><span class="iid">O2</span><span class="sev s-high">High</span><b>The best quote is buried and wrongly highlighted.</b> "I think Specter will become table stakes for any fund that wants to be in the top quartile" (Underscore VC) is the line every partner wants to be on the right side of. The blue highlight sits on "Now we spend far less time on infrastructure" instead.</li>
+        <li><span class="iid">O3</span><span class="sev s-med">Medium</span><b>The customer count changes wording:</b> "over 400 teams" (hero), "400+ elite firms" (logo grid). Specter's llms.txt says "400+ venture capital and private equity funds". Pick one number and one noun.</li>
+        <li><span class="iid">O4</span><span class="sev s-med">Medium</span><b>Quotes aren't grouped by fund type,</b> so a PE reader can't find a PE voice. None of the six quotes comes from a PE or M&amp;A team.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="mock-l" style="margin-top:0"><em>O-D</em> Redesign: the quote as the headline</div>
+      <div class="mock"><div class="mband">
+        <div class="bigq">“I think Specter will become <mark>table stakes for any fund that wants to be in the top quartile.</mark>”</div>
+        <div class="by"><i></i><span><b style="color:#0A0A0A">Richard Dulude</b> · Partner, Underscore VC</span></div>
+        <div class="trio" style="margin-top:14px">
+          <div><b>Leaders Fund</b>"…how we ensure we have 100% coverage of the markets we operate in."</div>
+          <div><b>Moonfire</b>"We continually evaluate tools on the market, and Specter repeatedly stands out."</div>
+          <div><b>Bonfire Ventures</b>"…surfaced interesting companies we might have otherwise missed."</div>
+        </div>
+      </div></div>
+      <div class="rw">
+        <div class="rw-l"><em>O-R</em> Rewrite</div>
+        <div class="f">Section label (replaces the 76px H2)</div><div class="b">What partners say</div>
+        <div class="f">One count, everywhere</div><div class="b">"400+ investment firms"</div>
+        <div class="f">Gap to fill</div><div class="b">One PE quote and one growth-stage quote <span class="ph">[collect from Bain Capital / Goldman Sachs users]</span>. Right now PE readers see only VC voices.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- P COUNTER -->
+<article class="td" id="P">
+  <div class="td-head"><span class="tag">P</span><h3>Floating "Book a demo" pill with live counter</h3><span class="where">Every screen after the hero</span><span class="verb v-fix">Fix / remove counter</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot" style="max-width:340px"><img src="img/17-pill.jpg" alt="Floating pill: Book a demo, 3 demos this hour"><figcaption>"Book a demo · 3 demos this hour"</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">P1</span><span class="sev s-high">High</span><b>The numbers don't add up.</b> Across three page loads in about ten minutes we saw "35 booked today", "20 booked today", "3 demos this hour" and "7 demos this hour", and "20 booked today" alternating with "3 demos this hour" in a single visit. Investors check numbers for a living. A counter that doesn't reconcile costs trust the rest of the page needs.</li>
+        <li><span class="iid">P2</span><span class="sev s-med">Medium</span><b>It covers content:</b> testimonial names, the CRM table and section headings sit under it at common scroll positions.</li>
+        <li><span class="iid">P0</span><span class="sev s-good">Keep</span><b>A persistent CTA is good.</b> Keep the dock and the human faces; change the words.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>P-R</em> Rewrite</div>
+        <div class="f">Primary line</div><div class="b"><b>Book a 15-min demo</b></div>
+        <div class="f">Secondary line, pick one</div><div class="b">"7-day trial after" &nbsp;·&nbsp; "With Marco, Phil or Alex" &nbsp;·&nbsp; a real, consistent number if you want social proof: <span class="ph">["[n] funds joined this quarter"]</span></div>
+        <div class="note">Hide the dock while a section CTA is on screen, and keep a safe zone above it so it never covers names or headings.</div>
+      </div>
+      <div class="mock-l"><em>P-D</em> Redesign</div>
+      <div style="padding:6px 0 4px"><span class="dock"><span>Book a 15-min demo<br><small>with Marco, Phil or Alex · 7-day trial after</small></span><span class="a">→</span></span></div>
+    </div>
+  </div>
+</article>
+
+<!-- Q FOOTER -->
+<article class="td" id="Q">
+  <div class="td-head"><span class="tag">Q</span><h3>Final CTA &amp; footer</h3><span class="where">Screen 17</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot"><img src="img/16-footer.jpg" alt="Footer: Real-time deal sourcing for 50M+ companies and 700M+ people. Book a demo. Ask AI about Specter. Comparisons and alternatives links."><figcaption>The last ask is a feature summary</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">Q1</span><span class="sev s-med">Medium</span><b>The final ask restates features</b> ("Real-time deal sourcing for 50M+ companies…"). By the end, the reader needs a reason to act now and reassurance that it's low risk.</li>
+        <li><span class="iid">Q0</span><span class="sev s-good">Keep</span><b>"Ask AI about Specter" and the comparison links</b> (vs PitchBook, Harmonic, Grata…) are smart for AI search and for people comparing tools. Keep them, and link the comparisons from the FAQ (T) too.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="mock-l" style="margin-top:0"><em>Q-D</em> Redesign + copy</div>
+      <div class="mock"><div class="dark">
+        <div class="mh2">Your next deal is already sending signals.</div>
+        <div class="mp">See this week's founders and investor moves in your sector. 15 minutes, then 7 days to try it on your own pipeline.</div>
+        <div class="form">Work email <span class="btn">Book a 15-min demo →</span></div>
+        <div class="micro"><span>With Marco, Phil or Alex</span><span>7-day trial after</span><span>400+ investment firms</span></div>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<!-- R MOBILE -->
+<article class="td" id="R">
+  <div class="td-head"><span class="tag">R</span><h3>Mobile (390px)</h3><span class="where">Whole page</span><span class="verb v-fix">Fix</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>As is</div>
+      <figure class="shot" style="max-width:260px"><img src="img/18-mobile.jpg" alt="Mobile first screen: headline, subhead, email form, logos, and a tiny unreadable product table"><figcaption>iPhone-width first screen</figcaption></figure>
+      <ul class="issues">
+        <li><span class="iid">R1</span><span class="sev s-high">High</span><b>About 20 phone screens</b> (17,104px). Partners often open links from email or LinkedIn on a phone; each extra screen loses readers.</li>
+        <li><span class="iid">R2</span><span class="sev s-high">High</span><b>The product table is unreadable</b>: a 1,400px-wide table shrunk to a phone.</li>
+        <li><span class="iid">R0</span><span class="sev s-good">Keep</span><b>The form fits well</b>: email and button on one line, at a thumb-friendly size.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>R-R</em> Mobile rules</div>
+        <div class="b">
+          1. Replace the table with <b>one signal card</b> (E-D's first card), large enough to read.<br>
+          2. Fund-type chips scroll sideways under the CTA.<br>
+          3. The proof band (L-D) goes 2×2, straight after the hero.<br>
+          4. Integrations become one logo row; cut the illustrations.<br>
+          5. Target length: <b>≤ 11 phone screens</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<!-- ================= ADDITIONS ================= -->
+<section class="block">
+  <div class="wrap">
+    <h2>What's missing: three sections to add</h2>
+    <p class="sub">Each answers a question investors ask before booking, which the page currently leaves to the sales call.</p>
+
+<article class="td" id="S">
+  <div class="td-head"><span class="tag">S</span><h3>Fund-type paths</h3><span class="where">Under the hero CTA + Solutions pages</span><span class="verb v-add">Add</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>Why</div>
+      <ul class="issues">
+        <li><span class="iid">S1</span><span class="sev s-high">High</span>A seed partner wants <b>stealth founders</b>. A growth investor wants <b>who's circling and how fast companies are growing</b>. A PE associate wants <b>revenue, valuation and add-on targets</b>. An M&amp;A team wants <b>corporate interest</b>. One generic page makes each of them translate. Self-selection lets each see themselves in one click.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>S-R</em> Copy for each path (swaps the hero feed and one quote)</div>
+        <div class="f">Pre-seed &amp; seed</div><div class="b"><b>Find founders the day they leave to build.</b> New founders, stealth launches and repeat founders, scored 1–10.</div>
+        <div class="f">Series A–C</div><div class="b"><b>See who's circling before the round.</b> Tier-1 VC interest named on every signal, with headcount and traffic growth.</div>
+        <div class="f">Growth &amp; PE</div><div class="b"><b>A live price for every private company.</b> Modeled revenue and valuation between rounds, and PE interest as it happens.</div>
+        <div class="f">M&amp;A &amp; corp dev</div><div class="b"><b>Know when a target is in play.</b> Corporate and PE interest signals, often weeks before a deal goes public.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="td" id="T">
+  <div class="td-head"><span class="tag">T</span><h3>Objection handling (FAQ)</h3><span class="where">Before the final CTA</span><span class="verb v-add">Add</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>Why</div>
+      <ul class="issues">
+        <li><span class="iid">T1</span><span class="sev s-med">Medium</span>Every investor evaluating Specter already pays for a database. The unspoken questions are: <b>Do I need both? Is the data right? Will it fit our CRM? What does it cost? Can I try it?</b> Specter answers each candidly on its comparison and pricing pages. The homepage answers none.</li>
+        <li><span class="iid">T2</span><span class="sev s-med">Medium</span>FAQ text is also what ChatGPT and Perplexity quote. It's cheap to add and helps in AI search too.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="mock-l" style="margin-top:0"><em>T-D</em> Redesign + copy</div>
+      <div class="mock"><div class="mband faq">
+        <div><b>We already have PitchBook. Why Specter?</b><p>PitchBook records deals that happened. Specter is built for finding them first: people before they found, companies in stealth, and signals that give you a reason to reach out. If you need full cap tables and the buyout and debt record, PitchBook leads there. <u>Specter vs PitchBook →</u></p></div>
+        <div><b>How fresh is the data?</b><p>Signals are stamped the day they're detected. Interest signals often land weeks before a round is announced.</p></div>
+        <div><b>Does it work with our CRM?</b><p>Two-way sync with Affinity, Attio, Salesforce, HubSpot, Pipedrive and Airtable.</p></div>
+        <div><b>What does it cost?</b><p>Plans are per seat and sized on a 15-minute call. <span class="ph">[Add a starting point or "plans for teams of 1 to N" if Specter will publish one]</span></p></div>
+        <div><b>Can we try it first?</b><p>Yes. Start a 7-day trial after the demo.</p></div>
+      </div></div>
+      <p style="font-size:13px;color:var(--ink3)">The PitchBook answer adapts Specter's own comparison-page wording, including the admission of where PitchBook leads. Candour like that is unusually persuasive with investors.</p>
+    </div>
+  </div>
+</article>
+
+<article class="td" id="U">
+  <div class="td-head"><span class="tag">U</span><h3>"What happens after you book"</h3><span class="where">Beside the final CTA</span><span class="verb v-add">Add</span></div>
+  <div class="td-body">
+    <div class="side asis">
+      <div class="side-h"><span class="dot"></span>Why</div>
+      <ul class="issues">
+        <li><span class="iid">U1</span><span class="sev s-med">Medium</span>"Book a demo" asks for time without saying what the reader gets for it. Spelling out the next three steps turns a sales call into a defined, small commitment.</li>
+      </ul>
+    </div>
+    <div class="side tobe">
+      <div class="side-h"><span class="dot"></span>To be</div>
+      <div class="rw">
+        <div class="rw-l"><em>U-R</em> Copy: three steps</div>
+        <div class="b"><b>1. Pick a time.</b> 15 minutes, very likely with Marco, Phil or Alex.<br><b>2. See your market.</b> Bring a thesis; see the founders and investor moves in it <span class="ph">[confirm live-thesis format]</span>.<br><b>3. Try it for 7 days.</b> Use it on your own pipeline, then decide.</div>
+      </div>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<!-- ================= FLOW ================= -->
+<section class="block" id="flow">
+  <div class="wrap">
+    <h2>The new page order: about 17 screens down to about 9</h2>
+    <p class="sub">Same assets, re-sequenced around the investor's questions: <i>For me? Different? Proven? Fits? Safe to click?</i></p>
+    <div class="flow">
+      <div class="col">
+        <h3>Today <span>≈17 screens</span></h3>
+        <div class="st-row bad"><span class="s">1</span>Nav · Hero "deal of the decade" · moving logos<span class="x v-fix">Fix</span></div>
+        <div class="st-row bad"><span class="s">1–2</span>Product table<span class="x v-fix">Fix</span></div>
+        <div class="st-row bad"><span class="s">2</span>"Deals get crowded…"<span class="x v-move">Move</span></div>
+        <div class="st-row bad"><span class="s">2–3</span>Workspace / Agents / API columns<span class="x v-cut">Replace</span></div>
+        <div class="st-row bad"><span class="s">3–5</span>Data tab + dataset cards<span class="x v-move">Move</span></div>
+        <div class="st-row bad"><span class="s">5–6</span>Signals<span class="x v-move">Move</span></div>
+        <div class="st-row bad"><span class="s">7</span>Sourcing + "97%"<span class="x v-fix">Fix</span></div>
+        <div class="st-row bad"><span class="s">8</span>Monitor<span class="x v-fix">Fix</span></div>
+        <div class="st-row bad"><span class="s">9–10</span>Endurance + Kadan quotes<span class="x v-fix">Fix</span></div>
+        <div class="st-row bad"><span class="s">10–13</span>Workflow, six tiles<span class="x v-fix">Compress</span></div>
+        <div class="st-row bad"><span class="s">13–14</span>Agents again<span class="x v-cut">Cut</span></div>
+        <div class="st-row bad"><span class="s">14–16</span>"Powering 400 teams" · quotes · logo grid<span class="x v-move">Move</span></div>
+        <div class="st-row bad"><span class="s">17</span>Footer CTA<span class="x v-fix">Fix</span></div>
+      </div>
+      <div class="col">
+        <h3>Proposed <span>≈9 screens</span></h3>
+        <div class="st-row"><span class="s">1</span><span><b>Hero</b>: "See the deal before it's crowded." · 15-min CTA + reassurance · fund chips · signal feed · labelled investor logos</span><span class="x v-keep">B C D E S</span></div>
+        <div class="st-row"><span class="s">2</span><span><b>Signals</b>: "Two signals your database doesn't have" · day zero + circling, with stamp and score</span><span class="x v-keep">I</span></div>
+        <div class="st-row"><span class="s">3</span><span><b>Proof band</b>: 3 of 12 · ~30% · 5h→5m · 400+ · Endurance line</span><span class="x v-keep">L</span></div>
+        <div class="st-row"><span class="s">4</span><span><b>The contrast</b>: deal records vs signals timeline</span><span class="x v-keep">F</span></div>
+        <div class="st-row"><span class="s">5</span><span><b>Find → Qualify → Win access</b>: sourcing agent with steal-able prompts</span><span class="x v-keep">G J</span></div>
+        <div class="st-row"><span class="s">6</span><span><b>Monday view</b>: saved searches, only what's new · data depth as questions</span><span class="x v-keep">K H</span></div>
+        <div class="st-row"><span class="s">7</span><span><b>Fits your stack</b>: Affinity/Attio first · network · Chrome · MCP · data team line</span><span class="x v-keep">M</span></div>
+        <div class="st-row"><span class="s">8</span><span><b>"Table stakes for top quartile"</b> + quotes by fund type</span><span class="x v-keep">O</span></div>
+        <div class="st-row"><span class="s">9</span><span><b>FAQ · what happens next · final CTA</b> · footer with comparisons</span><span class="x v-keep">T U Q</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT WORKS ================= -->
+<section class="block">
+  <div class="wrap">
+    <h2>What's working: keep these</h2>
+    <p class="sub">A teardown should say what not to touch.</p>
+    <div class="good-list">
+      <div><b>Premium, restrained design</b>Real product UI, not stock art. It looks like a tool serious funds use.</div>
+      <div><b>Email-first, two-step form</b>A cheap first step that pre-fills /contact.</div>
+      <div><b>Named, titled testimonials</b>Partners and MDs at real funds, with faces. Investors trust peers.</div>
+      <div><b>The signal copy</b>"Day zero" and "investors circling" are the right words. They're just in the wrong place.</div>
+      <div><b>Thesis-specific examples</b>"Ex-Stripe operators", "university spinouts": the reader's own language.</div>
+      <div><b>Comparison pages + "Ask AI about Specter"</b>Good for people comparing tools and for AI-search visibility.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEST PLAN ================= -->
+<section class="block" id="test">
+  <div class="wrap">
+    <h2>How to roll it out and prove it worked</h2>
+    <p class="sub">Ship the no-regret fixes, then test the decisions that are genuinely uncertain.</p>
+    <table>
+      <thead><tr><th>Step</th><th>Change</th><th>Type</th><th>Primary metric</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>Remove the demo counter (P), label the logos (D), add CTA microcopy (C), fix the 97% stat (J), make the customer count consistent (O3)</td><td>Ship. These fix trust problems, so there's nothing to test.</td><td>Hero form submits ÷ visits</td></tr>
+        <tr><td class="n">2</td><td>Hero H1/subhead: control vs B-R1 vs B-R4</td><td>A/B, 50/25/25</td><td>Demo form starts ÷ visits; guard metric: completed bookings</td></tr>
+        <tr><td class="n">3</td><td>Move Signals + proof band to screens 2–3</td><td>A/B on the winning hero</td><td>Scroll reach to the proof band; demo bookings</td></tr>
+        <tr><td class="n">4</td><td>Fund-type chips (S): on vs off</td><td>A/B</td><td>Booking rate by self-selected fund type; chip click rate</td></tr>
+        <tr><td class="n">5</td><td>Cut length to about 9 screens (G, M, N)</td><td>Ship after step 3</td><td>Share of visitors reaching the final CTA</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--ink2);margin-top:16px"><b>Instrument first:</b> a <span class="mono">data-cta</span> attribute on every CTA (hero, dock, proof, final), scroll-depth events at each section, and booking source passed to the CRM. Then you can tell which section sells. B2B demo traffic is small, so expect each test to need several weeks, and judge on booked demos, not clicks.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Method.</b> Live homepage loaded on 17 Dec 2026 in Chromium at 1440×900 and 390×844, with full-page and per-section captures after scroll animations had played. Section depths are measured from the page itself. "Screen" means one 900px desktop viewport.</p>
+    <p><b>Facts in the rewrites.</b> Every Specter claim used in the alternate copy comes from Specter's own pages (homepage, /signals/talent, /signals/interest, /pricing, /mcp, comparison pages, llms.txt, the Venture Stars story). Exact source wording is in this repo's <a href="../fact-sheet.md">fact-sheet.md</a>. Anything Specter must supply or confirm is marked <span class="ph">[like this]</span>; no numbers were invented.</p>
+    <p>Independent audit. Not affiliated with or endorsed by Specter. Screenshots of tryspecter.com are shown for critique.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -10,6 +10,7 @@ A one-page landing page for the Specter Growth Marketer Challenge, Part 3. It's 
 | `assets/` | Geist fonts (self-hosted, OFL licence), the Specter mark (favicon), the home-screen icon, the link-preview image, and six customer logos from tryspecter.com's homepage strip (resized). |
 | `fact-sheet.md` | Every Specter claim on the page, with the exact source wording and URL. |
 | `NOTES.md` | The half-page Part 3 notes. |
+| `audit/` | A section-by-section teardown of the tryspecter.com homepage, with rewrites and redesign mocks for investor readers. Open `audit/index.html`. |
 
 ## Publish it for free
 
