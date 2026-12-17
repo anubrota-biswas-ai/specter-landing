@@ -25,24 +25,22 @@ It's live on GitHub Pages, deployed from `main` (root). `.nojekyll` makes Pages 
 
 | Section | What it does for the reader | How it's built |
 | --- | --- | --- |
-| Header | Keeps the demo button in reach. | Sticky, white with blur, like tryspecter.com. Anchor links hide on mobile; the button stays. |
-| Hero | Says who it's for and what they get, in the words of the Part 2 question. | The email form sends a GET request to `tryspecter.com/contact?email=…`, which pre-fills Specter's own demo form (tested). Hidden UTM fields tag the form (`utm_content=hero`). The chat window is HTML and CSS, not an image, and uses records from Specter's public demo. The four stat cards show only on wide screens. |
-| The problem | Names the pain: new founders aren't on the public web, so a plain assistant can't see them. | Three quotes from Specter's customer stories, credited exactly as Specter credits them. |
-| How it works | Three setup steps, taken from /mcp. | The Copy button copies the server URL with the Clipboard API, falls back to an older method, and announces "Copied" to screen readers. |
-| What to ask | Six prompts an investor can paste straight into their assistant. | Each card names the Specter feature behind it and has its own Copy button. |
-| Proof | Results from early-stage funds. | Endurance Ventures quote, Venture Stars numbers and quotes. |
-| Still deciding? | Compares an assistant on its own, your network, and an assistant with Specter. | A real `<table>`. On phones each row becomes a card, using `data-label` attributes. |
-| Pricing | Answers "Is Specter MCP free?" in the first line, then what happens after you book. | Second email form (`utm_content=pricing`). It stacks when its column gets narrow, using a container query. |
-| FAQ | The Part 2 questions, each answered in the first sentence. | Native `<details>`, so it works without JavaScript. The same text is in the FAQPage structured data. |
+| Header | Keeps the demo button in reach. | Sticky, white with blur, like tryspecter.com. A thin blue bar along its bottom edge shows how far you've read. Anchor links hide on mobile; the button stays. |
+| Hero | Says who it's for and shows the job being done. | The pill cycles through investors, partners, principals, associates and scouts; screen readers hear the full list once. The email form sends a GET request to `tryspecter.com/contact?email=…`, which pre-fills Specter's own demo form (tested). Hidden UTM fields tag it (`utm_content=hero`). The chat is HTML, not an image: two tabs ("Who just left to build", "Who's already circling") that also work with arrow keys, a typed question, an answer that builds step by step, a Replay button, and Save and Not now buttons that respond. It plays once when it scrolls into view. The records are Specter's public samples. Four stat cards count up on wide screens. |
+| Sound familiar? | Four moments the reader knows, each flipped to what Specter changes. | A real switch (`role="switch"`) crossfades the rows. Without JavaScript, both lines show. |
+| How it works | Three setup steps from /mcp, then four prompts to try. | The copy buttons on the server URL and each prompt use the Clipboard API, fall back to an older method, and announce "Copied" to screen readers. |
+| Proof | Results from early-stage funds. | Endurance Ventures, Venture Stars and Underscore VC, quoted exactly. Numbers count up once, and "5 hrs" is struck through as it comes into view. |
+| Pricing | Answers "Is Specter MCP free?" in the first line, then what happens after you book. | Second email form (`utm_content=pricing`). |
+| FAQ | All six Part 2 questions, plus write access and CRM, each answered in the first sentence. | Native `<details>`, so it works without JavaScript, and it animates open where the browser supports it. The same text is in the FAQPage structured data. |
 | Final CTA | One last ask. | Third email form (`utm_content=final`). |
 | Footer | Links back into tryspecter.com, plus where every fact comes from. | "Ask AI" links follow tryspecter.com's own footer pattern. The outlined wordmark is the Specter logo drawn as a stroke. |
 
 ## Under the hood
 
-- **Design:** colours, type and spacing are copied from tryspecter.com's CSS: brand blue `#586EFF` and its scale, the gray scale, Geist and Geist Mono, the 72px H1 with tight tracking, the 1px framed grid, black pill buttons with a sliding arrow, and highlighted key phrases in quotes.
-- **Speed:** one 73 KB HTML file plus two font files. No framework, no tracking scripts, and nothing loads from another site.
-- **Accessibility:** all text passes WCAG AA contrast at desktop and mobile widths. Small blue text uses `#4459E8`, because `#586EFF` is only 4.1:1 on white. There's a skip link, labelled inputs, visible focus rings and reduced-motion support.
-- **Motion:** headings fade in as you scroll, as on tryspecter.com. The hidden starting state only applies once JavaScript has run, so no content is ever stuck invisible.
+- **Design:** colours, type and spacing are copied from tryspecter.com's CSS: brand blue `#586EFF` and its scale, the gray scale, Geist and Geist Mono, the 76px H1 with tight tracking, the 1px framed grid, and black pill buttons with a sliding arrow. The blue accents are Specter's own motifs, kept faint: a dot grid and glow behind the hero, a highlight behind the key phrase of a quote, diagonal hatching on the "today" rows, and rings behind the quote and the final ask. Cards pick up a soft blue glow under the cursor.
+- **Speed:** one 85 KB HTML file plus two font files. No framework, no tracking scripts, and nothing loads from another site.
+- **Accessibility:** all text passes WCAG AA contrast at desktop and mobile widths. Small blue text uses `#4459E8`, because `#586EFF` is only 4.1:1 on white. The headline gradient's lightest blue is `#586EFF`, which is fine there: it only appears at 32px and up, where large-text contrast (3:1) applies. The tabs, the switch and the copy buttons work by keyboard and announce their state to screen readers. There's a skip link, labelled inputs and visible focus rings.
+- **Motion:** sections fade in as you scroll, and the chat plays once it's in view. Hidden starting states only apply once JavaScript has run, so nothing is ever stuck invisible. With reduced motion turned on, everything shows in its final state straight away.
 - **Search and AI answers:** the title, H1, H2s and FAQ use the Part 2 questions. Answers come first. JSON-LD covers Organization, SoftwareApplication, WebPage, HowTo and FAQPage. The canonical points to the planned tryspecter.com URL, and `noindex` keeps this practice copy out of search.
 
 ## Moving it to tryspecter.com
