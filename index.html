@@ -70,10 +70,6 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .h2 .muted{color:var(--muted-lg)}
 .lead{font-size:18px;line-height:1.6;color:var(--g600);max-width:60ch;margin-top:16px;text-wrap:pretty}
 .lead strong{color:var(--g900);font-weight:500}
-.link{color:var(--brand-600);text-decoration:none;font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.link:hover{text-decoration:underline;text-underline-offset:3px}
-.link .arr{transition:transform .2s ease}
-.link:hover .arr{transform:translateX(3px)}
 .hl{color:var(--brand-600)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .hl{background:linear-gradient(100deg,var(--brand-700),var(--brand) 60%,var(--brand-600));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -82,16 +78,9 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100)}
-.nav{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:32px;height:64px;padding:0 var(--pad)}
-.nav .logo{display:flex;align-items:center;text-decoration:none}
+.nav{max-width:1340px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 var(--pad)}
+.nav .logo{display:flex;align-items:center}
 .nav .logo svg{height:24px;width:auto}
-.nav-links{display:none;gap:28px;font-size:15px}
-.nav-links a{text-decoration:none;color:var(--g700)}
-.nav-links a:hover{color:var(--g950)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:20px}
-.nav-right .login{display:none;font-size:15px;text-decoration:none;color:var(--g600)}
-.nav-right .login:hover{color:var(--g950)}
-@media (min-width:900px){.nav-links{display:flex}.nav-right .login{display:inline}}
 .progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand-200),var(--brand));pointer-events:none}
 
 /* Buttons */
@@ -135,8 +124,14 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 html:not(.js) .role+.role{display:none}
 .hero h1{margin:24px auto 0;font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.04em;max-width:15ch}
 .hero .sub{margin:24px auto 32px;max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--g600);text-wrap:balance}
-.trust{margin:32px auto 0;max-width:640px;font-size:14px;line-height:1.6;color:var(--g500);text-wrap:balance}
+.trust{margin:36px auto 0;font-size:14px;line-height:1.6;color:var(--g500)}
 .trust strong{color:var(--g900);font-weight:500}
+.logos{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;justify-items:center;gap:14px 32px;margin-top:14px}
+.logos img{display:block;width:auto;height:calc(var(--h) * .75);filter:grayscale(1);opacity:.6}
+.l-index{--h:24px}.l-bessemer{--h:32px}.l-felicis{--h:24px}.l-peakxv{--h:28px}.l-bain{--h:26px}.l-goldman{--h:30px}
+/* Even out the gray: the source files run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis) */
+.logos .l-bessemer{filter:grayscale(1) brightness(.5)}.logos .l-felicis{filter:grayscale(1) brightness(.27)}.logos .l-peakxv,.logos .l-goldman{opacity:.52}
+@media (min-width:760px){.logos{display:flex;flex-wrap:wrap;gap:16px 44px}.logos img{height:var(--h)}}
 
 /* Hero demo: an AI assistant with Specter connected */
 .demo{position:relative;max-width:1100px;margin:48px auto 0;padding:0 0 64px}
@@ -254,25 +249,18 @@ html:not(.js) .flip .after{grid-area:2/1}
 .step .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand-50);border:1px solid var(--brand-100);font-family:var(--mono);font-size:13px;color:var(--brand-700)}
 .step h3{margin-top:16px;font-size:18px;letter-spacing:-.01em;line-height:1.3}
 .step p{margin-top:6px;font-size:15px;line-height:1.6}
-.url-box{position:relative;z-index:1;margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--g200);border-radius:10px;background:var(--g50);padding:6px 6px 6px 12px}
-.url-box code{flex:1 1 236px;min-width:0;font-family:var(--mono);font-size:13px;color:var(--g900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.copy{flex:none;font:inherit;font-size:12px;font-weight:500;color:var(--g700);background:#fff;border:1px solid var(--g200);border-radius:7px;padding:5px 10px;cursor:pointer}
-.copy:hover{border-color:var(--g300);color:var(--g950)}
-.copy.done{color:var(--brand-700);border-color:var(--brand-200);background:var(--brand-50)}
+.url-box{position:relative;z-index:1;margin-top:16px;border:1px solid var(--g200);border-radius:10px;background:var(--g50);padding:9px 12px}
+.url-box code{font-family:var(--mono);font-size:13px;color:var(--g900);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .try{border-top:1px solid var(--g100);padding:28px var(--pad) 32px}
 .try-label{margin-bottom:14px;font-size:14px;color:var(--g500)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.prompt-chip{position:relative;display:inline-flex;align-items:center;gap:10px;text-align:left;font-size:15px;line-height:1.4;color:var(--g900);background:#fff;border:1px solid var(--g200);border-radius:12px;padding:10px 14px;cursor:pointer;transition:border-color .2s,background-color .2s,transform .1s}
-.prompt-chip:hover{border-color:var(--brand-200);background:var(--brand-50)}
-.prompt-chip:active{transform:scale(.98)}
-.prompt-chip svg{flex:none;width:16px;height:16px;color:var(--g400);transition:color .2s}
-.prompt-chip:hover svg,.prompt-chip.done svg{color:var(--brand-600)}
-.prompt-chip .ok{position:absolute;right:10px;top:-11px;font-size:11px;font-weight:500;line-height:1;color:#fff;background:var(--brand-600);border-radius:999px;padding:4px 8px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
-.prompt-chip.done{border-color:var(--brand-300);background:var(--brand-50)}
-.prompt-chip.done .ok{opacity:1;transform:none}
+.prompts{display:flex;flex-wrap:wrap;gap:10px}
+.prompts li{font-size:15px;line-height:1.4;color:var(--g900);background:var(--g100);padding:10px 14px;border-radius:14px 14px 4px 14px}
 .works{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:20px var(--pad);border-top:1px solid var(--g100);font-size:14px;color:var(--g500)}
 .works .tag{font-size:13px;color:var(--g700);border:1px solid var(--g200);border-radius:999px;padding:3px 11px;background:#fff}
-.works .link{margin-left:auto}
+.how-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px var(--pad);border-top:1px solid var(--g100);background:linear-gradient(90deg,var(--brand-50),#fff 70%)}
+.how-cta p{font-size:16px;color:var(--g700)}
+.how-cta strong{color:var(--g950);font-weight:500}
+.nw{white-space:nowrap}
 
 /* Proof */
 .stats{display:grid;grid-template-columns:1fr;border-top:1px solid var(--g100)}
@@ -283,7 +271,6 @@ html:not(.js) .flip .after{grid-area:2/1}
 .stat .big .of{color:var(--muted-lg)}
 .stat p,.stat blockquote{font-size:15px;line-height:1.55;color:var(--g600);text-wrap:pretty}
 .stat figcaption{margin-top:auto;padding-top:8px;font-size:13px;color:var(--g500)}
-.stat figcaption a{color:var(--g700);text-underline-offset:3px;text-decoration-color:var(--g300)}
 .strike{position:relative;color:var(--muted-lg)}
 .strike::after{content:"";position:absolute;left:-3%;right:-3%;top:52%;height:3px;border-radius:2px;background:var(--brand);transform-origin:0 50%}
 .js .strike::after{transform:scaleX(0);transition:transform .7s var(--ease) .35s}
@@ -330,8 +317,6 @@ html:not(.js) .flip .after{grid-area:2/1}
 .faq summary:hover h3{color:var(--brand-700)}
 .faq .a{padding:0 var(--pad) 26px;font-size:16px;line-height:1.65}
 .faq .a p{max-width:68ch}
-.faq .a p+p{margin-top:10px}
-.faq .a a{color:var(--brand-600);text-underline-offset:3px}
 @media (min-width:1024px){.faq summary,.faq .a{padding-left:calc(33.333% + var(--pad))}}
 @supports (interpolate-size:allow-keywords){
   .faq{interpolate-size:allow-keywords}
@@ -347,28 +332,13 @@ html:not(.js) .flip .after{grid-area:2/1}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--g100);background:var(--g50)}
-.foot{max-width:1340px;margin:0 auto;border-left:1px solid var(--g100);border-right:1px solid var(--g100);padding:48px var(--pad) 0}
-.foot-top{display:grid;gap:32px}
-@media (min-width:900px){.foot-top{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)}}
-.foot-brand svg{height:26px;width:auto}
-.foot-brand p{margin-top:14px;max-width:36ch;font-size:14px;color:var(--g500)}
-.foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-@media (min-width:640px){.foot-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.foot-links .foot-h{font-size:13px;font-weight:500;color:var(--g900);margin-bottom:10px}
-.foot-links li{margin-top:6px}
-.foot-links a{font-size:14px;color:var(--g500);text-decoration:none}
-.foot-links a:hover{color:var(--g950)}
-.ask-ai{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--g500)}
-.ask-ai a{font-size:13px;color:var(--g700);text-decoration:none;border:1px solid var(--g200);border-radius:999px;padding:4px 12px;background:#fff}
-.ask-ai a:hover{border-color:var(--brand-200);color:var(--brand-700);background:var(--brand-50)}
-.sources{margin-top:28px;font-size:13px;color:var(--g500)}
+.foot{max-width:1340px;margin:0 auto;border-left:1px solid var(--g100);border-right:1px solid var(--g100);padding:24px var(--pad) 0}
+.sources{font-size:13px;color:var(--g500)}
 .sources summary{cursor:pointer;color:var(--g700)}
-.sources ul{margin-top:10px;columns:2 240px;column-gap:32px}
+.sources ul{margin-top:10px;columns:2 260px;column-gap:32px}
 .sources li{margin:4px 0;break-inside:avoid}
-.sources a{color:var(--g600);text-underline-offset:3px;text-decoration-color:var(--g300)}
-.wordmark{margin-top:40px;overflow:hidden;height:clamp(80px,14vw,190px)}
-.wordmark svg{width:100%;height:auto}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--g100);padding:20px 0 28px;font-size:13px;color:var(--g500)}
+.src{font-family:var(--mono);font-size:12px;color:var(--g700);overflow-wrap:anywhere}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:20px;border-top:1px solid var(--g100);padding:20px 0 28px;font-size:13px;color:var(--g500)}
 
 /* Cursor spotlight on cards (pointer devices only) */
 [data-spot]::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#586eff14,transparent 65%)}
@@ -382,7 +352,7 @@ html:not(.js) .flip .after{grid-area:2/1}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important}
-  .btn,.btn .arrow,.link .arr,.role,.flip::before,.js .flip>p,.faq details::details-content,.js .chat [data-step],.js .strike::after{transition:none!important}
+  .btn,.btn .arrow,.role,.flip::before,.js .flip>p,.faq details::details-content,.js .chat [data-step],.js .strike::after{transition:none!important}
   .js [data-reveal]{opacity:1;filter:none;transform:none;transition:none}
   .js .chat [data-step]{opacity:1;transform:none}
 }
@@ -439,7 +409,7 @@ html:not(.js) .flip .after{grid-area:2/1}
       "mainEntity": [
         {"@type": "Question", "name": "How can I use ChatGPT or Claude for VC deal sourcing?", "acceptedAnswer": {"@type": "Answer", "text": "Connect Specter MCP to the assistant you already use, sign in, and ask in plain English. Your assistant then answers from Specter’s live data on founders, companies and investors instead of guessing from the open web. There’s nothing to install."}},
         {"@type": "Question", "name": "How do VCs find stealth startups before they raise?", "acceptedAnswer": {"@type": "Answer", "text": "By watching people, not press. A stealth company rarely has a website, but its founder’s career move leaves a trail. Specter flags 1,000+ talent signals a day, each stamped with how many months it beat the public announcement. Interest signals show which investors are already engaging, often weeks before a round is announced."}},
-        {"@type": "Question", "name": "What is the best deal sourcing platform for early-stage VC?", "acceptedAnswer": {"@type": "Answer", "text": "The one that shows you founders earliest and gives you a reason to reach out. Look for people data that catches founders before they announce, signals that show who else is interested, and a fit with your CRM or AI assistant. Specter compares itself with Harmonic and PitchBook feature by feature."}},
+        {"@type": "Question", "name": "What is the best deal sourcing platform for early-stage VC?", "acceptedAnswer": {"@type": "Answer", "text": "The one that shows you founders earliest and gives you a reason to reach out. Look for people data that catches founders before they announce, signals that show who else is interested, and a fit with your CRM or AI assistant. Specter covers all three, with talent signals, interest signals, CRM sync and an MCP server for Claude and ChatGPT."}},
         {"@type": "Question", "name": "What are the best PitchBook alternatives for seed investors?", "acceptedAnswer": {"@type": "Answer", "text": "For seed, choose a tool built on people and signals, not deal records. Specter’s comparison of PitchBook alternatives names Specter the direct alternative for early-stage VC, and lists Harmonic for teams that want to find founders before they raise. Crunchbase suits self-serve lookups on a budget. PitchBook still leads on cap tables and the full buyout and debt record."}},
         {"@type": "Question", "name": "Is Specter good for early-stage VC deal sourcing?", "acceptedAnswer": {"@type": "Answer", "text": "It’s built for it. Specter covers people before they found and companies in stealth, with signals that give you a reason to reach out. Henry Cashin, Managing Partner at Endurance Ventures, says Specter “has helped source 3 of Endurance’s initial 12 investments.”"}},
         {"@type": "Question", "name": "Is Specter MCP free?", "acceptedAnswer": {"@type": "Answer", "text": "It costs nothing extra with a Specter seat. Every user gets 100 free tool calls a day across all 29 tools, resetting daily. Lookups, lists and saved searches never use credits. Past the daily allowance, your workspace admin decides whether calls can draw on your team’s credits."}},
@@ -458,7 +428,6 @@ html:not(.js) .flip .after{grid-area:2/1}
     <symbol id="logo" viewBox="56.504 56.227 192.230 40.266"><path fill="#586EFF" d="M 77.61 95.21 C 76.7 95.73 75.56 95.99 74.42 95.99 C 73.28 95.99 72.13 95.73 71.22 95.21 L 57.75 87.56 L 59.32 84.89 L 72.79 92.54 C 73.62 93.02 75.21 93.02 76.05 92.54 L 87.5 86.03 C 88.24 85.61 88.7 84.83 88.7 83.98 L 88.7 82.52 L 87.5 82.52 C 77.18 82.52 79.65 67.92 74.42 67.92 C 69.18 67.92 71.66 82.52 61.34 82.52 L 57 82.52 L 57 69.43 C 57 67.29 58.17 65.3 60.05 64.23 L 71.37 57.8 C 73.25 56.73 75.59 56.73 77.46 57.8 L 88.79 64.23 C 90.66 65.3 91.83 67.29 91.83 69.43 L 91.83 76.54 L 88.7 76.54 L 88.7 69.43 C 88.7 68.39 88.13 67.42 87.22 66.9 L 75.9 60.47 C 74.98 59.95 73.85 59.95 72.94 60.47 L 61.62 66.9 C 60.7 67.42 60.14 68.39 60.14 69.43 L 60.14 79.43 L 61.34 79.43 C 69 79.43 65.87 64.83 74.42 64.83 C 83.01 64.83 79.8 79.43 87.5 79.43 L 91.83 79.43 L 91.83 84 C 91.83 85.94 90.79 87.73 89.08 88.7 Z M 77.61 95.21"/><path fill="currentColor" d="M 109.69 65.5 C 113.37 65.5 116.2 66.78 118.17 69.3 L 114.76 71.91 C 113.5 70.27 111.89 69.26 109.69 69.26 C 107.4 69.26 106.01 70.18 106.01 71.64 C 106.01 72.97 106.77 73.72 109.46 74.34 L 112.34 75 C 116.96 76.02 118.93 77.96 118.93 81.32 C 118.93 85.56 115.39 88.12 109.64 88.12 C 105.47 88.12 102.38 86.71 100.22 83.66 L 103.81 81.14 C 105.29 83.26 107.09 84.32 109.64 84.32 C 112.74 84.32 114.31 83.3 114.31 81.67 C 114.31 80.26 113.5 79.64 110.36 78.84 L 107.49 78.18 C 103.32 77.16 101.48 75.13 101.48 71.82 C 101.48 68.02 104.57 65.5 109.69 65.5 Z M 122.12 65.94 L 126.12 65.94 L 126.43 69.61 L 126.52 69.61 C 127.96 67.09 130.47 65.5 134.24 65.5 C 140.12 65.5 144.52 69.74 144.52 76.81 C 144.52 84.01 140.16 88.12 134.2 88.12 C 130.74 88.12 128.5 86.84 126.88 84.68 L 126.74 84.68 L 126.74 95.37 L 122.12 95.37 Z M 133.25 69.48 C 129.48 69.48 126.7 72.3 126.7 76.81 C 126.7 81.5 129.44 84.14 133.21 84.14 C 137.07 84.14 139.71 81.32 139.71 76.81 C 139.71 72.3 137.02 69.48 133.25 69.48 Z M 158.65 88.12 C 153.45 88.12 149.59 85.56 148.06 81.45 C 146.98 78.71 146.98 75.09 148.06 72.26 C 149.59 68.11 153.45 65.5 158.47 65.5 C 163.95 65.5 167.68 68.46 168.89 73.14 C 169.29 74.73 169.38 76.5 169.25 78.45 L 152.01 78.45 C 152.41 82.11 154.88 84.28 158.79 84.28 C 161.35 84.28 163.28 83.35 164.58 81.5 L 167.86 83.88 C 165.93 86.71 162.78 88.12 158.65 88.12 Z M 152.1 74.69 L 164.67 74.69 C 164.35 71.33 162.11 69.39 158.56 69.39 C 155.02 69.39 152.68 71.33 152.1 74.69 Z M 183.29 88.12 C 176.61 88.12 171.98 83.57 171.98 76.86 C 171.98 70.14 176.56 65.5 183.38 65.5 C 187.29 65.5 190.34 67.09 192.49 70.09 L 188.99 72.75 C 187.6 70.67 185.8 69.61 183.29 69.61 C 179.34 69.61 176.65 72.44 176.65 76.86 C 176.65 81.19 179.34 84.01 183.29 84.01 C 185.98 84.01 187.87 82.91 189.26 80.74 L 192.67 83.3 C 190.56 86.53 187.42 88.12 183.29 88.12 Z M 194.74 65.94 L 198.19 65.94 L 198.19 60.82 L 202.86 59.98 L 202.86 65.94 L 209.37 65.94 L 209.37 70.23 L 202.86 70.23 L 202.86 80.88 C 202.86 82.64 203.67 83.53 205.46 83.53 L 209.37 83.53 L 209.37 87.68 L 205.2 87.68 C 200.84 87.68 198.19 85.34 198.19 80.92 L 198.19 70.23 L 194.74 70.23 Z M 222.2 88.12 C 217 88.12 213.14 85.56 211.61 81.45 C 210.54 78.71 210.54 75.09 211.61 72.26 C 213.14 68.11 217 65.5 222.02 65.5 C 227.5 65.5 231.23 68.46 232.44 73.14 C 232.84 74.73 232.93 76.5 232.8 78.45 L 215.56 78.45 C 215.96 82.11 218.43 84.28 222.34 84.28 C 224.9 84.28 226.83 83.35 228.13 81.5 L 231.41 83.88 C 229.48 86.71 226.33 88.12 222.2 88.12 Z M 215.65 74.69 L 228.22 74.69 C 227.9 71.33 225.66 69.39 222.11 69.39 C 218.57 69.39 216.23 71.33 215.65 74.69 Z M 236.34 87.68 L 236.34 65.94 L 240.02 65.94 L 240.38 69.92 L 240.47 69.92 C 241.41 67.22 243.34 65.94 246.44 65.94 L 248.23 65.94 L 248.23 70.23 L 246.39 70.23 C 242.85 70.23 241.01 72.08 241.01 76.02 L 241.01 87.68 Z M 236.34 87.68"/></symbol>
     <symbol id="i-check" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
     <symbol id="i-x" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 5l6 6M11 5l-6 6"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M3.5 10.5V4A1.5 1.5 0 0 1 5 2.5h5.5"/></symbol>
     <symbol id="i-replay" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M2.6 2.4v2.9h2.9"/></symbol>
     <symbol id="i-steps" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M3 4h10M3 8h7M3 12h4"/></symbol>
     <symbol id="i-quote" viewBox="0 0 16 16"><path fill="currentColor" d="M3 9.5C3 6.7 4.6 4.6 7 4l.4 1.1C6 5.7 5.3 6.7 5.2 8H7v4H3zm6 0C9 6.7 10.6 4.6 13 4l.4 1.1c-1.4.6-2.1 1.6-2.2 2.9H13v4H9z"/></symbol>
@@ -471,19 +440,11 @@ html:not(.js) .flip .after{grid-area:2/1}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="https://www.tryspecter.com/" aria-label="Specter home"><svg viewBox="0 0 192.230 40.266" role="img" aria-label="Specter" style="color:#101828"><use href="#logo"/></svg></a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <div class="nav-right">
-      <a class="login" href="https://app.tryspecter.com">Log in</a>
-      <!-- UTMs are only for this off-site practice host. On tryspecter.com, drop them (UTMs on internal links restart GA4 sessions) and track clicks with data-cta. -->
-      <a class="btn btn-primary btn-sm" data-cta="nav" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=nav">Book a 15-min demo</a>
-    </div>
-  </nav>
+  <div class="nav">
+    <span class="logo"><svg viewBox="0 0 192.230 40.266" role="img" aria-label="Specter" style="color:#101828"><use href="#logo"/></svg></span>
+    <!-- One goal: every link on this page books the demo. UTMs are only for this off-site practice host. On tryspecter.com, drop them (UTMs on internal links restart GA4 sessions) and track clicks with data-cta. -->
+    <a class="btn btn-primary btn-sm" data-cta="nav" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=nav">Book a 15-min demo</a>
+  </div>
   <span class="progress" aria-hidden="true"></span>
 </header>
 
@@ -510,7 +471,18 @@ html:not(.js) .flip .after{grid-area:2/1}
       <span><svg aria-hidden="true"><use href="#i-check"/></svg>Free trial after the demo</span>
       <span><svg aria-hidden="true"><use href="#i-check"/></svg>MCP included with every seat</span>
     </p>
-    <p class="trust">Trusted by <strong>400+ investment firms</strong>, including Index Ventures, Bessemer Venture Partners, Felicis and Peak XV Partners.</p>
+    <div class="trust">
+      <p id="trust-label">Trusted by <strong>400+ investment firms</strong>, including</p>
+      <!-- Logos copied from tryspecter.com/logos/, the strip on Specter's homepage. Heights follow that strip. -->
+      <ul class="logos" aria-labelledby="trust-label">
+        <li><img class="l-index" src="assets/logos/index-ventures.svg" alt="Index Ventures" width="307" height="81" decoding="async"></li>
+        <li><img class="l-bessemer" src="assets/logos/bessemer.webp" alt="Bessemer Venture Partners" width="223" height="96" decoding="async"></li>
+        <li><img class="l-felicis" src="assets/logos/felicis.webp" alt="Felicis" width="268" height="72" decoding="async"></li>
+        <li><img class="l-peakxv" src="assets/logos/peak-xv.webp" alt="Peak XV Partners" width="256" height="96" decoding="async"></li>
+        <li><img class="l-bain" src="assets/logos/bain-capital.webp" alt="Bain Capital" width="473" height="78" decoding="async"></li>
+        <li><img class="l-goldman" src="assets/logos/goldman-sachs.webp" alt="Goldman Sachs" width="215" height="90" decoding="async"></li>
+      </ul>
+    </div>
 
     <figure class="demo">
       <div class="demo-tabs" role="tablist" aria-label="Example questions">
@@ -614,7 +586,7 @@ html:not(.js) .flip .after{grid-area:2/1}
         <span class="num">1</span>
         <h3>Add the connector</h3>
         <p>Add this URL as a custom connector in Claude or ChatGPT.</p>
-        <div class="url-box"><code>https://mcp.tryspecter.com/mcp</code><button class="copy" type="button" data-copy="https://mcp.tryspecter.com/mcp" aria-label="Copy the Specter MCP server URL">Copy</button></div>
+        <div class="url-box"><code>https://mcp.tryspecter.com/mcp</code></div>
       </li>
       <li class="step" data-spot>
         <span class="num">2</span>
@@ -628,18 +600,21 @@ html:not(.js) .flip .after{grid-area:2/1}
       </li>
     </ol>
     <div class="try">
-      <p class="try-label">Try asking. Click to copy.</p>
-      <ul class="chips">
-        <li><button class="prompt-chip" type="button" data-copy="Who left OpenAI or Stripe this month to start a company?"><span class="sr-only">Copy prompt: </span>Who left OpenAI or Stripe this month to start a company?<svg aria-hidden="true"><use href="#i-copy"/></svg><span class="ok" aria-hidden="true">Copied</span></button></li>
-        <li><button class="prompt-chip" type="button" data-copy="Which seed-stage AI startups are gaining investor interest?"><span class="sr-only">Copy prompt: </span>Which seed-stage AI startups are gaining investor interest?<svg aria-hidden="true"><use href="#i-copy"/></svg><span class="ok" aria-hidden="true">Copied</span></button></li>
-        <li><button class="prompt-chip" type="button" data-copy="Brief me on [company]: team, funding, competitors."><span class="sr-only">Copy prompt: </span>Brief me on [company]: team, funding, competitors.<svg aria-hidden="true"><use href="#i-copy"/></svg><span class="ok" aria-hidden="true">Copied</span></button></li>
-        <li><button class="prompt-chip" type="button" data-copy="Who on my team knows the founders of [company]?"><span class="sr-only">Copy prompt: </span>Who on my team knows the founders of [company]?<svg aria-hidden="true"><use href="#i-copy"/></svg><span class="ok" aria-hidden="true">Copied</span></button></li>
+      <p class="try-label" id="try-label">Ask things like:</p>
+      <ul class="prompts" aria-labelledby="try-label">
+        <li>Who left OpenAI or Stripe this month to start a company?</li>
+        <li>Which seed-stage AI startups are gaining investor interest?</li>
+        <li>Brief me on [company]: team, funding, competitors.</li>
+        <li>Who on my team knows the founders of [company]?</li>
       </ul>
     </div>
     <div class="works">
       <span>Works with</span>
       <span class="tag">Claude</span><span class="tag">ChatGPT</span><span class="tag">Cursor</span><span class="tag">Windsurf</span><span class="tag">OpenCode</span><span class="tag">any MCP client</span>
-      <a class="link" href="https://intercom.help/specter-labs/en/articles/14754148-specter-mcp-installation-guide">Installation guide <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="how-cta">
+      <p><strong>No Specter account yet?</strong> Start with a <span class="nw">15-minute</span> demo, then try it free for seven days.</p>
+      <a class="btn btn-primary btn-lg" data-cta="how" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=how">Book a 15-min demo<span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -660,7 +635,7 @@ html:not(.js) .flip .after{grid-area:2/1}
       <figure class="stat" data-spot>
         <p class="big"><span class="of">Nearly</span> <span aria-hidden="true" data-count="30" data-suffix="%">30%</span><span class="sr-only">30%</span></p>
         <p>of the founders Venture Stars reached cold came onto a call.</p>
-        <figcaption><a href="https://www.tryspecter.com/customers/venture-stars">Venture Stars customer story</a></figcaption>
+        <figcaption>Venture Stars customer story</figcaption>
       </figure>
       <figure class="stat" data-spot>
         <p class="big"><span class="strike">5 hrs</span> <span class="to" aria-hidden="true">→</span><span class="sr-only">to</span> 5 min</p>
@@ -724,18 +699,15 @@ html:not(.js) .flip .after{grid-area:2/1}
       </details>
       <details id="faq-stealth">
         <summary><h3>How do VCs find stealth startups before they raise?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>By watching people, not press. A stealth company rarely has a website, but its founder’s career move leaves a trail. Specter flags 1,000+ talent signals a day, each stamped with how many months it beat the public announcement. Interest signals show which investors are already engaging, often weeks before a round is announced.</p>
-        <p>Specter’s guide: <a href="https://www.tryspecter.com/blog/how-modern-vc-teams-spot-and-track-founders-early">How modern VC teams spot and track founders early</a></p></div>
+        <div class="a"><p>By watching people, not press. A stealth company rarely has a website, but its founder’s career move leaves a trail. Specter flags 1,000+ talent signals a day, each stamped with how many months it beat the public announcement. Interest signals show which investors are already engaging, often weeks before a round is announced.</p></div>
       </details>
       <details id="faq-best-platform">
         <summary><h3>What is the best deal sourcing platform for early-stage VC?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>The one that shows you founders earliest and gives you a reason to reach out. Look for people data that catches founders before they announce, signals that show who else is interested, and a fit with your CRM or AI assistant. Specter compares itself with Harmonic and PitchBook feature by feature.</p>
-        <p><a href="https://www.tryspecter.com/comparisons/specter-vs-harmonic">Specter vs Harmonic</a> · <a href="https://www.tryspecter.com/comparisons/specter-vs-pitchbook">Specter vs PitchBook</a></p></div>
+        <div class="a"><p>The one that shows you founders earliest and gives you a reason to reach out. Look for people data that catches founders before they announce, signals that show who else is interested, and a fit with your CRM or AI assistant. Specter covers all three, with talent signals, interest signals, CRM sync and an MCP server for Claude and ChatGPT.</p></div>
       </details>
       <details id="faq-pitchbook-alternatives">
         <summary><h3>What are the best PitchBook alternatives for seed investors?</h3><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a"><p>For seed, choose a tool built on people and signals, not deal records. Specter’s comparison of PitchBook alternatives names Specter the direct alternative for early-stage VC, and lists Harmonic for teams that want to find founders before they raise. Crunchbase suits self-serve lookups on a budget. PitchBook still leads on cap tables and the full buyout and debt record.</p>
-        <p><a href="https://www.tryspecter.com/comparisons/pitchbook-alternatives">PitchBook alternatives, compared by Specter</a></p></div>
+        <div class="a"><p>For seed, choose a tool built on people and signals, not deal records. Specter’s comparison of PitchBook alternatives names Specter the direct alternative for early-stage VC, and lists Harmonic for teams that want to find founders before they raise. Crunchbase suits self-serve lookups on a budget. PitchBook still leads on cap tables and the full buyout and debt record.</p></div>
       </details>
       <details id="faq-early-stage">
         <summary><h3>Is Specter good for early-stage VC deal sourcing?</h3><span class="plus" aria-hidden="true">+</span></summary>
@@ -785,61 +757,21 @@ html:not(.js) .flip .after{grid-area:2/1}
 
 <footer class="site-footer">
   <div class="foot">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <svg viewBox="0 0 192.230 40.266" role="img" aria-label="Specter" style="color:#101828"><use href="#logo"/></svg>
-        <p>Real-time private-market intelligence for investors, through the web platform, an API, an MCP server and CRM integrations.</p>
-      </div>
-      <div class="foot-links">
-        <div><p class="foot-h">Product</p><ul>
-          <li><a href="https://www.tryspecter.com/mcp">Specter MCP</a></li>
-          <li><a href="https://www.tryspecter.com/signals/talent">Talent Signals</a></li>
-          <li><a href="https://www.tryspecter.com/signals/interest">Interest Signals</a></li>
-          <li><a href="https://www.tryspecter.com/integrations">Integrations</a></li>
-        </ul></div>
-        <div><p class="foot-h">Company</p><ul>
-          <li><a href="https://www.tryspecter.com/customers">Customers</a></li>
-          <li><a href="https://www.tryspecter.com/pricing">Pricing</a></li>
-          <li><a href="https://www.tryspecter.com/blog">Blog</a></li>
-          <li><a href="https://app.tryspecter.com">Log in</a></li>
-        </ul></div>
-        <div><p class="foot-h">Compare</p><ul>
-          <li><a href="https://www.tryspecter.com/comparisons/specter-vs-harmonic">Specter vs Harmonic</a></li>
-          <li><a href="https://www.tryspecter.com/comparisons/specter-vs-pitchbook">Specter vs PitchBook</a></li>
-          <li><a href="https://www.tryspecter.com/comparisons/pitchbook-alternatives">PitchBook alternatives</a></li>
-          <li><a href="https://api.tryspecter.com/">API docs</a></li>
-        </ul></div>
-      </div>
-    </div>
-
-    <p class="ask-ai"><span>Ask AI about Specter MCP:</span>
-      <a href="https://chatgpt.com/?prompt=How%20can%20an%20early-stage%20VC%20use%20ChatGPT%20or%20Claude%20for%20deal%20sourcing%20with%20Specter%20MCP%3F%20Summarize%20https%3A%2F%2Fwww.tryspecter.com%2Fmcp">ChatGPT</a>
-      <a href="https://claude.ai/new?q=How%20can%20an%20early-stage%20VC%20use%20ChatGPT%20or%20Claude%20for%20deal%20sourcing%20with%20Specter%20MCP%3F%20Summarize%20https%3A%2F%2Fwww.tryspecter.com%2Fmcp">Claude</a>
-      <a href="https://www.perplexity.ai/search/new?q=How%20can%20an%20early-stage%20VC%20use%20ChatGPT%20or%20Claude%20for%20deal%20sourcing%20with%20Specter%20MCP%3F%20Summarize%20https%3A%2F%2Fwww.tryspecter.com%2Fmcp">Perplexity</a>
-    </p>
-
     <details class="sources">
       <summary>Where the facts on this page come from</summary>
       <ul>
-        <li><a href="https://www.tryspecter.com/mcp">Specter MCP</a>: tools, setup, server URL, free calls, write confirmations, tool names, Underscore VC quote</li>
-        <li><a href="https://www.tryspecter.com/pricing">Pricing</a>: MCP included, credits, CRM list, who runs demos</li>
-        <li><a href="https://www.tryspecter.com/signals/talent">Talent Signals</a>: 1,000+ a day, 1–10 scores, months ahead, sample founder records</li>
-        <li><a href="https://www.tryspecter.com/signals/interest">Interest Signals</a>: weeks before a round is announced, 1–10 scores, sample investor-interest records</li>
-        <li><a href="https://www.tryspecter.com/">Homepage</a>: 7,000+ interest signals a week, customer logos, Endurance quote</li>
-        <li><a href="https://www.tryspecter.com/integrations">Integrations</a>: 400+ investment firms, team network via MCP</li>
-        <li><a href="https://www.tryspecter.com/llms.txt">llms.txt</a>: coverage, seven-day trials, 15-minute demo, no public price list</li>
-        <li><a href="https://www.tryspecter.com/comparisons/specter-vs-pitchbook">Specter vs PitchBook</a> and <a href="https://www.tryspecter.com/comparisons/pitchbook-alternatives">PitchBook alternatives</a>: free trial after a demo, early-stage fit, alternatives for seed</li>
-        <li><a href="https://www.tryspecter.com/blog/new-specter-mcp-server">MCP launch post</a>: saved searches surface investor interest</li>
-        <li><a href="https://www.tryspecter.com/customers/venture-stars">Venture Stars</a>: cold outreach result and deal-ticker quote</li>
+        <li><span class="src">tryspecter.com/mcp</span>: tools, setup, server URL, free calls, write confirmations, tool names, Underscore VC quote</li>
+        <li><span class="src">tryspecter.com/pricing</span>: MCP included, credits, CRM list, who runs demos</li>
+        <li><span class="src">tryspecter.com/signals/talent</span>: 1,000+ a day, 1–10 scores, months ahead, sample founder records</li>
+        <li><span class="src">tryspecter.com/signals/interest</span>: weeks before a round is announced, 1–10 scores, sample investor-interest records</li>
+        <li><span class="src">tryspecter.com</span> (homepage): 7,000+ interest signals a week, the customer logos in the hero, Endurance quote</li>
+        <li><span class="src">tryspecter.com/integrations</span>: 400+ investment firms, team network via MCP</li>
+        <li><span class="src">tryspecter.com/llms.txt</span>: coverage, seven-day trials, 15-minute demo, no public price list</li>
+        <li><span class="src">tryspecter.com/comparisons/specter-vs-pitchbook</span> and <span class="src">tryspecter.com/comparisons/pitchbook-alternatives</span>: free trial after a demo, early-stage fit, alternatives for seed</li>
+        <li><span class="src">tryspecter.com/blog/new-specter-mcp-server</span>: saved searches surface investor interest</li>
+        <li><span class="src">tryspecter.com/customers/venture-stars</span>: cold outreach result and deal-ticker quote</li>
       </ul>
     </details>
-
-    <div class="wordmark" aria-hidden="true">
-      <svg viewBox="99.6 59.4 149.2 36.6" preserveAspectRatio="xMidYMin slice">
-        <defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1d5dc"/><stop offset=".55" stop-color="#b9c2ff"/><stop offset="1" stop-color="#586eff"/></linearGradient></defs>
-        <path d="M 109.69 65.5 C 113.37 65.5 116.2 66.78 118.17 69.3 L 114.76 71.91 C 113.5 70.27 111.89 69.26 109.69 69.26 C 107.4 69.26 106.01 70.18 106.01 71.64 C 106.01 72.97 106.77 73.72 109.46 74.34 L 112.34 75 C 116.96 76.02 118.93 77.96 118.93 81.32 C 118.93 85.56 115.39 88.12 109.64 88.12 C 105.47 88.12 102.38 86.71 100.22 83.66 L 103.81 81.14 C 105.29 83.26 107.09 84.32 109.64 84.32 C 112.74 84.32 114.31 83.3 114.31 81.67 C 114.31 80.26 113.5 79.64 110.36 78.84 L 107.49 78.18 C 103.32 77.16 101.48 75.13 101.48 71.82 C 101.48 68.02 104.57 65.5 109.69 65.5 Z M 122.12 65.94 L 126.12 65.94 L 126.43 69.61 L 126.52 69.61 C 127.96 67.09 130.47 65.5 134.24 65.5 C 140.12 65.5 144.52 69.74 144.52 76.81 C 144.52 84.01 140.16 88.12 134.2 88.12 C 130.74 88.12 128.5 86.84 126.88 84.68 L 126.74 84.68 L 126.74 95.37 L 122.12 95.37 Z M 133.25 69.48 C 129.48 69.48 126.7 72.3 126.7 76.81 C 126.7 81.5 129.44 84.14 133.21 84.14 C 137.07 84.14 139.71 81.32 139.71 76.81 C 139.71 72.3 137.02 69.48 133.25 69.48 Z M 158.65 88.12 C 153.45 88.12 149.59 85.56 148.06 81.45 C 146.98 78.71 146.98 75.09 148.06 72.26 C 149.59 68.11 153.45 65.5 158.47 65.5 C 163.95 65.5 167.68 68.46 168.89 73.14 C 169.29 74.73 169.38 76.5 169.25 78.45 L 152.01 78.45 C 152.41 82.11 154.88 84.28 158.79 84.28 C 161.35 84.28 163.28 83.35 164.58 81.5 L 167.86 83.88 C 165.93 86.71 162.78 88.12 158.65 88.12 Z M 152.1 74.69 L 164.67 74.69 C 164.35 71.33 162.11 69.39 158.56 69.39 C 155.02 69.39 152.68 71.33 152.1 74.69 Z M 183.29 88.12 C 176.61 88.12 171.98 83.57 171.98 76.86 C 171.98 70.14 176.56 65.5 183.38 65.5 C 187.29 65.5 190.34 67.09 192.49 70.09 L 188.99 72.75 C 187.6 70.67 185.8 69.61 183.29 69.61 C 179.34 69.61 176.65 72.44 176.65 76.86 C 176.65 81.19 179.34 84.01 183.29 84.01 C 185.98 84.01 187.87 82.91 189.26 80.74 L 192.67 83.3 C 190.56 86.53 187.42 88.12 183.29 88.12 Z M 194.74 65.94 L 198.19 65.94 L 198.19 60.82 L 202.86 59.98 L 202.86 65.94 L 209.37 65.94 L 209.37 70.23 L 202.86 70.23 L 202.86 80.88 C 202.86 82.64 203.67 83.53 205.46 83.53 L 209.37 83.53 L 209.37 87.68 L 205.2 87.68 C 200.84 87.68 198.19 85.34 198.19 80.92 L 198.19 70.23 L 194.74 70.23 Z M 222.2 88.12 C 217 88.12 213.14 85.56 211.61 81.45 C 210.54 78.71 210.54 75.09 211.61 72.26 C 213.14 68.11 217 65.5 222.02 65.5 C 227.5 65.5 231.23 68.46 232.44 73.14 C 232.84 74.73 232.93 76.5 232.8 78.45 L 215.56 78.45 C 215.96 82.11 218.43 84.28 222.34 84.28 C 224.9 84.28 226.83 83.35 228.13 81.5 L 231.41 83.88 C 229.48 86.71 226.33 88.12 222.2 88.12 Z M 215.65 74.69 L 228.22 74.69 C 227.9 71.33 225.66 69.39 222.11 69.39 C 218.57 69.39 216.23 71.33 215.65 74.69 Z M 236.34 87.68 L 236.34 65.94 L 240.02 65.94 L 240.38 69.92 L 240.47 69.92 C 241.41 67.22 243.34 65.94 246.44 65.94 L 248.23 65.94 L 248.23 70.23 L 246.39 70.23 C 242.85 70.23 241.01 72.08 241.01 76.02 L 241.01 87.68 Z M 236.34 87.68" fill="none" stroke="url(#wm)" stroke-width=".18"/>
-      </svg>
-    </div>
     <div class="legal">
       <span>Concept page for the Specter Growth Marketer Challenge. Not an official Specter page.</span>
       <span>Every fact about Specter comes from tryspecter.com. See the sources above.</span>
@@ -847,14 +779,11 @@ html:not(.js) .flip .after{grid-area:2/1}
   </div>
 </footer>
 
-<p class="sr-only" id="copy-status" aria-live="polite"></p>
 <script>
 (function(){
   var doc = document, root = doc.documentElement;
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var hasIO = 'IntersectionObserver' in window;
-  var status = doc.getElementById('copy-status');
-  function say(msg){ if (!status) return; status.textContent = ''; setTimeout(function(){ status.textContent = msg; }, 40); }
   function onView(el, fn, margin){
     if (!hasIO) { fn(); return; }
     var io = new IntersectionObserver(function(entries){
@@ -863,32 +792,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     io.observe(el);
   }
 
-  // 1. Copy: the MCP URL and the example prompts
-  doc.querySelectorAll('[data-copy]').forEach(function(btn){
-    var swapLabel = btn.classList.contains('copy'), label = btn.textContent, timer;
-    function show(ok){
-      if (swapLabel) btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
-      btn.classList.toggle('done', ok);
-      say(ok ? 'Copied to clipboard' : 'Copy failed. Select the text and copy it by hand.');
-      clearTimeout(timer);
-      timer = setTimeout(function(){ if (swapLabel) btn.textContent = label; btn.classList.remove('done'); }, 1600);
-    }
-    function fallback(text){
-      var t = doc.createElement('textarea'), ok = false;
-      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'absolute'; t.style.left = '-9999px';
-      doc.body.appendChild(t); t.select();
-      try { ok = doc.execCommand('copy'); } catch (e) {}
-      doc.body.removeChild(t); show(ok);
-    }
-    btn.addEventListener('click', function(){
-      var text = btn.getAttribute('data-copy');
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function(){ show(true); }, function(){ fallback(text); });
-      } else { fallback(text); }
-    });
-  });
-
-  // 2. Reading progress in the header
+  // 1. Reading progress in the header
   var header = doc.querySelector('.site-header'), ticking = false;
   function progress(){
     ticking = false;
@@ -898,7 +802,7 @@ html:not(.js) .flip .after{grid-area:2/1}
   addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
   progress();
 
-  // 3. The role in the hero pill: investors, partners, principals, associates, scouts
+  // 2. The role in the hero pill: investors, partners, principals, associates, scouts
   var roles = doc.querySelectorAll('.role');
   if (roles.length > 1 && !reduce) {
     var ri = 0;
@@ -911,7 +815,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     }, 2400);
   }
 
-  // 4. Numbers count up the first time they come into view
+  // 3. Numbers count up the first time they come into view
   function fmt(v, suf){ return Math.round(v).toLocaleString('en-US') + suf; }
   if (!reduce && hasIO) doc.querySelectorAll('[data-count]').forEach(function(el){
     var target = parseFloat(el.getAttribute('data-count')), suf = el.getAttribute('data-suffix') || '';
@@ -928,7 +832,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     }, '0px');
   });
 
-  // 5. Headings fade in, the way tryspecter.com does it
+  // 4. Headings fade in, the way tryspecter.com does it
   var items = doc.querySelectorAll('[data-reveal]');
   if (!hasIO) items.forEach(function(el){ el.classList.add('in'); });
   else {
@@ -938,7 +842,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     items.forEach(function(el){ rio.observe(el); });
   }
 
-  // 6. Soft brand glow that follows the cursor on cards
+  // 5. Soft brand glow that follows the cursor on cards
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     doc.querySelectorAll('[data-spot]').forEach(function(el){
       el.addEventListener('pointermove', function(e){
@@ -949,7 +853,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     });
   }
 
-  // 7. "Sound familiar?" switch: today vs with Specter
+  // 6. "Sound familiar?" switch: today vs with Specter
   var sw = doc.querySelector('.switch'), flipper = doc.getElementById('problem'), touched = false;
   if (sw && flipper) {
     sw.addEventListener('click', function(){
@@ -961,7 +865,7 @@ html:not(.js) .flip .after{grid-area:2/1}
     if (!reduce) onView(sw, function(){ setTimeout(function(){ if (!touched) sw.classList.add('hint'); }, 900); }, '0px 0px -30% 0px');
   }
 
-  // 8. Hero demo: tabs, a typed question, then the answer step by step
+  // 7. Hero demo: tabs, a typed question, then the answer step by step
   var tabs = [].slice.call(doc.querySelectorAll('.demo-tab'));
   var panels = tabs.map(function(t){ return doc.getElementById(t.getAttribute('aria-controls')); });
   var win = doc.querySelector('.window'), run = 0;

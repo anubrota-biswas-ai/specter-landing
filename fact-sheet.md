@@ -57,7 +57,7 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 
 | Claim on the page | Exact source wording | Source |
 | --- | --- | --- |
-| Specter compares itself with Harmonic and PitchBook feature by feature | "Specter and Harmonic compared feature by feature on data, signals, AI and pricing…" / "Specter and PitchBook compared feature by feature…" | [vs Harmonic](https://www.tryspecter.com/comparisons/specter-vs-harmonic), [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook) |
+| Specter covers all three, with talent signals, interest signals, CRM sync and an MCP server for Claude and ChatGPT | Talent and interest signals: see Signals above. "CRM sync for Attio, Affinity, Salesforce, HubSpot, Pipedrive and Airtable" / "Specter MCP connects Claude, ChatGPT, Cursor, or any MCP client to live company, people, investor, and signal data." | [/pricing](https://www.tryspecter.com/pricing), [/mcp](https://www.tryspecter.com/mcp) |
 | Built for early-stage VC | "Which is better for early-stage VC? Specter. It covers people before they found and companies in stealth, with signals that give a reason to reach out." | [vs PitchBook](https://www.tryspecter.com/comparisons/specter-vs-pitchbook) |
 | Specter is the direct PitchBook alternative for early-stage VC | "For early-stage VC, Specter is the direct alternative" | [PitchBook alternatives](https://www.tryspecter.com/comparisons/pitchbook-alternatives) |
 | Harmonic for teams that want to find founders before they raise | Harmonic: "Early-stage VC teams that want to find founders and startups before they raise" | [PitchBook alternatives](https://www.tryspecter.com/comparisons/pitchbook-alternatives) |
@@ -69,17 +69,17 @@ Checked against the live pages on 17 Dec 2026. Quotes are copied exactly.
 | Claim on the page | Exact source wording | Source |
 | --- | --- | --- |
 | 400+ investment firms | "Trusted by 400+ investment firms" | [/integrations](https://www.tryspecter.com/integrations) |
-| Named customers | Logo strip: Index Ventures, Bessemer Venture Partners, Felicis, Peak XV Partners (and others) | [homepage](https://www.tryspecter.com/) |
+| Hero logos: Index Ventures, Bessemer Venture Partners, Felicis, Peak XV Partners, Bain Capital, Goldman Sachs | Homepage logo strip, labelled "Trusted by leading investment firms": Index Ventures, Bessemer Venture Partners, NVIDIA, GIC, Aramco, Bain Capital, Goldman Sachs, Peak XV Partners, Prosus, Red Bull, Sierra, Felicis. The page shows six of the investment firms; NVIDIA, Aramco, Red Bull and Sierra aren't investment firms, and GIC and Prosus are left out for space. The files are Specter's own (`/logos/indexventures.svg`, `bessemer.png`, `felicis.png`, `peakxv.png`, `bane.webp`, `goldman.png`), resized, with the same heights as on the homepage. | [homepage](https://www.tryspecter.com/) |
 | Endurance Ventures, 3 of 12 | "…has helped source 3 of Endurance's initial 12 investments. Highly recommend!" — Henry Cashin, Managing Partner at Endurance Ventures | [homepage](https://www.tryspecter.com/) |
 | Venture Stars, nearly 30% to a call | "Venture Stars brought nearly 30% of the founders they reached cold onto a call." | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
 | Venture Stars, 5 hours to 5 minutes | "The deal ticker used to take me around 5 hours, even with AI. On Specter it takes about 5 minutes." — Max Kislinger, Analyst, Venture Stars | [Venture Stars story](https://www.tryspecter.com/customers/venture-stars) |
 | Underscore VC, table stakes | "I think Specter will become table stakes for any fund that wants to be in the top quartile." — Richard Dulude, Partner at Underscore VC (the last sentence of a longer quote) | [/mcp](https://www.tryspecter.com/mcp), [homepage](https://www.tryspecter.com/) |
 
-## Company details in the footer and structured data
+## Company details in the structured data
 
 | Claim on the page | Exact source wording | Source |
 | --- | --- | --- |
-| Real-time private-market intelligence for investors, through the web platform, an API, an MCP server and CRM integrations | "Specter is a real-time private-market intelligence platform covering 50M+ companies…" / "Data is delivered through a web platform, a REST API, an MCP server for AI agents, and native CRM integrations." | [llms.txt](https://www.tryspecter.com/llms.txt) |
+| Organization description: a real-time private-market intelligence platform for investors | "Specter is a real-time private-market intelligence platform covering 50M+ companies…" | [llms.txt](https://www.tryspecter.com/llms.txt) |
 | Legal name Specter Labs OÜ | Footer: "Specter Labs OÜ. All rights reserved." | [homepage](https://www.tryspecter.com/) |
 | Social profiles | Footer links to linkedin.com/company/specterhq and x.com/specterhq | [homepage](https://www.tryspecter.com/) |
 
